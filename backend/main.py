@@ -28,17 +28,25 @@ from routers import asistencia, calificaciones, communications, courses, dece, d
 # Creación de tablas ORM en PostgreSQL
 Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="Sistema CTS Backend", version="1.0.0")
 app = FastAPI(title="System CTS API")
-# Configuración robusta de CORS para Vercel, Localhost y Ngrok
+
+# Configuración robusta de CORS para Vercel, Localhost, LAN y Ngrok
+origins = [
+    "https://app.cassatraining.com",
+    "https://nextapp-1-eight.vercel.app",
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    "http://192.168.100.4:3000",
+]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://127.0.0.1:3000"],
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
 
 # Registro de routers secundarios
 app.include_router(courses.router)

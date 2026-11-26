@@ -1,26 +1,28 @@
-from pydantic import BaseModel, Field
-from uuid import UUID, uuid4
-from typing import Optional, List
 from datetime import datetime
+from typing import Optional
+from uuid import UUID
+from pydantic import BaseModel, ConfigDict, Field
+
+
 
 class ComunicadoCreate(BaseModel):
-    titulo: str
-    contenido: str
-    destinatario: Optional[str] = None  # Ejemplo: "todos", "cursos", "profesores", etc.
+    titulo: Optional[str] = None
+    contenido: Optional[str] = None
+    destinatario: Optional[str] = None
 
-# Alias para compatibilidad total con routers que usen "ComunicacionCreate"
-ComunicacionCreate = ComunicadoCreate
 
-class ComunicacionOut(BaseModel):
-    id: UUID = Field(default_factory=uuid4)
+class ComunicadoOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
     titulo: str
     contenido: str
     destinatario: Optional[str] = None
     fecha_creacion: Optional[datetime] = None
 
-    model_config = {
-        "from_attributes": True
-    }
+
+ComunicacionCreate = ComunicadoCreate
+ComunicacionOut = ComunicadoOut
 
 class CalificacionUpdate(BaseModel):
     estudiante_id: UUID

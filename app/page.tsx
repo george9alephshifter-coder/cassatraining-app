@@ -1,8 +1,8 @@
-
-
 'use client';
 
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
+import { API_BASE_URL, defaultHeaders } from '@/lib/api';
+
 // --- CONFIGURACIÓN BASE DE API BACKEND ---
 const getApiUrl = (): string => {
   if (process.env.NEXT_PUBLIC_API_URL) {
@@ -12,10 +12,13 @@ const getApiUrl = (): string => {
   return `http://${host}:8000`;
 };
 
+// --- TIPOS E INTERFACES DE TS ---
+
 // After (cleaner, no helper function needed)
-fetch('/api/health')
+fetch(`${API_BASE_URL}/api/health`, { headers: defaultHeaders })
 // --- TIPOS E INTERFACES DE TS ---
 export type UserRole = 'DOCENTE' | 'DECE' | 'VICERRECTORADO' | 'RECTORADO';
+
 
 interface UserRecord {
   password?: string;
