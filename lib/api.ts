@@ -1,20 +1,21 @@
-// lib/api.ts
-
 const RAW_API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+  typeof window !== "undefined"
+    ? (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000").replace(
+        "127.0.0.1",
+        window.location.hostname
+      )
+    : process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
 
-export const API_BASE_URL = RAW_API_BASE_URL.replace(/\/+$/, "");
+export const API_BASE_URL = RAW_API_BASE_URL;
 
-// Cabeceras globales para todas las peticiones a la API
-export const defaultHeaders: Record<string, string> = {
+export const defaultHeaders = {
   "Content-Type": "application/json",
-  "ngrok-skip-browser-warning": "true",
+  "ngrok-skip-browser-warning": "true"
 };
 
 export function getApiUrl(): string {
   return API_BASE_URL;
-}
-
+} 
 // Types & Interfaces
 export interface CalificacionPayload {
   estudiante_id: number;
