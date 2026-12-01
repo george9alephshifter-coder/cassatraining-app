@@ -4,7 +4,9 @@ from pydantic import BaseModel
 from typing import List, Optional
 from datetime import datetime
 from backend.database import get_db
-from backend.models import User
+from backend.models import User8
+from schemas import ComunicadoCreate
+
 
 # Fixed backend relative imports
 from backend.database import get_db
