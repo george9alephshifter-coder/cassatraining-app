@@ -1,36 +1,18 @@
-﻿import json
-import os
-import sys
-from datetime import datetime
+﻿import sys
 from pathlib import Path
-from typing import List, Optional
-
-import httpx
-import pytz
-from fastapi import Depends, FastAPI, HTTPException
-from pydantic import BaseModel
-from sqlalchemy import text
-from sqlalchemy.orm import Session
-from backend.models import Asistencia, Calificacion, User, Role
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from backend.database import Base, engine, get_db
+from routers import asistencia, calificaciones, communications, courses, dece, despacho
 
-# Asegurar la resolución del directorio raíz del backend
 BASE_DIR = Path(__file__).resolve().parent
 if str(BASE_DIR) not in sys.path:
     sys.path.append(str(BASE_DIR))
 
-# Importaciones locales directas (ya que main.py está dentro de backend)
-from database import Base, engine, get_db
-from backend.models import Asistencia, Calificacion, ComunicacionDECEModel as ComunicacionDECE
-from routers import asistencia, calificaciones, communications, courses, dece, despacho
-
-# Creación de tablas ORM en PostgreSQL
 Base.metadata.create_all(bind=engine)
 
 app = FastAPI(title="System CTS API")
 
-# Configuración robusta de CORS para Vercel, Localhost, LAN y Ngrok
 origins = [
     "https://app.cassatraining.com",
     "https://nextapp-1-eight.vercel.app",
@@ -47,72 +29,16 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-
-# Registro de routers secundarios
+# Include routers
 app.include_router(courses.router)
 app.include_router(dece.router)
 app.include_router(despacho.router)
-app.include_router(
-    calificaciones.router,
-    prefix="/api/calificaciones",
-    tags=["Calificaciones"],
-)
+app.include_router(calificaciones.router, prefix="/api/calificaciones", tags=["Calificaciones"])
 app.include_router(calificaciones.router_courses)
 app.include_router(asistencia.router)
 app.include_router(communications.router, prefix="/api")
 app.include_router(calificaciones.router, prefix="/api/v1")
 
-
-
-# --- PYDANTIC SCHEMAS ---
-class AttendanceDays(BaseModel):
-    lunes: bool
-    martes: bool
-    miercoles: bool
-    jueves: bool
-    viernes: bool
-
-
-class SaveRecordItem(BaseModel):
-    student_id: str
-    grade: float
-    attendance: AttendanceDays
-
-
-class SaveRecordsPayload(BaseModel):
-    course_id: str
-    records: List[SaveRecordItem]
-    updated_at: Optional[str] = None
-
-
-class DispatchPayload(BaseModel):
-    case_code: Optional[str] = None
-    destination: str
-    observations: Optional[str] = None
-    file_name: Optional[str] = None
-    sender_role: Optional[str] = None
-
-
-class LessonPlanRequest(BaseModel):
-    subject: str
-    grade_level: str
-    topic: str
-    duration_minutes: int = 45
-    learning_objectives: str
-
-
-class ComunicacionCreate(BaseModel):
-    codigo_expediente: Optional[str] = None
-    materia: str
-    curso: str
-    emisor_rol: str
-    emisor_id: str
-    receptor_rol: str
-    comunicado: str
-    archivo_url: Optional[str] = None
-
-
-# --- GENERAL ENDPOINTS ---
 @app.get("/", tags=["Health Check"])
 def read_root():
     return {"status": "Backend conectado y configurado correctamente"}
@@ -120,6 +46,7 @@ def read_root():
 @app.get("/api/health")
 def health_check():
     return {"status": "online", "engine": "FastAPI running via Uvicorn"}
+
 
 
 # --- DESPACHO DE REPORTES MULTI-DEPARTAMENTO ---

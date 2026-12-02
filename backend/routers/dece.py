@@ -3,14 +3,10 @@ from sqlalchemy.orm import Session
 from pydantic import BaseModel
 from typing import List, Optional
 from datetime import datetime
+
 from backend.database import get_db
-from backend.models import User8
+from backend.models import User, DECEReport  # Usa nombres correctamente definidos en models
 from schemas import ComunicadoCreate
-
-
-# Fixed backend relative imports
-from backend.database import get_db
-from backend.models import DECEReport
 
 router = APIRouter(prefix="/api/dece", tags=["DECE Reports"])
 
@@ -20,15 +16,14 @@ class ComunicacionSchema(BaseModel):
     curso: str
     emisor_rol: str
     emisor_id: str
-    comunicado: str  # o el nombre que uses para las observaciones
-    destino: str | None = None
+    comunicado: str
+    destino: Optional[str] = None
 
-    # 2. Asignar el esquema al parámetro del endpoint
 @router.post("/api/dece/comunicaciones")
 async def crear_comunicado(payload: ComunicadoCreate):
-    # FastAPI ahora extraerá automáticamente los datos del body enviado en la línea 143
     print("Datos guardados:", payload.model_dump())
     return {"status": "ok", "mensaje": "Comunicado sincronizado con éxito"}
+
 
 class ReportCreate(BaseModel):
     case_code: str

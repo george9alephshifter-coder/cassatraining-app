@@ -1,4 +1,4 @@
-const RAW_API_BASE_URL =
+ const RAW_API_BASE_URL =
   typeof window !== "undefined"
     ? (process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000").replace(
         "127.0.0.1",
@@ -10,12 +10,13 @@ export const API_BASE_URL = RAW_API_BASE_URL;
 
 export const defaultHeaders = {
   "Content-Type": "application/json",
-  "ngrok-skip-browser-warning": "true"
+  "ngrok-skip-browser-warning": "true",
 };
 
 export function getApiUrl(): string {
   return API_BASE_URL;
-} 
+}
+
 // Types & Interfaces
 export interface CalificacionPayload {
   estudiante_id: number;
