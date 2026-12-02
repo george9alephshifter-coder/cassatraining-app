@@ -4,7 +4,6 @@ from sqlalchemy.dialects.postgresql import UUID
 import uuid
 from datetime import datetime, timezone, date
 from backend.database import Base
-from backend.models import User
 
 
 
