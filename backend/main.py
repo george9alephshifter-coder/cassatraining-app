@@ -3,7 +3,8 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from backend.database import Base, engine, get_db
-from routers import asistencia, calificaciones, communications, courses, dece, despacho
+from backend.routers import asistencia, calificaciones, communications, courses, dece, despacho
+
 
 BASE_DIR = Path(__file__).resolve().parent
 if str(BASE_DIR) not in sys.path:
