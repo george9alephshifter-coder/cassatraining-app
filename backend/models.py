@@ -2,7 +2,7 @@ from sqlalchemy import Column, Integer, String, ForeignKey, DateTime
 from sqlalchemy.orm import relationship
 from backend.database import Base
 from datetime import datetime, timezone
-from backend.models import Asistencias, User, Role
+from backend.models import Asistencia, User, Role
 
 
 class Role(Base):
@@ -25,3 +25,32 @@ class User(Base):
     role = relationship("Role", back_populates="users")
 
 # Agrega aquí otros modelos como Asistencia, Calificacion, DECEReport, etc. asegurándote que no haya importaciones circulares.
+from sqlalchemy import Column, Integer, String, Float, DateTime
+from backend.database import Base
+from datetime import datetime
+
+class Calificacion(Base):
+    __tablename__ = "calificaciones"
+
+    id = Column(Integer, primary_key=True, index=True)
+    student_id = Column(String, nullable=False)
+    course_id = Column(String, nullable=False)
+    grade = Column(Float, nullable=False)
+    updated_at = Column(DateTime, default=datetime.utcnow)
+
+from sqlalchemy import Column, Integer, String, Boolean, DateTime
+from backend.database import Base
+from datetime import datetime
+
+class Asistencia(Base):
+    __tablename__ = "asistencias"
+
+    id = Column(Integer, primary_key=True, index=True)
+    course_id = Column(String, nullable=False)
+    student_id = Column(String, nullable=False)
+    lunes = Column(Boolean, default=False)
+    martes = Column(Boolean, default=False)
+    miercoles = Column(Boolean, default=False)
+    jueves = Column(Boolean, default=False)
+    viernes = Column(Boolean, default=False)
+    updated_at = Column(DateTime, default=datetime.utcnow)
