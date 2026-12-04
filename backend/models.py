@@ -2,6 +2,8 @@ from sqlalchemy import Column, Integer, String, ForeignKey, DateTime
 from sqlalchemy.orm import relationship
 from backend.database import Base
 from datetime import datetime, timezone
+from backend.models import Asistencias, User, Role
+
 
 class Role(Base):
     __tablename__ = "roles"
