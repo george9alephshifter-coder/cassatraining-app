@@ -29,29 +29,66 @@ from sqlalchemy import Column, Integer, String, Float, DateTime
 from backend.database import Base
 from datetime import datetime
 
-class Calificacion(Base):
-    __tablename__ = "calificaciones"
 
-    id = Column(Integer, primary_key=True, index=True)
-    student_id = Column(String, nullable=False)
-    course_id = Column(String, nullable=False)
-    grade = Column(Float, nullable=False)
-    updated_at = Column(DateTime, default=datetime.utcnow)
-
-from sqlalchemy import Column, Integer, String, Boolean, DateTime
-from backend.database import Base
-from datetime import datetime
 
 class Asistencia(Base):
     __tablename__ = "asistencias"
-
     id = Column(Integer, primary_key=True, index=True)
-    course_id = Column(String, nullable=False)
-    student_id = Column(String, nullable=False)
-    lunes = Column(Boolean, default=False)
-    martes = Column(Boolean, default=False)
-    miercoles = Column(Boolean, default=False)
-    jueves = Column(Boolean, default=False)
-    viernes = Column(Boolean, default=False)
-    updated_at = Column(DateTime, default=datetime.utcnow)
-7
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    fecha = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+    estado = Column(String(50), nullable=False)
+    user = relationship("User")
+
+
+class AsistenciaSemanal(Base):
+    __tablename__ = "asistencias_semanales"
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    semana = Column(String(50), nullable=False)
+    total_presentes = Column(Integer, default=0)
+    total_ausentes = Column(Integer, default=0)
+    user = relationship("User")
+
+
+class Calificacion(Base):
+    __tablename__ = "calificaciones"
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    materia = Column(String(100), nullable=False)
+    nota = Column(Integer, nullable=False)
+    user = relationship("User")
+
+
+class DECEReport(Base):
+    __tablename__ = "dece_reports"
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(Integer, ForeignKey("users.id"), nullable=False)
+    descripcion = Column(String(255), nullable=False)
+    fecha = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+    user = relationship("User")
+
+
+class ReporteDespacho(Base):
+    __tablename__ = "reportes_despacho"
+    id = Column(Integer, primary_key=True, index=True)
+    titulo = Column(String(100), nullable=False)
+    contenido = Column(String(255), nullable=True)
+    fecha = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+
+class VicerrectoradoReport(Base):
+    __tablename__ = "vicerrectorado_reports"
+    id = Column(Integer, primary_key=True, index=True)
+    titulo = Column(String(100), nullable=False)
+    contenido = Column(String(255), nullable=True)
+    fecha = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+
+class RectoradoReport(Base):
+    __tablename__ = "rectorado_reports"
+    id = Column(Integer, primary_key=True, index=True)
+    titulo = Column(String(100), nullable=False)
+    contenido = Column(String(255), nullable=True)
+    fecha = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+9
+

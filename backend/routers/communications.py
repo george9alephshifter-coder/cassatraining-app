@@ -2,7 +2,7 @@ from datetime import datetime
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
-from backend import models
+  
 from backend.database import get_db
 from backend.schemas import (
     ComunicadoCreate,
