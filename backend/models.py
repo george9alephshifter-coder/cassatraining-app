@@ -2,7 +2,7 @@ from sqlalchemy import Column, Integer, String, ForeignKey, DateTime
 from sqlalchemy.orm import relationship
 from backend.database import Base
 from datetime import datetime, timezone
-from backend.models import Asistencia, User, Role
+
 
 
 class Role(Base):
@@ -54,3 +54,4 @@ class Asistencia(Base):
     jueves = Column(Boolean, default=False)
     viernes = Column(Boolean, default=False)
     updated_at = Column(DateTime, default=datetime.utcnow)
+7
