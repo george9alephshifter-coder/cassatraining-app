@@ -1,6 +1,6 @@
 ﻿import sys
 from pathlib import Path
-from fastapi import FastAPI
+from fastapi import FastAPI, Depends¡
 from fastapi.middleware.cors import CORSMiddleware
 from backend.database import Base, engine, get_db
 from backend.routers import asistencia, calificaciones, communications, courses, dece, despacho
