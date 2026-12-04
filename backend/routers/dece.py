@@ -6,7 +6,8 @@ from datetime import datetime
 
 from backend.database import get_db
 from backend.models import User, DECEReport  # Usa nombres correctamente definidos en models
-from schemas import ComunicadoCreate
+from backend.schemas import ComunicadoCreate
+
 
 router = APIRouter(prefix="/api/dece", tags=["DECE Reports"])
 
