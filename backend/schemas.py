@@ -1,8 +1,34 @@
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class SaveRecordsPayload(BaseModel):
+    course_id: str
+    records: list
+
 from datetime import datetime
 from typing import Optional
 from uuid import UUID
-from pydantic import BaseModel, ConfigDict, Field
 
+
+class DispatchPayload(BaseModel):
+    destination: Optional[str] = None
+    sender_role: Optional[str] = None
+    case_code: Optional[str] = None
+    observations: Optional[str] = None
+    file_name: Optional[str] = None
+
+
+class LessonPlanRequest(BaseModel):
+    subject: str
+    grade_level: str
+    topic: str
+    duration_minutes: int
+    learning_objectives: str
+
+
+class SaveRecordsPayload(BaseModel):
+    course_id: str
+    records: list
 
 
 class ComunicadoCreate(BaseModel):

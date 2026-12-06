@@ -1,9 +1,28 @@
-﻿import sys
+﻿import os
+import json
+import pytz
+import httpx
+from datetime import datetime
+from fastapi import FastAPI, Depends, HTTPException
+from sqlalchemy import text
+import sys
 from pathlib import Path
-from fastapi import FastAPI, Depends¡
+from typing import Optional
+from sqlalchemy.orm import Session
+from backend.database import get_db
 from fastapi.middleware.cors import CORSMiddleware
 from backend.database import Base, engine, get_db
 from backend.routers import asistencia, calificaciones, communications, courses, dece, despacho
+from backend.schemas import (
+    ComunicacionCreate,
+    DispatchPayload,
+    SaveRecordsPayload,
+    LessonPlanRequest,
+)
+from backend.models import Calificacion, Asistencia, ComunicacionDECEModel
+
+
+
 
 
 BASE_DIR = Path(__file__).resolve().parent

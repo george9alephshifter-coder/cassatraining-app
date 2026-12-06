@@ -90,5 +90,22 @@ class RectoradoReport(Base):
     titulo = Column(String(100), nullable=False)
     contenido = Column(String(255), nullable=True)
     fecha = Column(DateTime, default=lambda: datetime.now(timezone.utc))
-9
+
+
+
+class ComunicacionDECEModel(Base):
+    __tablename__ = "comunicaciones_dece"
+
+    id = Column(Integer, primary_key=True, index=True)
+    codigo_expediente = Column(String(100), nullable=True)
+    materia = Column(String(100), nullable=True)
+    curso = Column(String(100), nullable=True)
+    emisor_rol = Column(String(100), nullable=True)
+    emisor_id = Column(String(100), nullable=True)
+    receptor_rol = Column(String(100), nullable=True)
+    comunicado = Column(String(500), nullable=True)
+    archivo_url = Column(String(255), nullable=True)
+    estado = Column(String(50), nullable=True)
+    sincronizado_en = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+
 
