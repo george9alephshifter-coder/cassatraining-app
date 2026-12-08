@@ -30,7 +30,8 @@ def _get_live_columns(db: Session, model_cls: Any) -> set[str]:
         return orm_cols
     db_cols = {
         col["name"]
-        for col in inspect(bind).get_columns(mapper.mapped_table.name)
+        for col in inspect(bind).get_columns(mapper.local_table.name)
+
     }
     return orm_cols & db_cols if db_cols else orm_cols
 
