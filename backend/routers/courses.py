@@ -220,3 +220,68 @@ async def update_grades(
         print("=== UPDATE_GRADES TRACEBACK ===", flush=True)
         print(traceback.format_exc(), flush=True)
         raise HTTPException(status_code=500, detail=f"{type(exc).__name__}: {exc}")
+
+@router.put("/api/v1/courses/update-attendance")
+async def update_attendance(
+    payload: Union[dict[str, Any], list[dict[str, Any]]],
+    db: Session = Depends(get_db),
+):
+    try:
+        course_id, students = _extract_payload(payload)
+        att_cols = _get_live_columns(db, AsistenciaSemanal)
+
+        attendance_count = 0
+        now = datetime.now(ECUADOR_TZ)
+
+        for item in students:
+            student_code = str(
+                item.get("student_id")
+                or item.get("codigo")
+                or item.get("id")
+                or ""
+            ).strip()
+            if not student_code:
+                continue
+
+            item_course = str(item.get("course_id") or course_id or "").strip()
+            parsed_days = _parse_attendance_days(item)
+
+            if parsed_days is not None and att_cols:
+                att_query = db.query(AsistenciaSemanal).filter(
+                    AsistenciaSemanal.student_id == student_code
+                )
+                if item_course and "course_id" in att_cols:
+                    att_query = att_query.filter(
+                        AsistenciaSemanal.course_id == item_course
+                    )
+
+                att_record = att_query.first()
+                if att_record is not None:
+                    for day_name, day_val in parsed_days.items():
+                        if day_name in att_cols:
+                            setattr(att_record, day_name, day_val)
+                    if "updated_at" in att_cols:
+                        att_record.updated_at = now
+                else:
+                    new_att: dict[str, Any] = {"student_id": student_code}
+                    if "course_id" in att_cols and item_course:
+                        new_att["course_id"] = item_course
+                    for day_name, day_val in parsed_days.items():
+                        if day_name in att_cols:
+                            new_att[day_name] = day_val
+                    if "updated_at" in att_cols:
+                        new_att["updated_at"] = now
+                    db.add(AsistenciaSemanal(**new_att))
+                attendance_count += 1
+
+        db.commit()
+        return {
+            "status": "success",
+            "course_id": course_id,
+            "attendance_count": attendance_count,
+        }
+    except Exception as exc:
+        db.rollback()
+        print("=== UPDATE_ATTENDANCE TRACEBACK ===", flush=True)
+        print(traceback.format_exc(), flush=True)
+        raise HTTPException(status_code=500, detail=f"{type(exc).__name__}: {exc}")
