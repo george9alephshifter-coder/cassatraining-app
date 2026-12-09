@@ -31,24 +31,30 @@ class SaveRecordsPayload(BaseModel):
     records: list
 
 
-class ComunicadoCreate(BaseModel):
-    titulo: Optional[str] = None
-    contenido: Optional[str] = None
-    destinatario: Optional[str] = None
+class ComunicacionCreate(BaseModel):
+    codigo_expediente: Optional[str] = None
+    materia: Optional[str] = None
+    curso: Optional[str] = None
+    emisor_rol: Optional[str] = None
+    emisor_id: Optional[str] = None
+    comunicado: Optional[str] = None
+    destino: Optional[str] = None
 
 
-class ComunicadoOut(BaseModel):
+class ComunicacionOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
-    id: UUID
-    titulo: str
-    contenido: str
-    destinatario: Optional[str] = None
-    fecha_creacion: Optional[datetime] = None
+    id: int
+    codigo_expediente: Optional[str] = None
+    materia: Optional[str] = None
+    curso: Optional[str] = None
+    emisor_rol: Optional[str] = None
+    emisor_id: Optional[str] = None
+    receptor_rol: Optional[str] = None
+    comunicado: Optional[str] = None
+    sincronizado_en: Optional[datetime] = None
 
 
-ComunicacionCreate = ComunicadoCreate
-ComunicacionOut = ComunicadoOut
 
 class CalificacionUpdate(BaseModel):
     estudiante_id: UUID
@@ -56,6 +62,7 @@ class CalificacionUpdate(BaseModel):
     periodo_evaluacion: str
     nota: float = Field(..., ge=0.0, le=10.0, description="Nota debe estar entre 0.00 y 10.00")
     docente_id: Optional[UUID] = None
+
 
 class CalificacionResponse(BaseModel):
     mensaje: str
