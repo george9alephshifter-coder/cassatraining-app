@@ -11,7 +11,7 @@ from typing import Optional
 from sqlalchemy.orm import Session
 from backend.database import get_db
 #from backend.database import get_db
-from database import get_db
+#from database import get_db
 from fastapi.middleware.cors import CORSMiddleware
 from backend.database import Base, engine, get_db
 from backend.routers import asistencia, calificaciones, communications, courses, dece, despacho
