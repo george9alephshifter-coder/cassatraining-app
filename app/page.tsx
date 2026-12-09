@@ -589,7 +589,7 @@ const payloadGrades = {
               onClick={() => setDashboardView(dashboardView === 'matrix' ? 'main' : 'matrix')} 
               className="px-4 py-2 bg-blue-700 hover:bg-blue-600 text-white rounded-lg text-sm font-medium cursor-pointer"
             >
-              {dashboardView === 'matrix' ? 'Ver Tablas' : 'Consola Operativa'}
+              {dashboardView === 'matrix' ? 'Consola Operativa' : 'Ver Tablas'}
             </button>
           </div>
         </div>
