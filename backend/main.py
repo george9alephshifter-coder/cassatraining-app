@@ -9,12 +9,10 @@ import sys
 from pathlib import Path
 from typing import Optional
 from sqlalchemy.orm import Session
-from backend.database import get_db
-#from backend.database import get_db
-#from database import get_db
 from fastapi.middleware.cors import CORSMiddleware
+
 from backend.database import Base, engine, get_db
-from backend.routers import asistencia, calificaciones, communications, courses, dece, despacho
+from backend.routers import asistencia, calificaciones, courses, dece, despacho
 from backend.schemas import (
     ComunicacionCreate,
     DispatchPayload,
@@ -22,10 +20,6 @@ from backend.schemas import (
     LessonPlanRequest,
 )
 from backend.models import Calificacion, Asistencia, ComunicacionDECEModel
-
-
-
-
 
 BASE_DIR = Path(__file__).resolve().parent
 if str(BASE_DIR) not in sys.path:
@@ -51,15 +45,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Include routers
 app.include_router(courses.router)
 app.include_router(dece.router)
 app.include_router(despacho.router)
-app.include_router(calificaciones.router, prefix="/api/calificaciones", tags=["Calificaciones"])
-#app.include_router(calificaciones.router_courses)
 app.include_router(asistencia.router)
-app.include_router(communications.router, prefix="/api")
 app.include_router(calificaciones.router, prefix="/api/v1")
+
 
 @app.get("/", tags=["Health Check"])
 def read_root():
