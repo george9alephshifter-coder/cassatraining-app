@@ -63,8 +63,7 @@ def health_check():
 
 
 # --- DESPACHO DE REPORTES MULTI-DEPARTAMENTO ---
-@app.post("/api/dece/comunicaciones", tags=["DECE"])
-def enviar_comunicado(payload: ComunicacionCreate, db: Session = Depends(get_db)):
+
     tz_ec = pytz.timezone('America/Guayaquil')
     ahora = datetime.now(tz_ec)
 
