@@ -6,11 +6,13 @@ import { API_BASE_URL, defaultHeaders } from '@/lib/api';
 // --- CONFIGURACIÓN BASE DE API BACKEND ---
 const getApiUrl = (): string => {
   if (process.env.NEXT_PUBLIC_API_URL) {
-    return process.env.NEXT_PUBLIC_API_URL;
+    return process.env.NEXT_PUBLIC_API_URL.replace(/\/+$/, "");
   }
-  const host = typeof window !== 'undefined' ? window.location.hostname : 'localhost';
-  return `http://${host}:8000`;
+
+  return "http://127.0.0.1:8000";
 };
+
+
 
 // --- TIPOS E INTERFACES DE TS ---
 
@@ -72,15 +74,36 @@ interface AsistenciaRecord {
   updated_at: string;
 }
 
-interface Comunicacion {
-  id: number;
+interface HistorialItem {
+  id: number | string;
   codigo_expediente: string;
-  materia: string;
-  curso: string;
-  emisor_rol: string;
-  destino: string;
+  materia?: string | null;
+  curso?: string | null;
+  emisor_rol?: string | null;
+  receptor_rol?: string | null;
   comunicado: string;
-  created_at: string;
+  estado?: string | null;
+  destino?: string | null;
+  sincronizado_en?: string | null;
+  created_at?: string | null;
+}
+
+
+function formatTime(date: string | null): string {
+  if (!date) {
+    return "Sin hora";
+  }
+
+  const parsedDate = new Date(date);
+
+  if (Number.isNaN(parsedDate.getTime())) {
+    return "Fecha inválida";
+  }
+
+  return parsedDate.toLocaleTimeString("es-EC", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
 }
 
 const DAYS_OF_WEEK: (keyof AttendanceDays)[] = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes'];
@@ -227,77 +250,118 @@ const downloadCSVFile = (filename: string, content: string) => {
 };
 
 // --- MÓDULO UNIFICADO DE COMUNICACIONES Y SINCRONIZACIÓN ---
-function ModuloDespachoDECE({ 
-  cursoActual, 
-  materiaActual, 
+function ModuloDespachoDECE({
+  cursoActual,
+  materiaActual,
   emisorRol = "Docente",
-  inboxDestino = "DECE"
-}: { 
-  cursoActual: string; 
-  materiaActual: string; 
+  inboxDestino = "DECE",
+}: {
+  cursoActual: string;
+  materiaActual: string;
   emisorRol?: string;
   inboxDestino?: string;
 }) {
-  const [comunicado, setComunicado] = useState('');
-  const [destino, setDestino] = useState('DECE');
-  const [expediente, setExpediente] = useState('');
-  const [historial, setHistorial] = useState<Comunicacion[]>([]);
+  const [comunicado, setComunicado] = useState("");
+  const [destino, setDestino] = useState("DECE");
+  const [expediente, setExpediente] = useState("");
+  const [historial, setHistorial] = useState<HistorialItem[]>([]);
   const [loading, setLoading] = useState(false);
 
   const cargarHistorial = async () => {
-    const API_URL = getApiUrl();
-    try {
-      const targetQuery = inboxDestino;
-      const res = await fetch(`${API_URL}/comunicaciones/${encodeURIComponent(targetQuery)}`);
-      
-      if (res.ok) {
-        const data = await res.json();
-        setHistorial(data);
-      }
-    } catch (err) {
-      console.error("Error cargando sincronizaciones:", err);
+  try {
+    const API_URL = getApiUrl().replace(/\/+$/, "");
+
+    const endpoint = `${API_URL}/api/dece/comunicaciones/${encodeURIComponent(
+      cursoActual
+    )}`;
+
+    const res = await fetch(endpoint, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+      },
+    });
+
+    if (!res.ok) {
+      const errorText = await res.text();
+      throw new Error(`Error ${res.status}: ${errorText}`);
     }
-  };
+
+    const data = await res.json();
+
+    setHistorial(Array.isArray(data) ? data : []);
+  } catch (error) {
+    console.error("Error cargando historial:", error);
+    setHistorial([]);
+  }
+};
+
 
   useEffect(() => {
-    cargarHistorial();
+    void cargarHistorial();
   }, [inboxDestino]);
 
   const enviarComunicado = async () => {
-    if (!comunicado.trim()) return;
-    setLoading(true);
+  if (!comunicado.trim()) {
+    alert("Escribe un comunicado antes de enviarlo.");
+    return;
+  }
 
-    try {
-      const API_URL = getApiUrl();
-      const payload = {
-        codigo_expediente: expediente || "Sin Expediente Asignado",
-        materia: materiaActual,
-        curso: cursoActual,
-        emisor_rol: emisorRol,
-        emisor_id: `${emisorRol}-001`,
-        comunicado: comunicado,
-        destino: destino,
-      };
+  setLoading(true);
 
-      const res = await fetch(`${API_URL}/api/comunicaciones`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
+  try {
+    const API_URL = getApiUrl().replace(/\/+$/, "");
 
-      if (res.ok) {
-        setComunicado('');
-        setExpediente('');
-        cargarHistorial();
-      } else {
-        alert("Error al guardar comunicado en PostgreSQL");
-      }
-    } catch (error) {
-      console.error("Error de conexión:", error);
-    } finally {
-      setLoading(false);
+    const payload = {
+      codigo_expediente:
+        expediente.trim() || "Sin Expediente Asignado",
+      materia: materiaActual,
+      curso: cursoActual,
+      emisor_rol: emisorRol,
+      emisor_id: `${emisorRol}-001`,
+      comunicado: comunicado.trim(),
+      destino,
+    };
+
+    const endpoint = `${API_URL}/api/dece/comunicaciones`;
+
+    console.log("Enviando POST a:", endpoint);
+    console.log("Payload:", payload);
+
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const responseText = await res.text();
+
+    if (!res.ok) {
+      throw new Error(`Error ${res.status}: ${responseText}`);
     }
-  };
+
+    setComunicado("");
+    setExpediente("");
+
+    await cargarHistorial();
+
+    alert("Comunicado enviado correctamente.");
+  } catch (error) {
+    console.error("Error enviando comunicado:", error);
+
+    const message =
+      error instanceof Error ? error.message : "Error desconocido";
+
+    alert(`No se pudo enviar el comunicado.\n\n${message}`);
+  } finally {
+    setLoading(false);
+  }
+};
+
+
 
   return (
     <div className="bg-slate-900 text-slate-100 p-6 rounded-xl border border-slate-800 mt-6 shadow-xl">
@@ -305,31 +369,34 @@ function ModuloDespachoDECE({
         <h2 className="text-xl font-bold text-blue-400">
           Módulo Institucional {emisorRol} ({materiaActual})
         </h2>
+
         <div className="text-xs text-slate-400">
-          Buzón activo: <span className="text-white font-bold">{inboxDestino}</span>
+          Buzón activo:{" "}
+          <span className="text-white font-bold">{inboxDestino}</span>
         </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
         <div>
           <label className="block text-xs font-semibold uppercase text-slate-400 mb-1">
-            Código de Caso / Expediente (Opcional)
+            Código de Caso / Expediente
           </label>
+
           <input
             type="text"
-            placeholder="-- Sin Expediente Asignado (Reporte General) --"
             value={expediente}
             onChange={(e) => setExpediente(e.target.value)}
-            className="w-full bg-slate-950 border border-slate-800 rounded p-2 text-sm text-slate-200 mb-4"
+            className="w-full bg-slate-950 border border-slate-800 rounded p-2 text-sm mb-4"
           />
 
           <label className="block text-xs font-semibold uppercase text-slate-400 mb-1">
-            Destino del Comunicado
+            Destino
           </label>
+
           <select
             value={destino}
             onChange={(e) => setDestino(e.target.value)}
-            className="w-full bg-slate-950 border border-slate-800 rounded p-2 text-sm text-slate-200 mb-4"
+            className="w-full bg-slate-950 border border-slate-800 rounded p-2 text-sm mb-4"
           >
             <option value="DECE">DECE</option>
             <option value="VICERRECTORADO">VICERRECTORADO</option>
@@ -338,56 +405,74 @@ function ModuloDespachoDECE({
           </select>
 
           <label className="block text-xs font-semibold uppercase text-slate-400 mb-1">
-            Observaciones o Comunicado Oficial
+            Comunicado
           </label>
+
           <textarea
             rows={4}
             value={comunicado}
             onChange={(e) => setComunicado(e.target.value)}
-            placeholder="Escribe un informe institucional, alerta o resolución..."
-            className="w-full bg-slate-950 border border-slate-800 rounded p-2 text-sm text-slate-200 mb-3 resize-none"
+            className="w-full bg-slate-950 border border-slate-800 rounded p-2 text-sm mb-3 resize-none"
           />
+
           <button
+            type="button"
             onClick={enviarComunicado}
             disabled={loading}
-            className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 rounded transition cursor-pointer disabled:opacity-50"
+            className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 rounded disabled:opacity-50"
           >
-            {loading ? 'Sincronizando...' : 'Enviar y Sincronizar'}
+            {loading ? "Sincronizando..." : "Enviar y Sincronizar"}
           </button>
         </div>
 
-        <div className="border border-slate-800 rounded bg-slate-950 p-4 flex flex-col justify-between">
-          <div>
-            <h3 className="text-sm font-bold text-slate-300 mb-3 border-b border-slate-800 pb-2">
-              REGISTRO DE SINCRONIZACIÓN (PostgreSQL - {inboxDestino})
-            </h3>
-            <div className="space-y-3 max-h-64 overflow-y-auto pr-2">
-              {historial.length === 0 ? (
-                <p className="text-xs text-slate-500 py-6 text-center">No hay registros en este buzón.</p>
-              ) : (
-                historial.map((item) => (
-                  <div key={item.id} className="p-2.5 border-l-2 border-blue-500 bg-slate-900 text-xs rounded space-y-1">
-                    <div className="flex justify-between text-slate-400 font-mono text-[10px]">
-                      <span className="text-blue-400 font-bold">{item.codigo_expediente}</span>
-                      <span suppressHydrationWarning>
-                        {new Date(item.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                      </span>
-                    </div>
-                    <p className="text-slate-200">{item.comunicado}</p>
-                    <div className="text-[10px] text-slate-500 flex justify-between pt-1">
-                      <span>Para: {item.destino}</span>
-                      <span>De: {item.emisor_rol}</span>
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
+        <div className="border border-slate-800 rounded bg-slate-950 p-4">
+          <h3 className="text-sm font-bold text-slate-300 mb-3 border-b border-slate-800 pb-2">
+            REGISTRO DE SINCRONIZACIÓN
+          </h3>
+
+          <div className="space-y-3 max-h-64 overflow-y-auto pr-2">
+            {historial.length === 0 ? (
+              <p className="text-xs text-slate-500 py-6 text-center">
+                No hay registros en este buzón.
+              </p>
+            ) : (
+              historial.map((item: HistorialItem) => (
+                <div
+                  key={item.id}
+                  className="border-b border-slate-800 pb-3"
+                >
+                  <p className="font-bold text-blue-300">
+                    {item.codigo_expediente}
+                  </p>
+
+                  <p className="text-xs text-slate-400">
+                    {item.created_at
+                      ? new Date(item.created_at).toLocaleTimeString("es-EC", {
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })
+                      : "Sin hora"}
+                  </p>
+
+                  <p className="text-sm mt-1">{item.comunicado}</p>
+
+                  <p className="text-xs text-slate-400">
+                    Destino: {item.destino ?? "No especificado"}
+                  </p>
+
+                  <p className="text-xs text-slate-400">
+                    Emisor: {item.emisor_rol ?? "No especificado"}
+                  </p>
+                </div>
+              ))
+            )}
           </div>
         </div>
       </div>
     </div>
   );
 }
+
 
 // --- PANEL DEL DOCENTE CON BOTONES CSV Y TABLAS VISIBLES ---
 function TeacherDashboard({ userProfile }: { userProfile: UserProfile | null }) {
@@ -408,7 +493,7 @@ function TeacherDashboard({ userProfile }: { userProfile: UserProfile | null }) 
   const handleFetchCalificaciones = async () => {
     const API_URL = getApiUrl();
     try {
-      const res = await fetch(`${API_URL}/api/calificaciones`);
+      const res = await fetch(`${API_URL}/api/v1/calificaciones`);
       if (res.ok) {
         const result = await res.json();
         if (Array.isArray(result)) {
@@ -431,7 +516,7 @@ function TeacherDashboard({ userProfile }: { userProfile: UserProfile | null }) 
   const handleFetchAsistencia = async () => {
     const API_URL = getApiUrl();
     try {
-      const res = await fetch(`${API_URL}/api/asistencia`);
+      const res = await fetch(`${API_URL}/api/v1/asistencia`);
       if (res.ok) {
         const result = await res.json();
         if (Array.isArray(result)) {
@@ -458,63 +543,83 @@ function TeacherDashboard({ userProfile }: { userProfile: UserProfile | null }) 
   // --- CONFIRMAR CAMBIOS (Saves to PostgreSQL) ---
 
 const saveCourseData = async () => {
-    const API_URL = getApiUrl();
-    try {
-const payloadGrades = {
-  course_id: selectedCourse,
-  teacher_username: userProfile?.username || 'teacher_math',
-  students: currentCourseStudents.map((s) => ({
-    id: s.id,
-    name: s.name,
-    grade: typeof s.grade === 'number' ? s.grade : (parseFloat(s.grade) || 0.0)
-  }))
-};
-      const payloadAttendance = {
-        course_id: selectedCourse,
-        teacher_username: userProfile?.username || 'teacher_math',
-        students: currentCourseStudents.map((s) => ({
-          codigo: s.id,
-          estudiante: s.name,
-          asistencia: {
-            LUN: s.attendance.lunes,
-            MAR: s.attendance.martes,
-            MIE: s.attendance.miercoles,
-            JUE: s.attendance.jueves,
-            VIE: s.attendance.viernes,
-          }
-        }))
-      };
+  setIsSaving(true);
 
-      const [resGrades, resAttendance] = await Promise.all([
-        fetch(`${API_URL}/api/v1/courses/update-grades`, {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-            'ngrok-skip-browser-warning': 'true'
-          },
-          body: JSON.stringify(payloadGrades)
-        }),
-        fetch(`${API_URL}/api/v1/courses/update-attendance`, {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-            'ngrok-skip-browser-warning': 'true'
-          },
-          body: JSON.stringify(payloadAttendance)
-        })
-      ]);
+  const API_URL = getApiUrl();
 
-      if (!resGrades.ok || !resAttendance.ok) {
-        throw new Error(`Error en el servidor: ${resGrades.status} / ${resAttendance.status}`);
-      }
+  try {
+    const payloadGrades = {
+      course_id: selectedCourse,
+      teacher_username: userProfile?.username || "teacher_math",
+      students: currentCourseStudents.map((s) => ({
+        id: s.id,
+        name: s.name,
+        grade:
+          typeof s.grade === "number"
+            ? s.grade
+            : parseFloat(s.grade) || 0.0,
+      })),
+    };
 
-      alert('¡Cambios guardados exitosamente en PostgreSQL!');
-      handleFetchCalificaciones();
-    } catch (error: any) {
-      console.error('Error al sincronizar:', error);
-      alert(`No se pudo guardar en el servidor. Asegúrate de que FastAPI esté corriendo.\nDetalle: ${error.message}`);
+    const payloadAttendance = {
+      course_id: selectedCourse,
+      teacher_username: userProfile?.username || "teacher_math",
+      students: currentCourseStudents.map((s) => ({
+        codigo: s.id,
+        estudiante: s.name,
+        asistencia: {
+          LUN: s.attendance.lunes,
+          MAR: s.attendance.martes,
+          MIE: s.attendance.miercoles,
+          JUE: s.attendance.jueves,
+          VIE: s.attendance.viernes,
+        },
+      })),
+    };
+
+    const [resGrades, resAttendance] = await Promise.all([
+      fetch(`${API_URL}/api/v1/courses/update-grades`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "ngrok-skip-browser-warning": "true",
+        },
+        body: JSON.stringify(payloadGrades),
+      }),
+
+      fetch(`${API_URL}/api/v1/courses/update-attendance`, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          "ngrok-skip-browser-warning": "true",
+        },
+        body: JSON.stringify(payloadAttendance),
+      }),
+    ]);
+
+    if (!resGrades.ok || !resAttendance.ok) {
+      throw new Error(
+        `Error en el servidor: ${resGrades.status} / ${resAttendance.status}`
+      );
     }
-  };
+
+    alert("¡Cambios guardados exitosamente en PostgreSQL!");
+
+    await handleFetchCalificaciones();
+  } catch (error) {
+    console.error("Error al sincronizar:", error);
+
+    const message =
+      error instanceof Error ? error.message : "Error desconocido";
+
+    alert(
+      `No se pudo guardar en el servidor. Asegúrate de que FastAPI esté corriendo.\nDetalle: ${message}`
+    );
+  } finally {
+    setIsSaving(false);
+  }
+};
+
  
   // --- CSV DOWNLOAD HELPERS ---
   const exportCalificacionesCSV = () => {

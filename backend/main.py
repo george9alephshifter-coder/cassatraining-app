@@ -2,40 +2,48 @@
 import json
 import pytz
 import httpx
-from datetime import datetime
-from fastapi import FastAPI, Depends, HTTPException
-from sqlalchemy import text
 import sys
+
+from datetime import datetime
 from pathlib import Path
 from typing import Optional
-from sqlalchemy.orm import Session
+
+from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
+from sqlalchemy.orm import Session
 
 from backend.database import Base, engine, get_db
-from backend.routers import asistencia, calificaciones, courses, dece, despacho
 from backend.schemas import (
-    ComunicacionCreate,
     DispatchPayload,
     SaveRecordsPayload,
     LessonPlanRequest,
 )
-from backend.models import Calificacion, Asistencia, ComunicacionDECEModel
+from backend.models import Calificacion, Asistencia
+from backend.routers import asistencia, calificaciones, courses, dece, despacho
+
 
 BASE_DIR = Path(__file__).resolve().parent
+
 if str(BASE_DIR) not in sys.path:
     sys.path.append(str(BASE_DIR))
 
+
+# Create database tables
 Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="System CTS API")
+
+app = FastAPI(title="Sistema CTS API")
+
 
 origins = [
-    "https://app.cassatraining.com",
     "https://nextapp-1-eight.vercel.app",
+    "https://app.cassatraining.com",
     "http://localhost:3000",
     "http://127.0.0.1:3000",
     "http://192.168.100.3:3000",
 ]
+
 
 app.add_middleware(
     CORSMiddleware,
@@ -45,21 +53,34 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+# General application routes
 app.include_router(courses.router)
-app.include_router(dece.router)
 app.include_router(despacho.router)
 app.include_router(asistencia.router)
 app.include_router(calificaciones.router, prefix="/api/v1")
 
 
+# IMPORTANT:
+# The DECE router already provides:
+# POST /api/dece/comunicaciones
+# GET  /api/dece/comunicaciones/{curso}
+app.include_router(dece.router)
+
+
 @app.get("/", tags=["Health Check"])
 def read_root():
-    return {"status": "Backend conectado y configurado correctamente"}
+    return {
+        "status": "Backend conectado y configurado correctamente"
+    }
 
-@app.get("/api/health")
+
+@app.get("/api/health", tags=["Health Check"])
 def health_check():
-    return {"status": "online", "engine": "FastAPI running via Uvicorn"}
-
+    return {
+        "status": "online",
+        "engine": "FastAPI running via Uvicorn",
+    }
 
 
 # --- DESPACHO DE REPORTES MULTI-DEPARTAMENTO ---

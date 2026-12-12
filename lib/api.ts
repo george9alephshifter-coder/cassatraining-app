@@ -72,11 +72,11 @@ async function apiRequest<T>(
 }
 
 export function getCalificaciones<T = unknown[]>(): Promise<T> {
-  return apiRequest<T>("/api/calificaciones", { method: "GET" });
+  return apiRequest<T>("/api/v1/calificaciones", { method: "GET" });
 }
 
 export function getAsistencia<T = unknown[]>(): Promise<T> {
-  return apiRequest<T>("/api/asistencia", { method: "GET" });
+  return apiRequest<T>("/api/v1/asistencia", { method: "GET" });
 }
 
 export function updateGrades<T = unknown>(
