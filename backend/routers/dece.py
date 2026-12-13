@@ -4,10 +4,10 @@ from typing import Optional
 import pytz
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
+from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from backend.database import get_db
-from backend.models import ComunicacionDECEModel
 
 
 router = APIRouter()
@@ -30,65 +30,84 @@ def crear_comunicacion(
     payload: ComunicacionCreate,
     db: Session = Depends(get_db),
 ):
+    receptor_rol = (
+        payload.receptor_rol
+        or payload.destino
+        or "DECE"
+    )
+
+    ahora = datetime.now(
+        pytz.timezone("America/Guayaquil")
+    )
+
+    query = text("""
+        INSERT INTO comunicaciones_dece (
+            codigo_expediente,
+            materia,
+            curso,
+            emisor_rol,
+            emisor_id,
+            receptor_rol,
+            comunicado,
+            archivo_url,
+            estado,
+            sincronizado_en
+        )
+        VALUES (
+            :codigo_expediente,
+            :materia,
+            :curso,
+            :emisor_rol,
+            :emisor_id,
+            :receptor_rol,
+            :comunicado,
+            :archivo_url,
+            :estado,
+            :sincronizado_en
+        )
+        RETURNING
+            id,
+            codigo_expediente,
+            materia,
+            curso,
+            emisor_rol,
+            emisor_id,
+            receptor_rol,
+            comunicado,
+            archivo_url,
+            estado,
+            sincronizado_en
+    """)
+
+    parameters = {
+        "codigo_expediente": (
+            payload.codigo_expediente
+            or "REPORTE-GENERAL"
+        ),
+        "materia": payload.materia or "General",
+        "curso": payload.curso or "General",
+        "emisor_rol": payload.emisor_rol or "DOCENTE",
+        "emisor_id": payload.emisor_id or "SISTEMA-001",
+        "receptor_rol": receptor_rol,
+        "comunicado": payload.comunicado,
+        "archivo_url": payload.archivo_url,
+        "estado": "ENVIADO",
+        "sincronizado_en": ahora,
+    }
+
     try:
-        # receptor_rol is required by PostgreSQL.
-        # The frontend sends the destination as "destino".
-        receptor_rol = (
-            payload.receptor_rol
-            or payload.destino
-            or "DECE"
-        )
-
-        ahora = datetime.now(
-            pytz.timezone("America/Guayaquil")
-        )
-
-        nuevo_mensaje = ComunicacionDECEModel(
-            codigo_expediente=(
-                payload.codigo_expediente
-                or "REPORTE-GENERAL"
-            ),
-            materia=payload.materia or "General",
-            curso=payload.curso or "General",
-            emisor_rol=payload.emisor_rol or "DOCENTE",
-            emisor_id=payload.emisor_id or "SISTEMA-001",
-            receptor_rol=receptor_rol,
-            comunicado=payload.comunicado,
-            archivo_url=payload.archivo_url,
-            estado="ENVIADO",
-            sincronizado_en=ahora,
-        )
-
-        db.add(nuevo_mensaje)
+        result = db.execute(query, parameters)
+        saved = result.mappings().one()
         db.commit()
-        db.refresh(nuevo_mensaje)
 
         return {
             "status": "success",
             "message": "Comunicado guardado correctamente",
-            "data": {
-                "id": nuevo_mensaje.id,
-                "codigo_expediente": (
-                    nuevo_mensaje.codigo_expediente
-                ),
-                "materia": nuevo_mensaje.materia,
-                "curso": nuevo_mensaje.curso,
-                "emisor_rol": nuevo_mensaje.emisor_rol,
-                "receptor_rol": nuevo_mensaje.receptor_rol,
-                "comunicado": nuevo_mensaje.comunicado,
-                "estado": nuevo_mensaje.estado,
-                "sincronizado_en": (
-                    nuevo_mensaje.sincronizado_en
-                ),
-            },
+            "data": dict(saved),
         }
 
     except Exception as error:
         db.rollback()
-
-        print(
-            f"ERROR guardando comunicación DECE: {error}"
-        )
 
         raise HTTPException(
             status_code=500,
@@ -101,13 +120,23 @@ def obtener_historial_curso(
     curso: str,
     db: Session = Depends(get_db),
 ):
-    return (
-        db.query(ComunicacionDECEModel)
-        .filter(
-            ComunicacionDECEModel.curso == curso
-        )
-        .order_by(
-            ComunicacionDECEModel.sincronizado_en.desc()
-        )
-        .all()
-    )
+    query = text("""
+        SELECT
+            id,
+            codigo_expediente,
+            materia,
+            curso,
+            emisor_rol,
+            emisor_id,
+            receptor_rol,
+            comunicado,
+            archivo_url,
+            estado,
+            sincronizado_en
+        FROM comunicaciones_dece
+        WHERE curso = :curso
+        ORDER BY sincronizado_en DESC
+    """)
+
+    result = db.execute(query, {"curso": curso})
+    return [dict(row) for row in result.mappings().all()]
