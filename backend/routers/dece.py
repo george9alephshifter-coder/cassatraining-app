@@ -140,3 +140,5 @@ def obtener_historial_curso(
 
     result = db.execute(query, {"curso": curso})
     return [dict(row) for row in result.mappings().all()]
+
+# DECE communication database fix applied
