@@ -271,16 +271,17 @@ function ModuloDespachoDECE({
   try {
     const API_URL = getApiUrl().replace(/\/+$/, "");
 
-    const endpoint = `${API_URL}/api/dece/comunicaciones/${encodeURIComponent(
-      cursoActual
-    )}`;
-
-    const res = await fetch(endpoint, {
-      method: "GET",
-      headers: {
-        Accept: "application/json",
-      },
-    });
+    const res = await fetch(
+      `${API_URL}/api/dece/comunicaciones/${encodeURIComponent(
+        cursoActual
+      )}`,
+      {
+        method: "GET",
+        headers: {
+          Accept: "application/json",
+        },
+      }
+    );
 
     if (!res.ok) {
       const errorText = await res.text();
@@ -296,12 +297,7 @@ function ModuloDespachoDECE({
   }
 };
 
-
-  useEffect(() => {
-    void cargarHistorial();
-  }, [inboxDestino]);
-
-  const enviarComunicado = async () => {
+const enviarComunicado = async () => {
   if (!comunicado.trim()) {
     alert("Escribe un comunicado antes de enviarlo.");
     return;
@@ -312,6 +308,7 @@ function ModuloDespachoDECE({
   try {
     const API_URL = getApiUrl().replace(/\/+$/, "");
 
+    // payload belongs here, before fetch
     const payload = {
       codigo_expediente:
         expediente.trim() || "Sin Expediente Asignado",
@@ -323,24 +320,21 @@ function ModuloDespachoDECE({
       destino,
     };
 
-    const endpoint = `${API_URL}/api/dece/comunicaciones`;
-
-    console.log("Enviando POST a:", endpoint);
-    console.log("Payload:", payload);
-
-    const res = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        Accept: "application/json",
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(payload),
-    });
-
-    const responseText = await res.text();
+    const res = await fetch(
+      `${API_URL}/api/dece/comunicaciones`,
+      {
+        method: "POST",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      }
+    );
 
     if (!res.ok) {
-      throw new Error(`Error ${res.status}: ${responseText}`);
+      const errorText = await res.text();
+      throw new Error(`Error ${res.status}: ${errorText}`);
     }
 
     setComunicado("");
@@ -360,7 +354,6 @@ function ModuloDespachoDECE({
     setLoading(false);
   }
 };
-
 
 
   return (
