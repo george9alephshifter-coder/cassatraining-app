@@ -1,41 +1,30 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import { API_BASE_URL, defaultHeaders } from '@/lib/api';
+import React, { useEffect, useState } from 'react';
+import { defaultHeaders } from '@/lib/api';
 
-// --- CONFIGURACIÓN BASE DE API BACKEND ---
-const getApiUrl = (): string => {
-  if (process.env.NEXT_PUBLIC_API_URL) {
-    return process.env.NEXT_PUBLIC_API_URL.replace(/\/+$/, "");
-  }
+const getApiUrl = (): string =>
+  process.env.NEXT_PUBLIC_API_URL?.replace(/\/+$/, '') ||
+  'http://127.0.0.1:8000';
 
-  return "http://127.0.0.1:8000";
-};
-
-
-
-// --- TIPOS E INTERFACES DE TS ---
-
-// After (cleaner, no helper function needed)
-fetch(`${API_BASE_URL}/api/health`, { headers: defaultHeaders })
-// --- TIPOS E INTERFACES DE TS ---
-export type UserRole = 'DOCENTE' | 'DECE' | 'VICERRECTORADO' | 'RECTORADO';
-
+export type UserRole =
+  | 'DOCENTE'
+  | 'DECE'
+  | 'VICERRECTORADO'
+  | 'RECTORADO';
 
 interface UserRecord {
-  password?: string;
+  password: string;
   role: string;
   name: string;
-  subject?: string;
-  cedula?: string;
+  subject: string;
 }
 
 interface UserProfile {
+  username: string;
   name: string;
   role: string;
-  username: string;
   subject: string;
-  cedula?: string;
 }
 
 interface AttendanceDays {
@@ -44,417 +33,464 @@ interface AttendanceDays {
   miercoles: boolean;
   jueves: boolean;
   viernes: boolean;
-  [key: string]: boolean;
+}
+
+interface QuimestreGrades {
+  parcial1: number;
+  parcial2: number;
+  examen: number;
+  final: number;
+}
+
+interface StudentGrades {
+  quimestre1: QuimestreGrades;
+  quimestre2: QuimestreGrades;
+  promedioFinal: number;
 }
 
 interface StudentData {
   id: string;
   name: string;
-  grade: string | number;
+  grades: StudentGrades;
   attendance: AttendanceDays;
-}
-
-interface Calificacion {
-  id: number | string;
-  course_id: string;
-  student_id: string;
-  grade: number;
-  updated_at: string;
-}
-
-interface AsistenciaRecord {
-  id: number | string;
-  course_id: string;
-  student_id: string;
-  lunes: boolean;
-  martes: boolean;
-  miercoles: boolean;
-  jueves: boolean;
-  viernes: boolean;
-  updated_at: string;
 }
 
 interface HistorialItem {
   id: number | string;
   codigo_expediente: string;
-  materia?: string | null;
-  curso?: string | null;
-  emisor_rol?: string | null;
-  receptor_rol?: string | null;
   comunicado: string;
-  estado?: string | null;
   destino?: string | null;
-  sincronizado_en?: string | null;
+  emisor_rol?: string | null;
   created_at?: string | null;
 }
 
+type GradePeriod = 'quimestre1' | 'quimestre2';
 
-function formatTime(date: string | null): string {
-  if (!date) {
-    return "Sin hora";
-  }
+type GradeField = 'parcial1' | 'parcial2' | 'examen';
 
-  const parsedDate = new Date(date);
-
-  if (Number.isNaN(parsedDate.getTime())) {
-    return "Fecha inválida";
-  }
-
-  return parsedDate.toLocaleTimeString("es-EC", {
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-}
-
-const DAYS_OF_WEEK: (keyof AttendanceDays)[] = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes'];
+const DAYS_OF_WEEK: (keyof AttendanceDays)[] = [
+  'lunes',
+  'martes',
+  'miercoles',
+  'jueves',
+  'viernes',
+];
 
 const TEACHER_COURSES: Record<string, string[]> = {
-  default: [
-    '8vo EGB - Paralelo A', '8vo EGB - Paralelo B', '8vo EGB - Paralelo C',
-    '9no EGB - Paralelo A', '9no EGB - Paralelo B', '9no EGB - Paralelo C',
-    '10mo EGB - Paralelo A', '10mo EGB - Paralelo B', '10mo EGB - Paralelo C',
-    '1ro BGU - Paralelo A', '1ro BGU - Paralelo B', '1ro BGU - Paralelo C',
-    '2do BGU - Paralelo A', '2do BGU - Paralelo B', '2do BGU - Paralelo C',
-    '3ro BGU - Paralelo A', '3ro BGU - Paralelo B', '3ro BGU - Paralelo C',
+  teacher_math: [
+    '8vo EGB - Paralelo A',
+    '8vo EGB - Paralelo B',
+    '9no EGB - Paralelo A',
+  ],
+  teacher_fis: [
+    '9no EGB - Paralelo B',
+    '10mo EGB - Paralelo A',
+    '10mo EGB - Paralelo B',
+  ],
+  teacher_qui: [
+    '10mo EGB - Paralelo C',
+    '1ro BGU - Paralelo A',
+    '1ro BGU - Paralelo B',
+  ],
+  teacher_len: [
+    '1ro BGU - Paralelo C',
+    '2do BGU - Paralelo A',
+    '2do BGU - Paralelo B',
+  ],
+  teacher_his: [
+    '2do BGU - Paralelo C',
+    '3ro BGU - Paralelo A',
+    '3ro BGU - Paralelo B',
+  ],
+  teacher_ing: [
+    '3ro BGU - Paralelo C',
+    '8vo EGB - Paralelo C',
+    '9no EGB - Paralelo C',
   ],
 };
 
 const USER_DATABASE: Record<string, UserRecord> = {
-  teacher_math: { password: 'math2026', role: 'Docente de Matemáticas', name: 'Hugo Peña Ortiz', subject: 'Matemáticas' },
-  teacher_edf: { password: 'edf2026', role: 'Docente de Educación Física', name: 'Miguel Cárdenas Torres', subject: 'Educación Física' },
-  teacher_ing: { password: 'ing2026', role: 'Docente de Inglés', name: 'María Lopez Paredes', subject: 'Inglés' },
-  teacher_fis: { password: 'fis2026', role: 'Docente de Física', name: 'Diego Castro Romero', subject: 'Física' },
-  teacher_bio: { password: 'bio2026', role: 'Docente de Biología', name: 'Gabriela Salazar Benitez', subject: 'Biología' },
-  teacher_fil: { password: 'fil2026', role: 'Docente de Filosofía', name: 'Ricardo Mendoza Castillo', subject: 'Filosofía' },
-  teacher_his: { password: 'his2026', role: 'Docente de Historia', name: 'Pedro Martínez Suárez', subject: 'Historia' },
-  teacher_qui: { password: 'qui2026', role: 'Docente de Química', name: 'Carolina Zambrano Pérez', subject: 'Química' },
-  teacher_art: { password: 'art2026', role: 'Docente de Educación Cultural y Artística', name: 'Gabriela Guamote Flores', subject: 'Arte' },
-  teacher_emp: { password: 'emp2026', role: 'Docente de Emprendimiento y Gestión', name: 'Sebastián Herrera Vega', subject: 'Emprendimiento' },
-  teacher_len: { password: 'len2026', role: 'Docente de Lengua y Literatura', name: 'María Cevallos Paredes', subject: 'Lengua' },
-  student001:  { password: '0012026', role: 'Estudiante_001', name: 'Carlos Vargas', subject: 'General' },
-  rectora_user: { password: 'rectora2026', role: 'Rectora', name: 'Msc. Rectora Institucional', subject: 'Dirección' },
-  vicerrectora_user: { password: 'vice2026', role: 'Vicerrectora', name: 'Msc. Vicerrectora Académica', subject: 'Vicerrectorado' },
-  secretaria_user: { password: 'secre2026', role: 'Secretaría', name: 'Secretaría General', subject: 'Secretaría' },
-  dece_user: { password: 'dece2026', role: 'DECE', name: 'Psic. DECE Institucional', subject: 'DECE' },
+  teacher_math: {
+    password: 'math2026',
+    role: 'Docente de Matemáticas',
+    name: 'Hugo Peña Ortiz',
+    subject: 'Matemáticas',
+  },
+  teacher_fis: {
+    password: 'fis2026',
+    role: 'Docente de Física',
+    name: 'Diego Castro Romero',
+    subject: 'Física',
+  },
+  teacher_qui: {
+    password: 'qui2026',
+    role: 'Docente de Química',
+    name: 'Carolina Zambrano Pérez',
+    subject: 'Química',
+  },
+  teacher_len: {
+    password: 'len2026',
+    role: 'Docente de Lengua y Literatura',
+    name: 'María Cevallos Paredes',
+    subject: 'Lengua y Literatura',
+  },
+  teacher_his: {
+    password: 'his2026',
+    role: 'Docente de Historia',
+    name: 'Pedro Martínez Suárez',
+    subject: 'Historia',
+  },
+  teacher_ing: {
+    password: 'ing2026',
+    role: 'Docente de Inglés',
+    name: 'María López Paredes',
+    subject: 'Inglés',
+  },
+  dece_user: {
+    password: 'dece2026',
+    role: 'DECE',
+    name: 'Psic. DECE Institucional',
+    subject: 'DECE',
+  },
+  vicerrectora_user: {
+    password: 'vice2026',
+    role: 'Vicerrectora',
+    name: 'Msc. Vicerrectora Académica',
+    subject: 'Vicerrectorado',
+  },
+  rectora_user: {
+    password: 'rectora2026',
+    role: 'Rectora',
+    name: 'Msc. Rectora Institucional',
+    subject: 'Dirección',
+  },
 };
 
-const INITIAL_STUDENTS_BY_COURSE: Record<string, StudentData[]> = {
-  '8vo EGB - Paralelo A': [
-    { id: '8A-001', name: 'Ariel Santillán Vega', grade: '8.8', attendance: { lunes: true, martes: true, miercoles: true, jueves: true, viernes: true } },
-    { id: '8A-002', name: 'Camila Esperanza Rios', grade: '9.2', attendance: { lunes: true, martes: true, miercoles: true, jueves: false, viernes: true } },
-    { id: '8A-003', name: 'Dylan Javier Mendieta', grade: '7.0', attendance: { lunes: true, martes: false, miercoles: true, jueves: true, viernes: false } },
-  ],
-  '8vo EGB - Paralelo B': [
-    { id: '8B-001', name: 'Bruno Alejandro Díaz', grade: '8.1', attendance: { lunes: true, martes: true, miercoles: true, jueves: true, viernes: true } },
-    { id: '8B-002', name: 'Elena Sofía Cisneros', grade: '6.5', attendance: { lunes: false, martes: true, miercoles: true, jueves: true, viernes: true } },
-    { id: '8B-003', name: 'Ignacio Javier Paredes', grade: '9.4', attendance: { lunes: true, martes: true, miercoles: false, jueves: true, viernes: true } },
-  ],
-  '8vo EGB - Paralelo C': [
-    { id: '8C-001', name: 'Mateo Sebastián Lasso', grade: '7.4', attendance: { lunes: true, martes: true, miercoles: false, jueves: true, viernes: true } },
-    { id: '8C-002', name: 'Valeria Nicole Gomez', grade: '8.9', attendance: { lunes: true, martes: true, miercoles: true, jueves: true, viernes: true } },
-    { id: '8C-003', name: 'Isaac Daniel Altamirano', grade: '8.0', attendance: { lunes: true, martes: true, miercoles: true, jueves: false, viernes: true } },
-  ],
-  '9no EGB - Paralelo A': [
-    { id: '9A-001', name: 'Alan Josué Barahona', grade: '8.5', attendance: { lunes: true, martes: true, miercoles: true, jueves: true, viernes: true } },
-    { id: '9A-002', name: 'Bianca Estefanía Loza', grade: '9.0', attendance: { lunes: true, martes: false, miercoles: true, jueves: true, viernes: true } },
-    { id: '9A-003', name: 'Carlos Andrés Morán', grade: '6.9', attendance: { lunes: true, martes: true, miercoles: true, jueves: false, viernes: false } },
-  ],
-  '9no EGB - Paralelo B': [
-    { id: '9B-001', name: 'Daniela Belén Proaño', grade: '7.8', attendance: { lunes: true, martes: true, miercoles: true, jueves: true, viernes: true } },
-    { id: '9B-002', name: 'Emilio Rafael Andrade', grade: '8.3', attendance: { lunes: true, martes: true, miercoles: false, jueves: true, viernes: true } },
-    { id: '9B-003', name: 'Fiorella María Solís', grade: '9.6', attendance: { lunes: true, martes: true, miercoles: true, jueves: true, viernes: true } },
-  ],
-  '9no EGB - Paralelo C': [
-    { id: '9C-001', name: 'Gonzalo Xavier Ortega', grade: '7.2', attendance: { lunes: true, martes: false, miercoles: true, jueves: true, viernes: true } },
-    { id: '9C-002', name: 'Hanna Valentina Vaca', grade: '8.7', attendance: { lunes: true, martes: true, miercoles: true, jueves: true, viernes: false } },
-    { id: '9C-003', name: 'Ian Stefano Burbano', grade: '9.1', attendance: { lunes: true, martes: true, miercoles: true, jueves: true, viernes: true } },
-  ],
-  '10mo EGB - Paralelo A': [
-    { id: '10A-001', name: 'Lucas Gabriel Mendoza', grade: '9.5', attendance: { lunes: true, martes: true, miercoles: true, jueves: true, viernes: true } },
-    { id: '10A-002', name: 'Doménica Paz Miño', grade: '8.1', attendance: { lunes: true, martes: false, miercoles: true, jueves: true, viernes: true } },
-    { id: '10A-003', name: 'Joaquín Andrés Flores', grade: '7.6', attendance: { lunes: true, martes: true, miercoles: true, jueves: false, viernes: true } },
-  ],
-  '10mo EGB - Paralelo B': [
-    { id: '10B-001', name: 'Santiago Esteban Cruz', grade: '5.9', attendance: { lunes: true, martes: true, miercoles: true, jueves: true, viernes: false } },
-    { id: '10B-002', name: 'Paula Andrea Villamar', grade: '9.0', attendance: { lunes: true, martes: true, miercoles: true, jueves: true, viernes: true } },
-    { id: '10B-003', name: 'Kevin Alexander Pinto', grade: '6.2', attendance: { lunes: false, martes: false, miercoles: true, jueves: true, viernes: true } },
-  ],
-  '10mo EGB - Paralelo C': [
-    { id: '10C-001', name: 'Melany Nicole Grijalva', grade: '8.9', attendance: { lunes: true, martes: true, miercoles: true, jueves: true, viernes: true } },
-    { id: '10C-002', name: 'Néstor Fabian Aguirre', grade: '7.3', attendance: { lunes: true, martes: true, miercoles: false, jueves: true, viernes: true } },
-    { id: '10C-003', name: 'Olga María Constante', grade: '9.8', attendance: { lunes: true, martes: true, miercoles: true, jueves: true, viernes: true } },
-  ],
-  '1ro BGU - Paralelo A': [
-    { id: '1A-001', name: 'Mateo Alejandro Benavides', grade: '7.9', attendance: { lunes: true, martes: true, miercoles: false, jueves: true, viernes: true } },
-    { id: '1A-002', name: 'Sofia Valentina Morales', grade: '8.5', attendance: { lunes: true, martes: true, miercoles: true, jueves: true, viernes: true } },
-    { id: '1A-003', name: 'Gabriel Esteban Cárdenas', grade: '9.0', attendance: { lunes: true, martes: true, miercoles: true, jueves: false, viernes: true } },
-  ],
-  '1ro BGU - Paralelo B': [
-    { id: '1B-001', name: 'Isabella Doménica Paredes', grade: '8.2', attendance: { lunes: true, martes: true, miercoles: true, jueves: true, viernes: true } },
-    { id: '1B-002', name: 'Joaquín Andrés Salazar', grade: '6.8', attendance: { lunes: true, martes: false, miercoles: false, jueves: true, viernes: true } },
-    { id: '1B-003', name: 'Pamela Alejandra Tello', grade: '7.5', attendance: { lunes: true, martes: true, miercoles: true, jueves: true, viernes: false } },
-  ],
-  '1ro BGU - Paralelo C': [
-    { id: '1C-001', name: 'Daniel Fernando Ortíz', grade: '7.5', attendance: { lunes: true, martes: true, miercoles: true, jueves: true, viernes: false } },
-    { id: '1C-002', name: 'Rebeca Estefanía Lara', grade: '8.8', attendance: { lunes: true, martes: true, miercoles: true, jueves: true, viernes: true } },
-    { id: '1C-003', name: 'Samuel Isaac Guano', grade: '9.1', attendance: { lunes: false, martes: true, miercoles: true, jueves: true, viernes: true } },
-  ],
-  '2do BGU - Paralelo A': [
-    { id: '2A-001', name: 'Sebastián Marcelo Torres', grade: '9.1', attendance: { lunes: true, martes: true, miercoles: true, jueves: true, viernes: true } },
-    { id: '2A-002', name: 'Tatiana Gisella Mora', grade: '8.0', attendance: { lunes: true, martes: true, miercoles: false, jueves: true, viernes: true } },
-    { id: '2A-003', name: 'Ulises Ubaldo Donoso', grade: '6.7', attendance: { lunes: true, martes: false, miercoles: true, jueves: false, viernes: true } },
-  ],
-  '2do BGU - Paralelo B': [
-    { id: '2B-001', name: 'Nicolás Javier Guerrero', grade: '6.5', attendance: { lunes: true, martes: false, miercoles: true, jueves: true, viernes: true } },
-    { id: '2B-002', name: 'Mónica Ana Gomez', grade: '8.9', attendance: { lunes: true, martes: true, miercoles: true, jueves: true, viernes: true } },
-    { id: '2B-003', name: 'Valerie Dayana Cobo', grade: '7.9', attendance: { lunes: true, martes: true, miercoles: true, jueves: false, viernes: false } },
-  ],
-  '2do BGU - Paralelo C': [
-    { id: '2C-001', name: 'David Alejandro Moncayo', grade: '7.8', attendance: { lunes: true, martes: true, miercoles: true, jueves: false, viernes: true } },
-    { id: '2C-002', name: 'William Roberto Fierro', grade: '8.4', attendance: { lunes: true, martes: true, miercoles: true, jueves: true, viernes: true } },
-    { id: '2C-003', name: 'Ximena Clarisa Rubio', grade: '9.3', attendance: { lunes: false, martes: true, miercoles: true, jueves: true, viernes: true } },
-  ],
-  '3ro BGU - Paralelo A': [
-    { id: '3A-001', name: 'Julian Eduardo Zambrano', grade: '5.9', attendance: { lunes: true, martes: false, miercoles: true, jueves: true, viernes: true } },
-    { id: '3A-002', name: 'Yadira Paulina Terán', grade: '8.6', attendance: { lunes: true, martes: true, miercoles: true, jueves: true, viernes: true } },
-    { id: '3A-003', name: 'Zacarias Josué Vera', grade: '7.2', attendance: { lunes: true, martes: true, miercoles: false, jueves: true, viernes: false } },
-  ],
-  '3ro BGU - Paralelo B': [
-    { id: '3B-001', name: 'Andrea Carolina Mendoza', grade: '8.7', attendance: { lunes: true, martes: true, miercoles: true, jueves: true, viernes: true } },
-    { id: '3B-002', name: 'Christian David Palacios', grade: '6.9', attendance: { lunes: true, martes: false, miercoles: true, jueves: true, viernes: true } },
-    { id: '3B-003', name: 'Diana Elizabeth Medina', grade: '9.5', attendance: { lunes: true, martes: true, miercoles: true, jueves: false, viernes: true } },
-  ],
-  '3ro BGU - Paralelo C': [
-    { id: '3C-001', name: 'Valeria Nicole Silva', grade: '9.2', attendance: { lunes: true, martes: true, miercoles: true, jueves: true, viernes: true } },
-    { id: '3C-002', name: 'Erick Francisco Viteri', grade: '8.1', attendance: { lunes: true, martes: true, miercoles: false, jueves: true, viernes: true } },
-    { id: '3C-003', name: 'Génesis Viviana Coello', grade: '7.4', attendance: { lunes: false, martes: true, miercoles: true, jueves: true, viernes: false } },
-  ],
+const calculateQuimestre = (
+  parcial1: number,
+  parcial2: number,
+  examen: number
+): number => {
+  const parciales = (parcial1 + parcial2) / 2;
+  return Number((parciales * 0.8 + examen * 0.2).toFixed(2));
 };
 
-const getNormalizedRole = (roleStr?: string): UserRole => {
-  if (!roleStr) return 'DOCENTE';
-  const r = roleStr.toUpperCase();
-  if (r.includes('RECTOR') && !r.includes('VICE')) return 'RECTORADO';
-  if (r.includes('VICE')) return 'VICERRECTORADO';
-  if (r.includes('DECE')) return 'DECE';
-  return 'DOCENTE';
+const createGrades = (base: number): StudentGrades => {
+  const createPeriod = (): QuimestreGrades => ({
+    parcial1: base,
+    parcial2: base,
+    examen: base,
+    final: calculateQuimestre(base, base, base),
+  });
+
+  const quimestre1 = createPeriod();
+  const quimestre2 = createPeriod();
+
+  return {
+    quimestre1,
+    quimestre2,
+    promedioFinal: Number(
+      ((quimestre1.final + quimestre2.final) / 2).toFixed(2)
+    ),
+  };
 };
 
-const downloadCSVFile = (filename: string, content: string) => {
-  const blob = new Blob(['\uFEFF' + content], { type: 'text/csv;charset=utf-8;' });
+const ALL_COURSES = [
+  '8vo EGB - Paralelo A',
+  '8vo EGB - Paralelo B',
+  '8vo EGB - Paralelo C',
+  '9no EGB - Paralelo A',
+  '9no EGB - Paralelo B',
+  '9no EGB - Paralelo C',
+  '10mo EGB - Paralelo A',
+  '10mo EGB - Paralelo B',
+  '10mo EGB - Paralelo C',
+  '1ro BGU - Paralelo A',
+  '1ro BGU - Paralelo B',
+  '1ro BGU - Paralelo C',
+  '2do BGU - Paralelo A',
+  '2do BGU - Paralelo B',
+  '2do BGU - Paralelo C',
+  '3ro BGU - Paralelo A',
+  '3ro BGU - Paralelo B',
+  '3ro BGU - Paralelo C',
+];
+
+const STUDENT_NAMES = [
+  'Ariel Santillán Vega',
+  'Camila Esperanza Ríos',
+  'Dylan Javier Mendieta',
+  'Bruno Alejandro Díaz',
+  'Elena Sofía Cisneros',
+  'Ignacio Javier Paredes',
+  'Mateo Sebastián Lasso',
+  'Valeria Nicole Gómez',
+  'Isaac Daniel Altamirano',
+  'Alan Josué Barahona',
+  'Bianca Estefanía Loza',
+  'Carlos Andrés Morán',
+  'Daniela Belén Proaño',
+  'Emilio Rafael Andrade',
+  'Fiorella María Solís',
+  'Gonzalo Xavier Ortega',
+  'Hanna Valentina Vaca',
+  'Ian Stefano Burbano',
+  'Lucas Gabriel Mendoza',
+  'Doménica Paz Miño',
+];
+
+const getCourseCode = (course: string): string => {
+  const match = course.match(/^(\d+)(?:ro|to|mo|vo|no|do)/i);
+  const parallel = course.match(/Paralelo ([A-C])/i)?.[1] || 'A';
+
+  return `${match?.[1] || 'X'}${parallel.toUpperCase()}`;
+};
+
+const createAttendance = (index: number): AttendanceDays => ({
+  lunes: index % 7 !== 0,
+  martes: index % 5 !== 0,
+  miercoles: index % 6 !== 0,
+  jueves: index % 8 !== 0,
+  viernes: index % 4 !== 0,
+});
+
+const createStudentsForCourse = (
+  course: string
+): StudentData[] => {
+  const courseCode = getCourseCode(course);
+
+  return Array.from({ length: 20 }, (_, index) => {
+    const number = index + 1;
+    const grade = Number(
+      (6 + ((index * 7) % 40) / 10).toFixed(1)
+    );
+
+    return {
+      id: `${courseCode}-${String(number).padStart(3, '0')}`,
+      name: STUDENT_NAMES[index],
+      grades: createGrades(grade),
+      attendance: createAttendance(number),
+    };
+  });
+};
+
+const INITIAL_STUDENTS_BY_COURSE: Record<
+  string,
+  StudentData[]
+> = Object.fromEntries(
+  ALL_COURSES.map((course) => [
+    course,
+    createStudentsForCourse(course),
+  ])
+);
+
+const parseGrade = (value: string): number => {
+  const number = Number(value.replace(',', '.'));
+
+  if (Number.isNaN(number)) return 0;
+
+  return Math.min(10, Math.max(0, number));
+};
+
+const downloadCSVFile = (
+  filename: string,
+  content: string
+): void => {
+  const blob = new Blob(['\uFEFF' + content], {
+    type: 'text/csv;charset=utf-8;',
+  });
+
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
+
   link.href = url;
   link.download = filename;
   link.click();
+
+  URL.revokeObjectURL(url);
 };
 
-// --- MÓDULO UNIFICADO DE COMUNICACIONES Y SINCRONIZACIÓN ---
+const getTeacherCourses = (username?: string): string[] => {
+  return TEACHER_COURSES[username || ''] || [];
+};
+
+const getNormalizedRole = (role?: string): UserRole => {
+  const value = (role || '').toUpperCase();
+
+  if (value.includes('RECTOR') && !value.includes('VICE')) {
+    return 'RECTORADO';
+  }
+
+  if (value.includes('VICE')) return 'VICERRECTORADO';
+  if (value.includes('DECE')) return 'DECE';
+
+  return 'DOCENTE';
+};
+
 function ModuloDespachoDECE({
   cursoActual,
   materiaActual,
-  emisorRol = "Docente",
-  inboxDestino = "DECE",
+  emisorRol = 'Docente',
+  inboxDestino = 'DECE',
 }: {
   cursoActual: string;
   materiaActual: string;
   emisorRol?: string;
   inboxDestino?: string;
 }) {
-  const [comunicado, setComunicado] = useState("");
-  const [destino, setDestino] = useState("DECE");
-  const [expediente, setExpediente] = useState("");
+  const [comunicado, setComunicado] = useState('');
+  const [destino, setDestino] = useState('DECE');
+  const [expediente, setExpediente] = useState('');
   const [historial, setHistorial] = useState<HistorialItem[]>([]);
   const [loading, setLoading] = useState(false);
 
   const cargarHistorial = async () => {
-  try {
-    const API_URL = getApiUrl().replace(/\/+$/, "");
+    try {
+      const response = await fetch(
+        `${getApiUrl()}/api/dece/comunicaciones/${encodeURIComponent(
+          cursoActual
+        )}`,
+        {
+          headers: {
+            ...defaultHeaders,
+            Accept: 'application/json',
+          },
+        }
+      );
 
-    const res = await fetch(
-      `${API_URL}/api/dece/comunicaciones/${encodeURIComponent(
-        cursoActual
-      )}`,
-      {
-        method: "GET",
-        headers: {
-          Accept: "application/json",
-        },
-      }
-    );
+      if (!response.ok) throw new Error(`Error ${response.status}`);
 
-    if (!res.ok) {
-      const errorText = await res.text();
-      throw new Error(`Error ${res.status}: ${errorText}`);
+      const data = await response.json();
+      setHistorial(Array.isArray(data) ? data : []);
+    } catch (error) {
+      console.error('Error cargando historial:', error);
+      setHistorial([]);
+    }
+  };
+
+  useEffect(() => {
+    cargarHistorial();
+  }, [cursoActual]);
+
+  const enviarComunicado = async () => {
+    if (!comunicado.trim()) {
+      alert('Escribe un comunicado antes de enviarlo.');
+      return;
     }
 
-    const data = await res.json();
+    setLoading(true);
 
-    setHistorial(Array.isArray(data) ? data : []);
-  } catch (error) {
-    console.error("Error cargando historial:", error);
-    setHistorial([]);
-  }
-};
+    try {
+      const response = await fetch(
+        `${getApiUrl()}/api/dece/comunicaciones`,
+        {
+          method: 'POST',
+          headers: {
+            ...defaultHeaders,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            codigo_expediente:
+              expediente.trim() || 'Sin Expediente Asignado',
+            materia: materiaActual,
+            curso: cursoActual,
+            emisor_rol: emisorRol,
+            emisor_id: `${emisorRol}-001`,
+            comunicado: comunicado.trim(),
+            destino,
+          }),
+        }
+      );
 
-const enviarComunicado = async () => {
-  if (!comunicado.trim()) {
-    alert("Escribe un comunicado antes de enviarlo.");
-    return;
-  }
-
-  setLoading(true);
-
-  try {
-    const API_URL = getApiUrl().replace(/\/+$/, "");
-
-    // payload belongs here, before fetch
-    const payload = {
-      codigo_expediente:
-        expediente.trim() || "Sin Expediente Asignado",
-      materia: materiaActual,
-      curso: cursoActual,
-      emisor_rol: emisorRol,
-      emisor_id: `${emisorRol}-001`,
-      comunicado: comunicado.trim(),
-      destino,
-    };
-
-    const res = await fetch(
-      `${API_URL}/api/dece/comunicaciones`,
-      {
-        method: "POST",
-        headers: {
-          Accept: "application/json",
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
+      if (!response.ok) {
+        throw new Error(`Error ${response.status}`);
       }
-    );
 
-    if (!res.ok) {
-      const errorText = await res.text();
-      throw new Error(`Error ${res.status}: ${errorText}`);
+      setComunicado('');
+      setExpediente('');
+      await cargarHistorial();
+
+      alert('Comunicado enviado correctamente.');
+    } catch (error) {
+      console.error('Error enviando comunicado:', error);
+      alert('No se pudo enviar el comunicado.');
+    } finally {
+      setLoading(false);
     }
-
-    setComunicado("");
-    setExpediente("");
-
-    await cargarHistorial();
-
-    alert("Comunicado enviado correctamente.");
-  } catch (error) {
-    console.error("Error enviando comunicado:", error);
-
-    const message =
-      error instanceof Error ? error.message : "Error desconocido";
-
-    alert(`No se pudo enviar el comunicado.\n\n${message}`);
-  } finally {
-    setLoading(false);
-  }
-};
-
+  };
 
   return (
-    <div className="bg-slate-900 text-slate-100 p-6 rounded-xl border border-slate-800 mt-6 shadow-xl">
+    <section className="bg-slate-900 text-slate-100 p-6 rounded-xl border border-slate-800 mt-6">
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-xl font-bold text-blue-400">
-          Módulo Institucional {emisorRol} ({materiaActual})
+          Módulo {emisorRol}
         </h2>
 
-        <div className="text-xs text-slate-400">
-          Buzón activo:{" "}
-          <span className="text-white font-bold">{inboxDestino}</span>
-        </div>
+        <span className="text-xs text-slate-400">
+          Buzón:{' '}
+          <strong className="text-white">{inboxDestino}</strong>
+        </span>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-semibold uppercase text-slate-400 mb-1">
-            Código de Caso / Expediente
-          </label>
-
           <input
-            type="text"
             value={expediente}
-            onChange={(e) => setExpediente(e.target.value)}
-            className="w-full bg-slate-950 border border-slate-800 rounded p-2 text-sm mb-4"
+            onChange={(event) => setExpediente(event.target.value)}
+            placeholder="Código de expediente"
+            className="w-full bg-slate-950 border border-slate-800 rounded p-2 mb-3"
           />
-
-          <label className="block text-xs font-semibold uppercase text-slate-400 mb-1">
-            Destino
-          </label>
 
           <select
             value={destino}
-            onChange={(e) => setDestino(e.target.value)}
-            className="w-full bg-slate-950 border border-slate-800 rounded p-2 text-sm mb-4"
+            onChange={(event) => setDestino(event.target.value)}
+            className="w-full bg-slate-950 border border-slate-800 rounded p-2 mb-3"
           >
             <option value="DECE">DECE</option>
             <option value="VICERRECTORADO">VICERRECTORADO</option>
             <option value="RECTORADO">RECTORADO</option>
-            <option value="DOCENTES">DOCENTES DE AULA</option>
+            <option value="DOCENTES">DOCENTES</option>
           </select>
-
-          <label className="block text-xs font-semibold uppercase text-slate-400 mb-1">
-            Comunicado
-          </label>
 
           <textarea
             rows={4}
             value={comunicado}
-            onChange={(e) => setComunicado(e.target.value)}
-            className="w-full bg-slate-950 border border-slate-800 rounded p-2 text-sm mb-3 resize-none"
+            onChange={(event) => setComunicado(event.target.value)}
+            placeholder="Escribe el comunicado..."
+            className="w-full bg-slate-950 border border-slate-800 rounded p-2 mb-3"
           />
 
           <button
-            type="button"
             onClick={enviarComunicado}
             disabled={loading}
-            className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2.5 rounded disabled:opacity-50"
+            className="w-full bg-blue-600 hover:bg-blue-500 p-2 rounded font-bold disabled:opacity-50"
           >
-            {loading ? "Sincronizando..." : "Enviar y Sincronizar"}
+            {loading ? 'Sincronizando...' : 'Enviar y sincronizar'}
           </button>
         </div>
 
-        <div className="border border-slate-800 rounded bg-slate-950 p-4">
-          <h3 className="text-sm font-bold text-slate-300 mb-3 border-b border-slate-800 pb-2">
-            REGISTRO DE SINCRONIZACIÓN
+        <div className="bg-slate-950 border border-slate-800 rounded p-4">
+          <h3 className="font-bold mb-3">
+            Registro de sincronización
           </h3>
 
-          <div className="space-y-3 max-h-64 overflow-y-auto pr-2">
+          <div className="space-y-3 max-h-64 overflow-y-auto">
             {historial.length === 0 ? (
-              <p className="text-xs text-slate-500 py-6 text-center">
-                No hay registros en este buzón.
+              <p className="text-sm text-slate-500">
+                No hay registros.
               </p>
             ) : (
-              historial.map((item: HistorialItem) => (
+              historial.map((item) => (
                 <div
                   key={item.id}
                   className="border-b border-slate-800 pb-3"
                 >
-                  <p className="font-bold text-blue-300">
+                  <p className="text-blue-300 font-bold">
                     {item.codigo_expediente}
                   </p>
-
+                  <p className="text-sm">{item.comunicado}</p>
                   <p className="text-xs text-slate-400">
-                    {item.created_at
-                      ? new Date(item.created_at).toLocaleTimeString("es-EC", {
-                          hour: "2-digit",
-                          minute: "2-digit",
-                        })
-                      : "Sin hora"}
-                  </p>
-
-                  <p className="text-sm mt-1">{item.comunicado}</p>
-
-                  <p className="text-xs text-slate-400">
-                    Destino: {item.destino ?? "No especificado"}
-                  </p>
-
-                  <p className="text-xs text-slate-400">
-                    Emisor: {item.emisor_rol ?? "No especificado"}
+                    Destino: {item.destino || 'No especificado'}
                   </p>
                 </div>
               ))
@@ -462,404 +498,566 @@ const enviarComunicado = async () => {
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
 
+function TeacherDashboard({
+  userProfile,
+}: {
+  userProfile: UserProfile | null;
+}) {
+  const availableCourses = getTeacherCourses(userProfile?.username);
 
-// --- PANEL DEL DOCENTE CON BOTONES CSV Y TABLAS VISIBLES ---
-function TeacherDashboard({ userProfile }: { userProfile: UserProfile | null }) {
-  const [activeSubject] = useState<string>(userProfile?.subject || 'Matemáticas');
-  const [activeTab, setActiveTab] = useState<"calificaciones" | "asistencia">("calificaciones");
-  const [calificacionesData, setCalificacionesData] = useState<Calificacion[]>([]);
-  const [asistenciaData, setAsistenciaData] = useState<AsistenciaRecord[]>([]);
-  const [dashboardView, setDashboardView] = useState<'main' | 'matrix'>('main');
+  const [selectedCourse, setSelectedCourse] = useState(
+    availableCourses[0] || ALL_COURSES[0]
+  );
 
-  const availableCourses = TEACHER_COURSES.default;
-  const [selectedCourse, setSelectedCourse] = useState<string>(availableCourses[0]);
-  const [studentsByCourse, setStudentsByCourse] = useState<Record<string, StudentData[]>>(INITIAL_STUDENTS_BY_COURSE);
+  const [activeView, setActiveView] = useState<
+    'calificaciones' | 'asistencia'
+  >('calificaciones');
 
-  const [isSaving, setIsSaving] = useState<boolean>(false);
-
-  const currentCourseStudents = studentsByCourse[selectedCourse] || [];
-
-  const handleFetchCalificaciones = async () => {
-    const API_URL = getApiUrl();
-    try {
-      const res = await fetch(`${API_URL}/api/v1/calificaciones`);
-      if (res.ok) {
-        const result = await res.json();
-        if (Array.isArray(result)) {
-          const filtered = result.filter((r: any) => r.course_id === selectedCourse);
-          setCalificacionesData(filtered.length > 0 ? filtered : result);
-        } else if (result && Array.isArray(result.data)) {
-          const filtered = result.data.filter((r: any) => r.course_id === selectedCourse);
-          setCalificacionesData(filtered.length > 0 ? filtered : result.data);
-        } else {
-          setCalificacionesData([]);
-        }
-      }
-      setActiveTab('calificaciones');
-    } catch (err) {
-      console.error("Error al cargar Calificaciones:", err);
-      setActiveTab('calificaciones');
-    }
-  };
-
-  const handleFetchAsistencia = async () => {
-    const API_URL = getApiUrl();
-    try {
-      const res = await fetch(`${API_URL}/api/v1/asistencia`);
-      if (res.ok) {
-        const result = await res.json();
-        if (Array.isArray(result)) {
-          const filtered = result.filter((r: any) => r.course_id === selectedCourse);
-          setAsistenciaData(filtered.length > 0 ? filtered : result);
-        } else if (result && Array.isArray(result.data)) {
-          const filtered = result.data.filter((r: any) => r.course_id === selectedCourse);
-          setAsistenciaData(filtered.length > 0 ? filtered : result.data);
-        } else {
-          setAsistenciaData([]);
-        }
-      }
-      setActiveTab('asistencia');
-    } catch (err) {
-      console.error("Error al cargar Asistencia:", err);
-      setActiveTab('asistencia');
-    }
-  };
-
-  useEffect(() => {
-    handleFetchCalificaciones();
-  }, [selectedCourse]);
-
-  // --- CONFIRMAR CAMBIOS (Saves to PostgreSQL) ---
-
-const saveCourseData = async () => {
-  setIsSaving(true);
-
-  const API_URL = getApiUrl();
-
-  try {
-    const payloadGrades = {
-      course_id: selectedCourse,
-      teacher_username: userProfile?.username || "teacher_math",
-      students: currentCourseStudents.map((s) => ({
-        id: s.id,
-        name: s.name,
-        grade:
-          typeof s.grade === "number"
-            ? s.grade
-            : parseFloat(s.grade) || 0.0,
-      })),
-    };
-
-    const payloadAttendance = {
-      course_id: selectedCourse,
-      teacher_username: userProfile?.username || "teacher_math",
-      students: currentCourseStudents.map((s) => ({
-        codigo: s.id,
-        estudiante: s.name,
-        asistencia: {
-          LUN: s.attendance.lunes,
-          MAR: s.attendance.martes,
-          MIE: s.attendance.miercoles,
-          JUE: s.attendance.jueves,
-          VIE: s.attendance.viernes,
-        },
-      })),
-    };
-
-    const [resGrades, resAttendance] = await Promise.all([
-      fetch(`${API_URL}/api/v1/courses/update-grades`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          "ngrok-skip-browser-warning": "true",
-        },
-        body: JSON.stringify(payloadGrades),
-      }),
-
-      fetch(`${API_URL}/api/v1/courses/update-attendance`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          "ngrok-skip-browser-warning": "true",
-        },
-        body: JSON.stringify(payloadAttendance),
-      }),
-    ]);
-
-    if (!resGrades.ok || !resAttendance.ok) {
-      throw new Error(
-        `Error en el servidor: ${resGrades.status} / ${resAttendance.status}`
-      );
-    }
-
-    alert("¡Cambios guardados exitosamente en PostgreSQL!");
-
-    await handleFetchCalificaciones();
-  } catch (error) {
-    console.error("Error al sincronizar:", error);
-
-    const message =
-      error instanceof Error ? error.message : "Error desconocido";
-
-    alert(
-      `No se pudo guardar en el servidor. Asegúrate de que FastAPI esté corriendo.\nDetalle: ${message}`
+  const [studentsByCourse, setStudentsByCourse] =
+    useState<Record<string, StudentData[]>>(
+      INITIAL_STUDENTS_BY_COURSE
     );
-  } finally {
-    setIsSaving(false);
-  }
-};
 
- 
-  // --- CSV DOWNLOAD HELPERS ---
-  const exportCalificacionesCSV = () => {
-    let csv = 'CODIGO,ESTUDIANTE,CALIFICACION\n';
-    currentCourseStudents.forEach((s) => {
-      csv += `"${s.id}","${s.name}",${s.grade}\n`;
-    });
-    downloadCSVFile(`Calificaciones_${selectedCourse.replace(/\s+/g, '_')}.csv`, csv);
+  const [isSaving, setIsSaving] = useState(false);
+
+  const currentStudents =
+    studentsByCourse[selectedCourse] || [];
+
+  const updateGrade = (
+    studentId: string,
+    period: GradePeriod,
+    field: GradeField,
+    value: string
+  ) => {
+    const numericValue = parseGrade(value);
+
+    setStudentsByCourse((previous) => ({
+      ...previous,
+      [selectedCourse]: currentStudents.map((student) => {
+        if (student.id !== studentId) return student;
+
+        const oldPeriod = student.grades[period];
+
+        const updatedPeriod: QuimestreGrades = {
+          ...oldPeriod,
+          [field]: numericValue,
+          final: calculateQuimestre(
+            field === 'parcial1'
+              ? numericValue
+              : oldPeriod.parcial1,
+            field === 'parcial2'
+              ? numericValue
+              : oldPeriod.parcial2,
+            field === 'examen'
+              ? numericValue
+              : oldPeriod.examen
+          ),
+        };
+
+        const updatedGrades: StudentGrades = {
+          ...student.grades,
+          [period]: updatedPeriod,
+        };
+
+        updatedGrades.promedioFinal = Number(
+          (
+            (updatedGrades.quimestre1.final +
+              updatedGrades.quimestre2.final) /
+            2
+          ).toFixed(2)
+        );
+
+        return {
+          ...student,
+          grades: updatedGrades,
+        };
+      }),
+    }));
   };
 
-  const exportAsistenciaCSV = () => {
-    let csv = 'CODIGO,ESTUDIANTE,LUN,MAR,MIE,JUE,VIE\n';
-    currentCourseStudents.forEach((s) => {
-      csv += `"${s.id}","${s.name}",${s.attendance.lunes ? 'P' : 'A'},${s.attendance.martes ? 'P' : 'A'},${s.attendance.miercoles ? 'P' : 'A'},${s.attendance.jueves ? 'P' : 'A'},${s.attendance.viernes ? 'P' : 'A'}\n`;
-    });
-    downloadCSVFile(`Asistencia_${selectedCourse.replace(/\s+/g, '_')}.csv`, csv);
+  const updateAttendance = (
+    studentId: string,
+    day: keyof AttendanceDays,
+    checked: boolean
+  ) => {
+    setStudentsByCourse((previous) => ({
+      ...previous,
+      [selectedCourse]: currentStudents.map((student) =>
+        student.id === studentId
+          ? {
+              ...student,
+              attendance: {
+                ...student.attendance,
+                [day]: checked,
+              },
+            }
+          : student
+      ),
+    }));
   };
 
-  const handleStudentUpdate = (id: string, key: keyof StudentData, value: any) => {
-    let finalValue = value;
-    if (key === 'grade' && typeof value === 'string') {
-      finalValue = value.replace(',', '.');
+  const saveCourseData = async () => {
+    setIsSaving(true);
+
+    const API_URL = getApiUrl();
+
+    try {
+      const payloadGrades = {
+        course_id: selectedCourse,
+        teacher_username: userProfile?.username || 'teacher_math',
+        students: currentStudents.map((student) => ({
+          id: student.id,
+          name: student.name,
+          grades: student.grades,
+        })),
+      };
+
+      const payloadAttendance = {
+        course_id: selectedCourse,
+        teacher_username: userProfile?.username || 'teacher_math',
+        students: currentStudents.map((student) => ({
+          codigo: student.id,
+          estudiante: student.name,
+          asistencia: {
+            LUN: student.attendance.lunes,
+            MAR: student.attendance.martes,
+            MIE: student.attendance.miercoles,
+            JUE: student.attendance.jueves,
+            VIE: student.attendance.viernes,
+          },
+        })),
+      };
+
+      const headers = {
+        ...defaultHeaders,
+        'Content-Type': 'application/json',
+        'ngrok-skip-browser-warning': 'true',
+      };
+
+      const [gradesResponse, attendanceResponse] =
+        await Promise.all([
+          fetch(
+            `${API_URL}/api/v1/courses/update-grades`,
+            {
+              method: 'PUT',
+              headers,
+              body: JSON.stringify(payloadGrades),
+            }
+          ),
+
+          fetch(
+            `${API_URL}/api/v1/courses/update-attendance`,
+            {
+              method: 'PUT',
+              headers,
+              body: JSON.stringify(payloadAttendance),
+            }
+          ),
+        ]);
+
+      if (
+        !gradesResponse.ok ||
+        !attendanceResponse.ok
+      ) {
+        throw new Error(
+          `Servidor: ${gradesResponse.status} / ${attendanceResponse.status}`
+        );
+      }
+
+      alert('Calificaciones y asistencia guardadas correctamente.');
+    } catch (error) {
+      console.error('Error al guardar:', error);
+
+      const message =
+        error instanceof Error
+          ? error.message
+          : 'Error desconocido';
+
+      alert(`No se pudieron guardar los cambios.\n${message}`);
+    } finally {
+      setIsSaving(false);
     }
-    setStudentsByCourse(prev => ({
-      ...prev,
-      [selectedCourse]: (prev[selectedCourse] || []).map(s =>
-        s.id === id ? { ...s, [key]: finalValue } : s
-      ),
-    }));
   };
 
-  const handleAttendanceChange = (id: string, day: keyof AttendanceDays, checked: boolean) => {
-    setStudentsByCourse(prev => ({
-      ...prev,
-      [selectedCourse]: (prev[selectedCourse] || []).map(s =>
-        s.id === id ? { ...s, attendance: { ...s.attendance, [day]: checked } } : s
-      ),
-    }));
+  const exportGradesCSV = () => {
+    let csv =
+      'CODIGO,ESTUDIANTE,Q1-P1,Q1-P2,EXAMEN-Q1,FINAL-Q1,Q2-P1,Q2-P2,EXAMEN-Q2,FINAL-Q2,PROMEDIO-FINAL\n';
+
+    currentStudents.forEach((student) => {
+      const q1 = student.grades.quimestre1;
+      const q2 = student.grades.quimestre2;
+
+      csv += [
+        student.id,
+        student.name,
+        q1.parcial1,
+        q1.parcial2,
+        q1.examen,
+        q1.final,
+        q2.parcial1,
+        q2.parcial2,
+        q2.examen,
+        q2.final,
+        student.grades.promedioFinal,
+      ]
+        .map((value) => `"${value}"`)
+        .join(',');
+
+      csv += '\n';
+    });
+
+    downloadCSVFile(
+      `Calificaciones_${selectedCourse.replace(/\s+/g, '_')}.csv`,
+      csv
+    );
   };
+
+  const exportAttendanceCSV = () => {
+    let csv = 'CODIGO,ESTUDIANTE,LUN,MAR,MIE,JUE,VIE\n';
+
+    currentStudents.forEach((student) => {
+      csv += [
+        student.id,
+        student.name,
+        student.attendance.lunes ? 'P' : 'A',
+        student.attendance.martes ? 'P' : 'A',
+        student.attendance.miercoles ? 'P' : 'A',
+        student.attendance.jueves ? 'P' : 'A',
+        student.attendance.viernes ? 'P' : 'A',
+      ]
+        .map((value) => `"${value}"`)
+        .join(',');
+
+      csv += '\n';
+    });
+
+    downloadCSVFile(
+      `Asistencia_${selectedCourse.replace(/\s+/g, '_')}.csv`,
+      csv
+    );
+  };
+
+  const gradeInput = (
+    studentId: string,
+    period: GradePeriod,
+    field: GradeField,
+    value: number
+  ) => (
+    <input
+      type="number"
+      min="0"
+      max="10"
+      step="0.01"
+      value={value}
+      onChange={(event) =>
+        updateGrade(
+          studentId,
+          period,
+          field,
+          event.target.value
+        )
+      }
+      className="w-20 bg-slate-950 border border-slate-700 rounded px-2 py-1 text-center text-blue-300 focus:border-blue-500 focus:outline-none"
+    />
+  );
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="bg-[#0b1329] border border-slate-800 rounded-xl p-5 space-y-4">
-          <h2 className="text-xl font-bold text-blue-400">Panel del Docente - {activeSubject}</h2>
-          <select 
-            value={selectedCourse} 
-            onChange={(e) => setSelectedCourse(e.target.value)}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <section className="bg-[#0b1329] border border-slate-800 rounded-xl p-5 space-y-4">
+          <h2 className="text-xl font-bold text-blue-400">
+            Panel del Docente
+          </h2>
+
+          <p className="text-sm text-slate-400">
+            Materia:{' '}
+            <span className="font-bold text-white">
+              {userProfile?.subject}
+            </span>
+          </p>
+
+          <select
+            value={selectedCourse}
+            onChange={(event) =>
+              setSelectedCourse(event.target.value)
+            }
             className="w-full bg-[#070b19] border border-slate-700 text-white rounded-lg p-2.5 text-sm"
           >
-            {availableCourses.map((c) => <option key={c} value={c}>{c}</option>)}
+            {availableCourses.map((course) => (
+              <option key={course} value={course}>
+                {course}
+              </option>
+            ))}
           </select>
 
-          <div className="flex flex-wrap gap-2 pt-2">
-            <button 
-              onClick={handleFetchCalificaciones} 
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition cursor-pointer ${
-                activeTab === 'calificaciones' && dashboardView === 'main' ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+          <div className="flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => setActiveView('calificaciones')}
+              className={`px-4 py-2 rounded-lg text-sm font-medium ${
+                activeView === 'calificaciones'
+                  ? 'bg-blue-600 text-white'
+                  : 'bg-slate-800 text-slate-300'
               }`}
             >
               Calificaciones
             </button>
-            <button 
-              onClick={handleFetchAsistencia} 
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition cursor-pointer ${
-                activeTab === 'asistencia' && dashboardView === 'main' ? 'bg-blue-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+
+            <button
+              type="button"
+              onClick={() => setActiveView('asistencia')}
+              className={`px-4 py-2 rounded-lg text-sm font-medium ${
+                activeView === 'asistencia'
+                  ? 'bg-blue-600 text-white'
+                  : 'bg-slate-800 text-slate-300'
               }`}
             >
               Asistencia
             </button>
-            <button 
-              onClick={() => setDashboardView(dashboardView === 'matrix' ? 'main' : 'matrix')} 
-              className="px-4 py-2 bg-blue-700 hover:bg-blue-600 text-white rounded-lg text-sm font-medium cursor-pointer"
-            >
-              {dashboardView === 'matrix' ? 'Consola Operativa' : 'Ver Tablas'}
-            </button>
           </div>
-        </div>
+        </section>
 
-        <div className="bg-[#0b1329] border border-slate-800 rounded-xl p-5 flex flex-col justify-between">
-          <div>
-            <span className="text-xs uppercase tracking-wider text-slate-400 font-semibold block mb-1">
-              Estado del Aula
+        <section className="bg-[#0b1329] border border-slate-800 rounded-xl p-5">
+          <p className="text-xs uppercase text-slate-400">
+            Estado del aula
+          </p>
+
+          <p className="mt-2 text-base">
+            Alumnos en {selectedCourse}:{' '}
+            <span className="font-bold text-emerald-400">
+              {currentStudents.length} registrados
             </span>
-            <p className="text-base font-medium">
-              Alumnos en {selectedCourse}: <span className="text-emerald-400 font-bold">{currentCourseStudents.length} Registrados</span>
-            </p>
-          </div>
-          {/* BOTONES PRINCIPALES DE ACCIÓN DIRECTA */}
-          <div className="flex flex-wrap gap-2 pt-3 border-t border-slate-800">
-            <button 
-              onClick={saveCourseData} 
+          </p>
+
+          <div className="flex flex-wrap gap-2 mt-5">
+            <button
+              type="button"
+              onClick={saveCourseData}
               disabled={isSaving}
-              className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold py-2 px-3 rounded-lg shadow cursor-pointer disabled:opacity-50"
+              className="bg-emerald-600 hover:bg-emerald-500 px-3 py-2 rounded text-xs font-bold disabled:opacity-50"
             >
-              {isSaving ? '⏳ Sincronizando...' : '💾 Confirmar Cambios'}
+              {isSaving ? 'Guardando...' : 'Guardar cambios'}
             </button>
-            <button 
-              onClick={exportCalificacionesCSV} 
-              className="bg-blue-600 hover:bg-blue-500 text-white text-xs font-semibold py-2 px-3 rounded-lg cursor-pointer"
+
+            <button
+              type="button"
+              onClick={exportGradesCSV}
+              className="bg-blue-600 hover:bg-blue-500 px-3 py-2 rounded text-xs font-bold"
             >
-              📊 Descargar Calificaciones (CSV)
+              Descargar calificaciones
             </button>
-            <button 
-              onClick={exportAsistenciaCSV} 
-              className="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold py-2 px-3 rounded-lg cursor-pointer"
+
+            <button
+              type="button"
+              onClick={exportAttendanceCSV}
+              className="bg-indigo-600 hover:bg-indigo-500 px-3 py-2 rounded text-xs font-bold"
             >
-              📅 Descargar Asistencia (CSV)
+              Descargar asistencia
             </button>
           </div>
-        </div>
+        </section>
       </div>
 
-      {/* VISTA PRINCIPAL CON TABLAS */}
-      {dashboardView === 'main' && (
-        <div className="bg-[#0b1329] border border-blue-500/30 rounded-2xl p-6 shadow-xl">
-          <div className="flex justify-between items-center mb-4">
-            <h3 className="text-lg font-bold text-white">
-              Registro de {activeTab.toUpperCase()} ({selectedCourse})
-            </h3>
-          </div>
+      {activeView === 'calificaciones' && (
+        <section className="bg-[#0b1329] border border-blue-500/30 rounded-2xl p-5">
+          <h3 className="text-lg font-bold text-white mb-4">
+            Calificaciones por quimestre — {selectedCourse}
+          </h3>
 
-          <div className="w-full bg-white shadow-xl rounded-xl border border-slate-200 overflow-hidden text-slate-900">
-            {activeTab === 'calificaciones' ? (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse font-sans">
-                  <thead>
-                    <tr className="bg-slate-100 text-slate-700 font-bold text-xs uppercase border-b border-slate-200">
-                      <th className="p-3 border-r">PK / ID</th>
-                      <th className="p-3 border-r">Curso / Aula</th>
-                      <th className="p-3 border-r">Estudiante</th>
-                      <th className="p-3 border-r">Nota ({activeSubject})</th>
-                      <th className="p-3">Sincronización</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200 text-sm font-mono text-slate-800">
-                    {currentCourseStudents.map((student) => (
-                      <tr key={student.id} className="hover:bg-slate-50 transition">
-                        <td className="p-3 border-r text-slate-500">{student.id}</td>
-                        <td className="p-3 border-r font-medium text-slate-900">{selectedCourse}</td>
-                        <td className="p-3 border-r">{student.name}</td>
-                        <td className="p-3 border-r font-bold text-blue-600">{student.grade}</td>
-                        <td className="p-3 text-xs text-slate-500" suppressHydrationWarning>
-                          {new Date().toLocaleString('es-EC')}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse font-sans">
-                  <thead>
-                    <tr className="bg-slate-100 text-slate-700 font-bold text-xs uppercase border-b border-slate-200">
-                      <th className="p-3 border-r">PK / ID</th>
-                      <th className="p-3 border-r">Curso / Aula</th>
-                      <th className="p-3 border-r">Estudiante</th>
-                      <th className="p-3 border-r text-center">Lun</th>
-                      <th className="p-3 border-r text-center">Mar</th>
-                      <th className="p-3 border-r text-center">Mié</th>
-                      <th className="p-3 border-r text-center">Jue</th>
-                      <th className="p-3 border-r text-center">Vie</th>
-                      <th className="p-3">Sincronización</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-200 text-sm font-mono text-slate-800">
-                    {currentCourseStudents.map((student) => (
-                      <tr key={student.id} className="hover:bg-slate-50 transition">
-                        <td className="p-3 border-r text-slate-500">{student.id}</td>
-                        <td className="p-3 border-r font-medium text-slate-900">{selectedCourse}</td>
-                        <td className="p-3 border-r">{student.name}</td>
-                        <td className="p-3 border-r text-center">{student.attendance.lunes ? '✅' : '❌'}</td>
-                        <td className="p-3 border-r text-center">{student.attendance.martes ? '✅' : '❌'}</td>
-                        <td className="p-3 border-r text-center">{student.attendance.miercoles ? '✅' : '❌'}</td>
-                        <td className="p-3 border-r text-center">{student.attendance.jueves ? '✅' : '❌'}</td>
-                        <td className="p-3 border-r text-center">{student.attendance.viernes ? '✅' : '❌'}</td>
-                        <td className="p-3 text-xs text-slate-500" suppressHydrationWarning>
-                          {new Date().toLocaleString('es-EC')}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* CONSOLA OPERATIVA */}
-      {dashboardView === 'matrix' && (
-        <div className="p-6 bg-[#0b1329] border border-slate-800 rounded-2xl">
-          <div className="flex justify-between items-center mb-4 flex-wrap gap-3">
-            <h3 className="text-lg font-bold text-white">Consola de Edición Manual ({selectedCourse})</h3>
-          </div>
-
-          <div className="overflow-x-auto rounded-xl border border-slate-800">
-            <table className="w-full text-left text-xs text-slate-300">
-              <thead className="bg-slate-900/80 text-slate-400 uppercase border-b border-slate-800 font-mono">
+          <div className="overflow-x-auto rounded-xl">
+            <table className="w-full text-xs text-left">
+              <thead className="bg-slate-900 text-slate-300">
                 <tr>
-                  <th className="p-3 w-[15%]">Código</th>
-                  <th className="p-3 w-[35%]">Estudiante</th>
-                  <th className="p-3 w-[20%] text-center">Calificación (1-10)</th>
-                  <th className="p-3 w-[30%] text-center">Asistencia (Lun - Vie)</th>
+                  <th className="p-3">Código</th>
+                  <th className="p-3 min-w-[190px]">Estudiante</th>
+                  <th className="p-3">Q1-P1</th>
+                  <th className="p-3">Q1-P2</th>
+                  <th className="p-3">Examen Q1</th>
+                  <th className="p-3">Final Q1</th>
+                  <th className="p-3">Q2-P1</th>
+                  <th className="p-3">Q2-P2</th>
+                  <th className="p-3">Examen Q2</th>
+                  <th className="p-3">Final Q2</th>
+                  <th className="p-3">Promedio</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60 bg-slate-950/40">
-                {currentCourseStudents.map((student: StudentData) => (
-                  <tr key={student.id} className="hover:bg-slate-900/20 transition-colors">
-                    <td className="p-3 font-mono text-slate-500">{student.id}</td>
-                    <td className="p-3 font-medium text-slate-200">{student.name}</td>
-                    <td className="p-3 text-center">
-                      <input
-                        type="text" 
-                        inputMode="decimal"
-                        value={student.grade}
-                        onChange={(e) => handleStudentUpdate(student.id, 'grade', e.target.value)}
-                        className="w-16 bg-slate-900 border border-slate-800 rounded px-2 py-1 text-center text-blue-400 font-bold focus:border-blue-500 focus:outline-none"
-                      />
+
+              <tbody className="divide-y divide-slate-800">
+                {currentStudents.map((student) => {
+                  const q1 = student.grades.quimestre1;
+                  const q2 = student.grades.quimestre2;
+
+                  return (
+                    <tr
+                      key={student.id}
+                      className="hover:bg-slate-900/60"
+                    >
+                      <td className="p-3 text-slate-400">
+                        {student.id}
+                      </td>
+
+                      <td className="p-3 text-white">
+                        {student.name}
+                      </td>
+
+                      <td className="p-2">
+                        {gradeInput(
+                          student.id,
+                          'quimestre1',
+                          'parcial1',
+                          q1.parcial1
+                        )}
+                      </td>
+
+                      <td className="p-2">
+                        {gradeInput(
+                          student.id,
+                          'quimestre1',
+                          'parcial2',
+                          q1.parcial2
+                        )}
+                      </td>
+
+                      <td className="p-2">
+                        {gradeInput(
+                          student.id,
+                          'quimestre1',
+                          'examen',
+                          q1.examen
+                        )}
+                      </td>
+
+                      <td className="p-3 font-bold text-emerald-400">
+                        {q1.final.toFixed(2)}
+                      </td>
+
+                      <td className="p-2">
+                        {gradeInput(
+                          student.id,
+                          'quimestre2',
+                          'parcial1',
+                          q2.parcial1
+                        )}
+                      </td>
+
+                      <td className="p-2">
+                        {gradeInput(
+                          student.id,
+                          'quimestre2',
+                          'parcial2',
+                          q2.parcial2
+                        )}
+                      </td>
+
+                      <td className="p-2">
+                        {gradeInput(
+                          student.id,
+                          'quimestre2',
+                          'examen',
+                          q2.examen
+                        )}
+                      </td>
+
+                      <td className="p-3 font-bold text-emerald-400">
+                        {q2.final.toFixed(2)}
+                      </td>
+
+                      <td className="p-3 font-bold text-yellow-400">
+                        {student.grades.promedioFinal.toFixed(2)}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {activeView === 'asistencia' && (
+        <section className="bg-[#0b1329] border border-indigo-500/30 rounded-2xl p-5">
+          <h3 className="text-lg font-bold text-white mb-4">
+            Registro de asistencia — {selectedCourse}
+          </h3>
+
+          <div className="overflow-x-auto rounded-xl">
+            <table className="w-full text-sm text-left">
+              <thead className="bg-slate-900 text-slate-300">
+                <tr>
+                  <th className="p-3">Código</th>
+                  <th className="p-3 min-w-[190px]">Estudiante</th>
+
+                  {DAYS_OF_WEEK.map((day) => (
+                    <th
+                      key={day}
+                      className="p-3 text-center uppercase"
+                    >
+                      {day.slice(0, 3)}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+
+              <tbody className="divide-y divide-slate-800">
+                {currentStudents.map((student) => (
+                  <tr
+                    key={student.id}
+                    className="hover:bg-slate-900/60"
+                  >
+                    <td className="p-3 text-slate-400">
+                      {student.id}
                     </td>
-                    <td className="p-3">
-                      <div className="flex justify-center items-center gap-3 font-mono text-[10px]">
-                        {DAYS_OF_WEEK.map((day) => (
-                          <label key={day} className="flex flex-col items-center gap-1 cursor-pointer">
-                            <span className="text-[9px] text-slate-500 uppercase">{String(day).slice(0, 3)}</span>
-                            <input
-                              type="checkbox"
-                              checked={student.attendance[day]}
-                              onChange={(e) => handleAttendanceChange(student.id, day, e.target.checked)}
-                              className="rounded border-slate-800 bg-slate-900 text-emerald-500 w-3.5 h-3.5"
-                            />
-                          </label>
-                        ))}
-                      </div>
+
+                    <td className="p-3 text-white">
+                      {student.name}
                     </td>
+
+                    {DAYS_OF_WEEK.map((day) => (
+                      <td
+                        key={day}
+                        className="p-3 text-center"
+                      >
+                        <label className="inline-flex flex-col items-center gap-1">
+                          <span
+                            className={
+                              student.attendance[day]
+                                ? 'text-emerald-400'
+                                : 'text-rose-400'
+                            }
+                          >
+                            {student.attendance[day] ? 'P' : 'A'}
+                          </span>
+
+                          <input
+                            type="checkbox"
+                            checked={student.attendance[day]}
+                            onChange={(event) =>
+                              updateAttendance(
+                                student.id,
+                                day,
+                                event.target.checked
+                              )
+                            }
+                            className="h-4 w-4 accent-emerald-500"
+                          />
+                        </label>
+                      </td>
+                    ))}
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-        </div>
+        </section>
       )}
 
-      <ModuloDespachoDECE 
-        cursoActual={selectedCourse} 
-        materiaActual={activeSubject}
+      <ModuloDespachoDECE
+        cursoActual={selectedCourse}
+        materiaActual={userProfile?.subject || 'General'}
         emisorRol="Docente"
         inboxDestino="DECE"
       />
@@ -867,152 +1065,250 @@ const saveCourseData = async () => {
   );
 }
 
-// --- OTROS PANELES ---
-function DECEDashboard() {
+function InstitutionalDashboard({
+  title,
+  titleColor,
+  course,
+  subject,
+  senderRole,
+  inbox,
+}: {
+  title: string;
+  titleColor: string;
+  course: string;
+  subject: string;
+  senderRole: string;
+  inbox: string;
+}) {
   return (
     <div className="space-y-6">
-      <h2 className="text-xl font-bold text-purple-400">Panel DECE (Consejería Estudiantil)</h2>
-      <ModuloDespachoDECE 
-        cursoActual="General / DECE" 
-        materiaActual="Seguimiento Psicopedagógico"
-        emisorRol="DECE"
-        inboxDestino="DECE"
+      <h2 className={`text-xl font-bold ${titleColor}`}>
+        {title}
+      </h2>
+
+      <ModuloDespachoDECE
+        cursoActual={course}
+        materiaActual={subject}
+        emisorRol={senderRole}
+        inboxDestino={inbox}
       />
     </div>
+  );
+}
+
+function DECEDashboard() {
+  return (
+    <InstitutionalDashboard
+      title="Panel DECE — Consejería Estudiantil"
+      titleColor="text-purple-400"
+      course="General / DECE"
+      subject="Seguimiento Psicopedagógico"
+      senderRole="DECE"
+      inbox="DECE"
+    />
   );
 }
 
 function VicerrectoradoDashboard() {
   return (
-    <div className="space-y-6">
-      <h2 className="text-xl font-bold text-indigo-400">Panel Vicerrectorado Académico</h2>
-      <ModuloDespachoDECE 
-        cursoActual="General / Vicerrectorado" 
-        materiaActual="Dirección Académica"
-        emisorRol="Vicerrectora"
-        inboxDestino="VICERRECTORADO"
-      />
-    </div>
+    <InstitutionalDashboard
+      title="Panel Vicerrectorado Académico"
+      titleColor="text-indigo-400"
+      course="General / Vicerrectorado"
+      subject="Dirección Académica"
+      senderRole="Vicerrectora"
+      inbox="VICERRECTORADO"
+    />
   );
 }
 
 function RectoradoDashboard() {
   return (
-    <div className="space-y-6">
-      <h2 className="text-xl font-bold text-emerald-400">Panel Rectorado / Despacho General</h2>
-      <ModuloDespachoDECE 
-        cursoActual="General / Rectorado" 
-        materiaActual="Dirección General"
-        emisorRol="Rectora"
-        inboxDestino="RECTORADO"
-      />
-    </div>
+    <InstitutionalDashboard
+      title="Panel Rectorado"
+      titleColor="text-emerald-400"
+      course="General / Rectorado"
+      subject="Dirección General"
+      senderRole="Rectora"
+      inbox="RECTORADO"
+    />
   );
 }
 
-// --- ENRUTADOR PRINCIPAL Y LOGIN ---
 export default function DashboardPage() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
+  const [userProfile, setUserProfile] =
+    useState<UserProfile | null>(null);
 
-  const activeRole: UserRole = getNormalizedRole(userProfile?.role);
+  const activeRole = getNormalizedRole(userProfile?.role);
+
+  const handleLogin = () => {
+    const normalizedUsername = username.trim().toLowerCase();
+    const user = USER_DATABASE[normalizedUsername];
+
+    if (!user || user.password !== password) {
+      setError('Usuario o contraseña incorrectos.');
+      return;
+    }
+
+    setError('');
+
+    setUserProfile({
+      username: normalizedUsername,
+      name: user.name,
+      role: user.role,
+      subject: user.subject,
+    });
+
+    setIsAuthenticated(true);
+  };
+
+  const handleLogout = () => {
+    setIsAuthenticated(false);
+    setUserProfile(null);
+    setUsername('');
+    setPassword('');
+    setError('');
+  };
 
   if (!isAuthenticated) {
     return (
-      <main className="flex items-center justify-center min-h-screen bg-slate-950 font-sans p-6">
-        <div className="max-w-md w-full bg-slate-900 border border-slate-800 rounded-2xl p-8 space-y-6 shadow-2xl">
-          <div className="text-center">
-            <h1 className="text-3xl font-bold text-blue-400">Sistema CTS</h1>
-            <p className="text-xs text-slate-400 mt-2">Plataforma Integrada de Control Académico</p>
+      <main className="min-h-screen flex items-center justify-center bg-slate-950 p-6">
+        <section className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl">
+          <div className="text-center mb-6">
+            <h1 className="text-3xl font-bold text-blue-400">
+              Sistema CTS
+            </h1>
+
+            <p className="text-sm text-slate-400 mt-2">
+              Control Institucional Homologado
+            </p>
           </div>
 
-          {error && <div className="bg-rose-500/10 border border-rose-500/20 p-3 rounded-lg text-rose-400 text-xs text-center">{error}</div>}
+          {error && (
+            <div className="bg-rose-500/10 border border-rose-500/30 text-rose-400 text-sm rounded-lg p-3 mb-4 text-center">
+              {error}
+            </div>
+          )}
 
           <div className="space-y-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-400 uppercase mb-1">Usuario</label>
+              <label className="block text-xs uppercase font-semibold text-slate-400 mb-1">
+                Usuario
+              </label>
+
               <input
                 type="text"
                 value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder="teacher_math, dece_user, vicerrectora_user, rectora_user"
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-sm text-slate-200 focus:outline-none focus:border-blue-500"
+                onChange={(event) =>
+                  setUsername(event.target.value)
+                }
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter') handleLogin();
+                }}
+                placeholder="teacher_math"
+                className="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-white focus:outline-none focus:border-blue-500"
               />
             </div>
+
             <div>
-              <label className="block text-xs font-semibold text-slate-400 uppercase mb-1">Contraseña</label>
+              <label className="block text-xs uppercase font-semibold text-slate-400 mb-1">
+                Contraseña
+              </label>
+
               <input
                 type="password"
                 value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="........"
-                className="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-sm text-slate-200 focus:outline-none focus:border-blue-500"
+                onChange={(event) =>
+                  setPassword(event.target.value)
+                }
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter') handleLogin();
+                }}
+                placeholder="********"
+                className="w-full bg-slate-950 border border-slate-800 rounded-lg p-3 text-white focus:outline-none focus:border-blue-500"
               />
             </div>
+
+            <button
+              type="button"
+              onClick={handleLogin}
+              className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 rounded-lg transition"
+            >
+              Iniciar sesión
+            </button>
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              setError('');
-              const targetUser = username.trim().toLowerCase();
-              const userRecord = USER_DATABASE[targetUser];
-
-              if (userRecord && userRecord.password === password) {
-                setUserProfile({
-                  username: targetUser,
-                  name: userRecord.name,
-                  role: userRecord.role,
-                  subject: userRecord.subject || 'General',
-                });
-                setIsAuthenticated(true);
-              } else {
-                setError('Usuario o contraseña incorrectos.');
-              }
-            }}
-            className="w-full bg-blue-600 hover:bg-blue-500 text-white font-semibold py-3 rounded-lg transition text-sm cursor-pointer"
-          >
-            Iniciar Sesión
-          </button>
-        </div>
+          <div className="mt-6 border-t border-slate-800 pt-4 text-xs text-slate-500">
+            <p>Docente de Matemáticas: teacher_math</p>
+            <p>Docente de Física: teacher_fis</p>
+            <p>DECE: dece_user</p>
+          </div>
+        </section>
       </main>
     );
   }
 
+
   return (
-    <div className="min-h-screen bg-[#070b19] text-slate-100 p-6 font-sans flex flex-col justify-between">
-      <div>
-        <header className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-800 pb-4 mb-6 gap-4">
-          <div>
-            <h1 className="text-3xl font-bold text-blue-400 tracking-tight">Sistema CTS</h1>
-            <p className="mt-1 text-slate-400 text-sm">Control Institucional Homologado</p>
+    <div className="min-h-screen bg-[#070b19] text-slate-100 p-6 font-sans">
+      <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-4 mb-6">
+        <div>
+          <h1 className="text-3xl font-bold text-blue-400">
+            Sistema CTS
+          </h1>
+
+          <p className="text-sm text-slate-400 mt-1">
+            Control Institucional Homologado
+          </p>
+        </div>
+
+        <div className="flex items-center gap-3">
+          <div className="bg-[#0b1329] border border-slate-800 rounded-lg p-3">
+            <span className="block text-[10px] uppercase text-slate-400">
+              Usuario activo
+            </span>
+
+            <span className="block font-bold text-slate-200">
+              {userProfile?.name}
+            </span>
+
+            <span className="block text-xs text-blue-400">
+              {userProfile?.role}
+            </span>
+
+            <span className="block text-xs text-slate-400">
+              {userProfile?.subject}
+            </span>
           </div>
 
-          <div className="flex items-center gap-4">
-            <div className="bg-[#0b1329] border border-slate-800 rounded-lg p-3 text-sm">
-              <span className="text-slate-400 text-[10px] font-bold uppercase block">Usuario Activo</span>
-              <span className="font-bold text-slate-200">{userProfile?.name}</span>
-              <span className="text-blue-400 text-xs block font-mono">Rol: {userProfile?.role}</span>
-            </div>
-            <button
-              onClick={() => setIsAuthenticated(false)}
-              className="bg-[#0b1329] hover:bg-rose-900/40 border border-slate-800 text-xs text-slate-300 p-3 rounded-lg cursor-pointer"
-            >
-              Salir
-            </button>
-          </div>
-        </header>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="bg-slate-800 hover:bg-rose-700 border border-slate-700 rounded-lg px-4 py-3 text-sm transition"
+          >
+            Salir
+          </button>
+        </div>
+      </header>
 
-        <main>
-          {activeRole === 'DECE' && <DECEDashboard />}
-          {activeRole === 'VICERRECTORADO' && <VicerrectoradoDashboard />}
-          {activeRole === 'RECTORADO' && <RectoradoDashboard />}
-          {activeRole === 'DOCENTE' && <TeacherDashboard userProfile={userProfile} />}
-        </main>
-      </div>
+      <main>
+        {activeRole === 'DOCENTE' && (
+          <TeacherDashboard userProfile={userProfile} />
+        )}
+
+        {activeRole === 'DECE' && <DECEDashboard />}
+
+        {activeRole === 'VICERRECTORADO' && (
+          <VicerrectoradoDashboard />
+        )}
+
+        {activeRole === 'RECTORADO' && <RectoradoDashboard />}
+      </main>
     </div>
   );
 }
+
