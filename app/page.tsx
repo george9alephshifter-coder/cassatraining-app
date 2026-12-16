@@ -80,32 +80,61 @@ const TEACHER_COURSES: Record<string, string[]> = {
   teacher_math: [
     '8vo EGB - Paralelo A',
     '8vo EGB - Paralelo B',
-    '9no EGB - Paralelo A',
   ],
-  teacher_fis: [
+
+  teacher_edf: [
+    '8vo EGB - Paralelo C',
+    '8vo EGB - Paralelo D',
+  ],
+
+  teacher_ing: [
+    '9no EGB - Paralelo A',
     '9no EGB - Paralelo B',
+  ],
+
+  teacher_fis: [
+    '9no EGB - Paralelo C',
+    '9no EGB - Paralelo D',
+  ],
+
+  teacher_bio: [
     '10mo EGB - Paralelo A',
     '10mo EGB - Paralelo B',
   ],
-  teacher_qui: [
+
+  teacher_fil: [
     '10mo EGB - Paralelo C',
+    '10mo EGB - Paralelo D',
+  ],
+
+  teacher_his: [
     '1ro BGU - Paralelo A',
     '1ro BGU - Paralelo B',
   ],
-  teacher_len: [
+
+  teacher_qui: [
     '1ro BGU - Paralelo C',
+    '1ro BGU - Paralelo D',
+  ],
+
+  teacher_art: [
     '2do BGU - Paralelo A',
     '2do BGU - Paralelo B',
   ],
-  teacher_his: [
+
+  teacher_emp: [
     '2do BGU - Paralelo C',
+    '2do BGU - Paralelo D',
+  ],
+
+  teacher_len: [
     '3ro BGU - Paralelo A',
     '3ro BGU - Paralelo B',
   ],
-  teacher_ing: [
+
+  teacher_soc: [
     '3ro BGU - Paralelo C',
-    '8vo EGB - Paralelo C',
-    '9no EGB - Paralelo C',
+    '3ro BGU - Paralelo D',
   ],
 };
 
@@ -116,173 +145,26126 @@ const USER_DATABASE: Record<string, UserRecord> = {
     name: 'Hugo Peña Ortiz',
     subject: 'Matemáticas',
   },
-  teacher_fis: {
-    password: 'fis2026',
-    role: 'Docente de Física',
-    name: 'Diego Castro Romero',
-    subject: 'Física',
+
+  teacher_edf: {
+    password: 'edf2026',
+    role: 'Docente de Educación Física',
+    name: 'Miguel Cárdenas Torres',
+    subject: 'Educación Física',
   },
-  teacher_qui: {
-    password: 'qui2026',
-    role: 'Docente de Química',
-    name: 'Carolina Zambrano Pérez',
-    subject: 'Química',
-  },
-  teacher_len: {
-    password: 'len2026',
-    role: 'Docente de Lengua y Literatura',
-    name: 'María Cevallos Paredes',
-    subject: 'Lengua y Literatura',
-  },
-  teacher_his: {
-    password: 'his2026',
-    role: 'Docente de Historia',
-    name: 'Pedro Martínez Suárez',
-    subject: 'Historia',
-  },
+
   teacher_ing: {
     password: 'ing2026',
     role: 'Docente de Inglés',
     name: 'María López Paredes',
     subject: 'Inglés',
   },
+
+  teacher_fis: {
+    password: 'fis2026',
+    role: 'Docente de Física',
+    name: 'Diego Castro Romero',
+    subject: 'Física',
+  },
+
+  teacher_bio: {
+    password: 'bio2026',
+    role: 'Docente de Biología',
+    name: 'Gabriela Salazar Benítez',
+    subject: 'Biología',
+  },
+
+  teacher_fil: {
+    password: 'fil2026',
+    role: 'Docente de Filosofía',
+    name: 'Ricardo Mendoza Castillo',
+    subject: 'Filosofía',
+  },
+
+  teacher_his: {
+    password: 'his2026',
+    role: 'Docente de Historia',
+    name: 'Pedro Martínez Suárez',
+    subject: 'Historia',
+  },
+
+  teacher_qui: {
+    password: 'qui2026',
+    role: 'Docente de Química',
+    name: 'Carolina Zambrano Pérez',
+    subject: 'Química',
+  },
+
+  teacher_art: {
+    password: 'art2026',
+    role: 'Docente de Arte',
+    name: 'Gabriela Guamote Flores',
+    subject: 'Educación Cultural y Artística',
+  },
+
+  teacher_emp: {
+    password: 'emp2026',
+    role: 'Docente de Emprendimiento',
+    name: 'Sebastián Herrera Vega',
+    subject: 'Emprendimiento y Gestión',
+  },
+
+  teacher_len: {
+    password: 'len2026',
+    role: 'Docente de Lengua',
+    name: 'María Cevallos Paredes',
+    subject: 'Lengua y Literatura',
+  },
+
+  teacher_soc: {
+    password: 'soc2026',
+    role: 'Docente de Ciencias Sociales',
+    name: 'Patricia Cárdenas Molina',
+    subject: 'Ciencias Sociales',
+  },
+
   dece_user: {
     password: 'dece2026',
     role: 'DECE',
     name: 'Psic. DECE Institucional',
     subject: 'DECE',
   },
+
   vicerrectora_user: {
     password: 'vice2026',
     role: 'Vicerrectora',
     name: 'Msc. Vicerrectora Académica',
     subject: 'Vicerrectorado',
   },
+
   rectora_user: {
     password: 'rectora2026',
     role: 'Rectora',
     name: 'Msc. Rectora Institucional',
     subject: 'Dirección',
   },
+
 };
 
-const calculateQuimestre = (
-  parcial1: number,
-  parcial2: number,
-  examen: number
-): number => {
-  const parciales = (parcial1 + parcial2) / 2;
-  return Number((parciales * 0.8 + examen * 0.2).toFixed(2));
+const INITIAL_STUDENTS_BY_COURSE: Record<string, StudentData[]> = {
+  '8vo EGB - Paralelo A': [
+    {
+      id: '8A-001',
+      name: 'Ariel Santillán Vega',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 9.0,
+          examen: 8.5,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 8.7,
+          examen: 9.0,
+          final: 8.88,
+        },
+        promedioFinal: 8.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-002',
+      name: 'Camila Esperanza Ríos',
+      grades: {
+        quimestre1: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        quimestre2: {
+          parcial1: 9.3,
+          parcial2: 9.0,
+          examen: 9.2,
+          final: 9.12,
+        },
+        promedioFinal: 9.10,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-003',
+      name: 'Dylan Javier Mendieta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.0,
+          parcial2: 7.2,
+          examen: 6.8,
+          final: 7.08,
+        },
+        quimestre2: {
+          parcial1: 7.4,
+          parcial2: 7.0,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.14,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '8A-004',
+      name: 'Valentina Sofía Cedeño',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.7,
+          examen: 8.5,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.9,
+          final: 8.74,
+        },
+        promedioFinal: 8.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-005',
+      name: 'Mateo Alejandro Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.8,
+          parcial2: 8.0,
+          examen: 7.5,
+          final: 7.82,
+        },
+        quimestre2: {
+          parcial1: 8.1,
+          parcial2: 7.9,
+          examen: 8.0,
+          final: 8.00,
+        },
+        promedioFinal: 7.91,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-006',
+      name: 'Sofía Emilia Andrade',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.2,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        promedioFinal: 9.08,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-007',
+      name: 'Sebastián Andrés Mera',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.1,
+          examen: 6.5,
+          final: 6.94,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 7.3,
+          examen: 6.9,
+          final: 7.12,
+        },
+        promedioFinal: 7.03,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-008',
+      name: 'Isabella Nicole Ruiz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.1,
+          examen: 8.8,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        promedioFinal: 9.03,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '8A-009',
+      name: 'Nicolás Javier León',
+      grades: {
+        quimestre1: {
+          parcial1: 7.5,
+          parcial2: 7.8,
+          examen: 7.2,
+          final: 7.55,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.6,
+          final: 7.88,
+        },
+        promedioFinal: 7.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-010',
+      name: 'María José Zambrano',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.5,
+          final: 9.34,
+        },
+        quimestre2: {
+          parcial1: 9.6,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.44,
+        },
+        promedioFinal: 9.39,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '8A-011',
+      name: 'Juan David Herrera',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.6,
+          final: 8.44,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-012',
+      name: 'Ana Paula Guerrero',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.9,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.8,
+          parcial2: 8.1,
+          examen: 7.9,
+          final: 7.94,
+        },
+        promedioFinal: 7.82,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-013',
+      name: 'Martín Alejandro Vera',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 8.9,
+          examen: 9.0,
+          final: 9.00,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.1,
+          examen: 9.3,
+          final: 9.18,
+        },
+        promedioFinal: 9.09,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-014',
+      name: 'Gabriela Fernanda Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 8.2,
+          examen: 7.8,
+          final: 8.04,
+        },
+        quimestre2: {
+          parcial1: 8.3,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.14,
+        },
+        promedioFinal: 8.09,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-015',
+      name: 'Luis Fernando Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 6.9,
+          parcial2: 7.2,
+          examen: 7.0,
+          final: 7.04,
+        },
+        quimestre2: {
+          parcial1: 7.3,
+          parcial2: 7.1,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.12,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-016',
+      name: 'Daniela Alejandra Torres',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.9,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.82,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '8A-017',
+      name: 'Andrés Sebastián Vaca',
+      grades: {
+        quimestre1: {
+          parcial1: 7.2,
+          parcial2: 7.5,
+          examen: 7.0,
+          final: 7.28,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.8,
+          final: 7.56,
+        },
+        promedioFinal: 7.42,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '8A-018',
+      name: 'Renata Isabel Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.6,
+          final: 9.44,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.6,
+          examen: 9.5,
+          final: 9.50,
+        },
+        promedioFinal: 9.47,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-019',
+      name: 'Cristóbal Nicolás Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.16,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.3,
+          final: 8.30,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-020',
+      name: 'Alejandra Nicole Méndez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 8.1,
+          final: 7.94,
+        },
+        promedioFinal: 7.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-021',
+      name: 'José Miguel Espinoza',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.4,
+          final: 8.64,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '8A-022',
+      name: 'Paula Andrea Castillo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.3,
+          parcial2: 8.1,
+          examen: 8.2,
+          final: 8.20,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.4,
+          examen: 8.6,
+          final: 8.48,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-023',
+      name: 'Jorge Luis Acosta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.4,
+          parcial2: 7.6,
+          examen: 7.2,
+          final: 7.44,
+        },
+        quimestre2: {
+          parcial1: 7.7,
+          parcial2: 7.5,
+          examen: 7.6,
+          final: 7.60,
+        },
+        promedioFinal: 7.52,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-024',
+      name: 'Micaela Fernanda Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 8.9,
+          final: 9.06,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        promedioFinal: 9.11,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-025',
+      name: 'Diego Esteban Lema',
+      grades: {
+        quimestre1: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.66,
+        },
+        promedioFinal: 8.54,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-026',
+      name: 'Carolina Belén Rojas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.7,
+          parcial2: 6.9,
+          examen: 6.5,
+          final: 6.74,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 6.8,
+          examen: 7.1,
+          final: 6.94,
+        },
+        promedioFinal: 6.84,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+        {
+      id: '8A-027',
+      name: 'Fernando Javier Rosero',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.9,
+          examen: 8.6,
+          final: 8.76,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.7,
+          examen: 8.9,
+          final: 8.78,
+        },
+        promedioFinal: 8.77,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-028',
+      name: 'Luciana Sofía Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.3,
+          parcial2: 9.1,
+          examen: 9.2,
+          final: 9.20,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.25,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-029',
+      name: 'Ricardo Andrés Yánez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.9,
+          parcial2: 8.1,
+          examen: 7.8,
+          final: 8.00,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.08,
+        },
+        promedioFinal: 8.04,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-030',
+      name: 'Natalia Elizabeth Viteri',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.7,
+          final: 8.70,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 9.0,
+          examen: 8.8,
+          final: 8.92,
+        },
+        promedioFinal: 8.81,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-031',
+      name: 'Emmanuel David Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.0,
+          examen: 6.7,
+          final: 6.86,
+        },
+        quimestre2: {
+          parcial1: 7.2,
+          parcial2: 7.0,
+          examen: 7.1,
+          final: 7.10,
+        },
+        promedioFinal: 6.98,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-032',
+      name: 'Victoria Alejandra Núñez',
+      grades: {
+        quimestre1: {
+          parcial1: 9.6,
+          parcial2: 9.4,
+          examen: 9.5,
+          final: 9.50,
+        },
+        quimestre2: {
+          parcial1: 9.7,
+          parcial2: 9.5,
+          examen: 9.6,
+          final: 9.60,
+        },
+        promedioFinal: 9.55,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '8A-033',
+      name: 'Mateo Sebastián Hidalgo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.4,
+          examen: 8.2,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.40,
+        },
+        promedioFinal: 8.32,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-034',
+      name: 'Daniela Sofía Cabrera',
+      grades: {
+        quimestre1: {
+          parcial1: 7.3,
+          parcial2: 7.5,
+          examen: 7.2,
+          final: 7.36,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.8,
+          examen: 7.5,
+          final: 7.66,
+        },
+        promedioFinal: 7.51,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-035',
+      name: 'Alejandro José Villacís',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.0,
+          examen: 8.8,
+          final: 8.92,
+        },
+        quimestre2: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.1,
+          final: 8.94,
+        },
+        promedioFinal: 8.93,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '8A-036',
+      name: 'Emilia Fernanda Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 7.9,
+          final: 7.90,
+        },
+        promedioFinal: 7.83,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-037',
+      name: 'Gabriel Andrés Salinas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.2,
+          examen: 8.3,
+          final: 8.30,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.5,
+          examen: 8.4,
+          final: 8.52,
+        },
+        promedioFinal: 8.41,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-038',
+      name: 'Isabel Cristina Mora',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.4,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-039',
+      name: 'Kevin Alexander Guamán',
+      grades: {
+        quimestre1: {
+          parcial1: 6.5,
+          parcial2: 6.8,
+          examen: 6.4,
+          final: 6.60,
+        },
+        quimestre2: {
+          parcial1: 6.9,
+          parcial2: 6.7,
+          examen: 6.8,
+          final: 6.80,
+        },
+        promedioFinal: 6.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8A-040',
+      name: 'Mónica Valentina Cobo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.70,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.75,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+  ],
+
+    '8vo EGB - Paralelo B': [
+    {
+      id: '8B-001',
+      name: 'Bruno Alejandro Díaz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.18,
+        },
+        quimestre2: {
+          parcial1: 8.4,
+          parcial2: 8.2,
+          examen: 8.3,
+          final: 8.28,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-002',
+      name: 'Elena Sofía Cisneros',
+      grades: {
+        quimestre1: {
+          parcial1: 6.5,
+          parcial2: 6.8,
+          examen: 6.4,
+          final: 6.62,
+        },
+        quimestre2: {
+          parcial1: 6.9,
+          parcial2: 6.7,
+          examen: 6.8,
+          final: 6.80,
+        },
+        promedioFinal: 6.71,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-003',
+      name: 'Ignacio Javier Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.28,
+        },
+        quimestre2: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.40,
+        },
+        promedioFinal: 9.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-004',
+      name: 'Mariana Belén Tapia',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.6,
+          final: 8.60,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.7,
+          final: 8.68,
+        },
+        promedioFinal: 8.64,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-005',
+      name: 'Tomás Alejandro Lara',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.8,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.7,
+          final: 7.88,
+        },
+        promedioFinal: 7.79,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-006',
+      name: 'Paula Andrea Villamar',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 9.1,
+          final: 9.12,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.2,
+          final: 9.24,
+        },
+        promedioFinal: 9.18,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-007',
+      name: 'Samuel Esteban Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 7.1,
+          parcial2: 7.3,
+          examen: 7.0,
+          final: 7.20,
+        },
+        quimestre2: {
+          parcial1: 7.5,
+          parcial2: 7.2,
+          examen: 7.4,
+          final: 7.36,
+        },
+        promedioFinal: 7.28,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-008',
+      name: 'Renata Nicole Flores',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 8.9,
+          examen: 8.7,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 8.9,
+          final: 8.90,
+        },
+        promedioFinal: 8.86,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-009',
+      name: 'David Andrés Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 7.9,
+          final: 7.90,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.10,
+        },
+        promedioFinal: 8.00,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-010',
+      name: 'Valeria Isabel Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 9.3,
+          parcial2: 9.1,
+          examen: 9.2,
+          final: 9.18,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.24,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '8B-011',
+      name: 'Joaquín Andrés Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        promedioFinal: 8.33,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-012',
+      name: 'Isabella Doménica Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.4,
+          examen: 9.3,
+          final: 9.32,
+        },
+        promedioFinal: 9.25,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-013',
+      name: 'Andrés Felipe Mora',
+      grades: {
+        quimestre1: {
+          parcial1: 7.3,
+          parcial2: 7.5,
+          examen: 7.1,
+          final: 7.36,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.5,
+          final: 7.50,
+        },
+        promedioFinal: 7.43,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-014',
+      name: 'Gabriela Fernanda León',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.68,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+     {
+      id: '8B-015',
+      name: 'Ariel Santillán Vega',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 9.0,
+          examen: 8.5,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 8.7,
+          examen: 9.0,
+          final: 8.88,
+        },
+        promedioFinal: 8.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-016',
+      name: 'Camila Esperanza Ríos',
+      grades: {
+        quimestre1: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        quimestre2: {
+          parcial1: 9.3,
+          parcial2: 9.0,
+          examen: 9.2,
+          final: 9.12,
+        },
+        promedioFinal: 9.10,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-017',
+      name: 'Dylan Javier Mendieta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.0,
+          parcial2: 7.2,
+          examen: 6.8,
+          final: 7.08,
+        },
+        quimestre2: {
+          parcial1: 7.4,
+          parcial2: 7.0,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.14,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '8B-018',
+      name: 'Valentina Sofía Cedeño',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.7,
+          examen: 8.5,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.9,
+          final: 8.74,
+        },
+        promedioFinal: 8.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-019',
+      name: 'Mateo Alejandro Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.8,
+          parcial2: 8.0,
+          examen: 7.5,
+          final: 7.82,
+        },
+        quimestre2: {
+          parcial1: 8.1,
+          parcial2: 7.9,
+          examen: 8.0,
+          final: 8.00,
+        },
+        promedioFinal: 7.91,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-020',
+      name: 'Sofía Emilia Andrade',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.2,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        promedioFinal: 9.08,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-021',
+      name: 'Sebastián Andrés Mera',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.1,
+          examen: 6.5,
+          final: 6.94,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 7.3,
+          examen: 6.9,
+          final: 7.12,
+        },
+        promedioFinal: 7.03,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-022',
+      name: 'Isabella Nicole Ruiz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.1,
+          examen: 8.8,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        promedioFinal: 9.03,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '8B-023',
+      name: 'Nicolás Javier León',
+      grades: {
+        quimestre1: {
+          parcial1: 7.5,
+          parcial2: 7.8,
+          examen: 7.2,
+          final: 7.55,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.6,
+          final: 7.88,
+        },
+        promedioFinal: 7.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-024',
+      name: 'María José Zambrano',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.5,
+          final: 9.34,
+        },
+        quimestre2: {
+          parcial1: 9.6,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.44,
+        },
+        promedioFinal: 9.39,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '8B-025',
+      name: 'Juan David Herrera',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.6,
+          final: 8.44,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-026',
+      name: 'Ana Paula Guerrero',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.9,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.8,
+          parcial2: 8.1,
+          examen: 7.9,
+          final: 7.94,
+        },
+        promedioFinal: 7.82,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-027',
+      name: 'Martín Alejandro Vera',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 8.9,
+          examen: 9.0,
+          final: 9.00,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.1,
+          examen: 9.3,
+          final: 9.18,
+        },
+        promedioFinal: 9.09,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-028',
+      name: 'Gabriela Fernanda Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 8.2,
+          examen: 7.8,
+          final: 8.04,
+        },
+        quimestre2: {
+          parcial1: 8.3,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.14,
+        },
+        promedioFinal: 8.09,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-029',
+      name: 'Luis Fernando Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 6.9,
+          parcial2: 7.2,
+          examen: 7.0,
+          final: 7.04,
+        },
+        quimestre2: {
+          parcial1: 7.3,
+          parcial2: 7.1,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.12,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-030',
+      name: 'Daniela Alejandra Torres',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.9,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.82,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '8B-031',
+      name: 'Andrés Sebastián Vaca',
+      grades: {
+        quimestre1: {
+          parcial1: 7.2,
+          parcial2: 7.5,
+          examen: 7.0,
+          final: 7.28,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.8,
+          final: 7.56,
+        },
+        promedioFinal: 7.42,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '8B-032',
+      name: 'Renata Isabel Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.6,
+          final: 9.44,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.6,
+          examen: 9.5,
+          final: 9.50,
+        },
+        promedioFinal: 9.47,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-033',
+      name: 'Cristóbal Nicolás Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.16,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.3,
+          final: 8.30,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-034',
+      name: 'Alejandra Nicole Méndez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 8.1,
+          final: 7.94,
+        },
+        promedioFinal: 7.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-035',
+      name: 'José Miguel Espinoza',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.4,
+          final: 8.64,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '8B-036',
+      name: 'Paula Andrea Castillo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.3,
+          parcial2: 8.1,
+          examen: 8.2,
+          final: 8.20,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.4,
+          examen: 8.6,
+          final: 8.48,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-037',
+      name: 'Jorge Luis Acosta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.4,
+          parcial2: 7.6,
+          examen: 7.2,
+          final: 7.44,
+        },
+        quimestre2: {
+          parcial1: 7.7,
+          parcial2: 7.5,
+          examen: 7.6,
+          final: 7.60,
+        },
+        promedioFinal: 7.52,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-038',
+      name: 'Micaela Fernanda Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 8.9,
+          final: 9.06,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        promedioFinal: 9.11,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-039',
+      name: 'Diego Esteban Lema',
+      grades: {
+        quimestre1: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.66,
+        },
+        promedioFinal: 8.54,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8B-040',
+      name: 'Carolina Belén Rojas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.7,
+          parcial2: 6.9,
+          examen: 6.5,
+          final: 6.74,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 6.8,
+          examen: 7.1,
+          final: 6.94,
+        },
+        promedioFinal: 6.84,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+  ], 
+    '8vo EGB - Paralelo C': [
+    {
+      id: '8C-001',
+      name: 'Ariel Santillán Vega',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 9.0,
+          examen: 8.5,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 8.7,
+          examen: 9.0,
+          final: 8.88,
+        },
+        promedioFinal: 8.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-002',
+      name: 'Camila Esperanza Ríos',
+      grades: {
+        quimestre1: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        quimestre2: {
+          parcial1: 9.3,
+          parcial2: 9.0,
+          examen: 9.2,
+          final: 9.12,
+        },
+        promedioFinal: 9.10,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-003',
+      name: 'Dylan Javier Mendieta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.0,
+          parcial2: 7.2,
+          examen: 6.8,
+          final: 7.08,
+        },
+        quimestre2: {
+          parcial1: 7.4,
+          parcial2: 7.0,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.14,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '8C-004',
+      name: 'Valentina Sofía Cedeño',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.7,
+          examen: 8.5,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.9,
+          final: 8.74,
+        },
+        promedioFinal: 8.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-005',
+      name: 'Mateo Alejandro Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.8,
+          parcial2: 8.0,
+          examen: 7.5,
+          final: 7.82,
+        },
+        quimestre2: {
+          parcial1: 8.1,
+          parcial2: 7.9,
+          examen: 8.0,
+          final: 8.00,
+        },
+        promedioFinal: 7.91,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-006',
+      name: 'Sofía Emilia Andrade',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.2,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        promedioFinal: 9.08,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-007',
+      name: 'Sebastián Andrés Mera',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.1,
+          examen: 6.5,
+          final: 6.94,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 7.3,
+          examen: 6.9,
+          final: 7.12,
+        },
+        promedioFinal: 7.03,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-008',
+      name: 'Isabella Nicole Ruiz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.1,
+          examen: 8.8,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        promedioFinal: 9.03,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '8C-009',
+      name: 'Nicolás Javier León',
+      grades: {
+        quimestre1: {
+          parcial1: 7.5,
+          parcial2: 7.8,
+          examen: 7.2,
+          final: 7.55,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.6,
+          final: 7.88,
+        },
+        promedioFinal: 7.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-010',
+      name: 'María José Zambrano',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.5,
+          final: 9.34,
+        },
+        quimestre2: {
+          parcial1: 9.6,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.44,
+        },
+        promedioFinal: 9.39,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '8C-011',
+      name: 'Juan David Herrera',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.6,
+          final: 8.44,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-012',
+      name: 'Ana Paula Guerrero',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.9,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.8,
+          parcial2: 8.1,
+          examen: 7.9,
+          final: 7.94,
+        },
+        promedioFinal: 7.82,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-013',
+      name: 'Martín Alejandro Vera',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 8.9,
+          examen: 9.0,
+          final: 9.00,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.1,
+          examen: 9.3,
+          final: 9.18,
+        },
+        promedioFinal: 9.09,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-014',
+      name: 'Gabriela Fernanda Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 8.2,
+          examen: 7.8,
+          final: 8.04,
+        },
+        quimestre2: {
+          parcial1: 8.3,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.14,
+        },
+        promedioFinal: 8.09,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-015',
+      name: 'Luis Fernando Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 6.9,
+          parcial2: 7.2,
+          examen: 7.0,
+          final: 7.04,
+        },
+        quimestre2: {
+          parcial1: 7.3,
+          parcial2: 7.1,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.12,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-016',
+      name: 'Daniela Alejandra Torres',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.9,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.82,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '8C-017',
+      name: 'Andrés Sebastián Vaca',
+      grades: {
+        quimestre1: {
+          parcial1: 7.2,
+          parcial2: 7.5,
+          examen: 7.0,
+          final: 7.28,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.8,
+          final: 7.56,
+        },
+        promedioFinal: 7.42,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '8C-018',
+      name: 'Renata Isabel Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.6,
+          final: 9.44,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.6,
+          examen: 9.5,
+          final: 9.50,
+        },
+        promedioFinal: 9.47,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-019',
+      name: 'Cristóbal Nicolás Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.16,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.3,
+          final: 8.30,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-020',
+      name: 'Alejandra Nicole Méndez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 8.1,
+          final: 7.94,
+        },
+        promedioFinal: 7.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-021',
+      name: 'José Miguel Espinoza',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.4,
+          final: 8.64,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '8C-022',
+      name: 'Paula Andrea Castillo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.3,
+          parcial2: 8.1,
+          examen: 8.2,
+          final: 8.20,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.4,
+          examen: 8.6,
+          final: 8.48,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-023',
+      name: 'Jorge Luis Acosta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.4,
+          parcial2: 7.6,
+          examen: 7.2,
+          final: 7.44,
+        },
+        quimestre2: {
+          parcial1: 7.7,
+          parcial2: 7.5,
+          examen: 7.6,
+          final: 7.60,
+        },
+        promedioFinal: 7.52,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-024',
+      name: 'Micaela Fernanda Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 8.9,
+          final: 9.06,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        promedioFinal: 9.11,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-025',
+      name: 'Diego Esteban Lema',
+      grades: {
+        quimestre1: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.66,
+        },
+        promedioFinal: 8.54,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-026',
+      name: 'Carolina Belén Rojas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.7,
+          parcial2: 6.9,
+          examen: 6.5,
+          final: 6.74,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 6.8,
+          examen: 7.1,
+          final: 6.94,
+        },
+        promedioFinal: 6.84,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+        {
+      id: '8C-027',
+      name: 'Fernando Javier Rosero',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.9,
+          examen: 8.6,
+          final: 8.76,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.7,
+          examen: 8.9,
+          final: 8.78,
+        },
+        promedioFinal: 8.77,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-028',
+      name: 'Luciana Sofía Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.3,
+          parcial2: 9.1,
+          examen: 9.2,
+          final: 9.20,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.25,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-029',
+      name: 'Ricardo Andrés Yánez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.9,
+          parcial2: 8.1,
+          examen: 7.8,
+          final: 8.00,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.08,
+        },
+        promedioFinal: 8.04,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-030',
+      name: 'Natalia Elizabeth Viteri',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.7,
+          final: 8.70,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 9.0,
+          examen: 8.8,
+          final: 8.92,
+        },
+        promedioFinal: 8.81,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-031',
+      name: 'Emmanuel David Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.0,
+          examen: 6.7,
+          final: 6.86,
+        },
+        quimestre2: {
+          parcial1: 7.2,
+          parcial2: 7.0,
+          examen: 7.1,
+          final: 7.10,
+        },
+        promedioFinal: 6.98,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-032',
+      name: 'Victoria Alejandra Núñez',
+      grades: {
+        quimestre1: {
+          parcial1: 9.6,
+          parcial2: 9.4,
+          examen: 9.5,
+          final: 9.50,
+        },
+        quimestre2: {
+          parcial1: 9.7,
+          parcial2: 9.5,
+          examen: 9.6,
+          final: 9.60,
+        },
+        promedioFinal: 9.55,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '8C-033',
+      name: 'Mateo Sebastián Hidalgo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.4,
+          examen: 8.2,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.40,
+        },
+        promedioFinal: 8.32,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-034',
+      name: 'Daniela Sofía Cabrera',
+      grades: {
+        quimestre1: {
+          parcial1: 7.3,
+          parcial2: 7.5,
+          examen: 7.2,
+          final: 7.36,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.8,
+          examen: 7.5,
+          final: 7.66,
+        },
+        promedioFinal: 7.51,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-035',
+      name: 'Alejandro José Villacís',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.0,
+          examen: 8.8,
+          final: 8.92,
+        },
+        quimestre2: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.1,
+          final: 8.94,
+        },
+        promedioFinal: 8.93,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '8C-036',
+      name: 'Emilia Fernanda Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 7.9,
+          final: 7.90,
+        },
+        promedioFinal: 7.83,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-037',
+      name: 'Gabriel Andrés Salinas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.2,
+          examen: 8.3,
+          final: 8.30,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.5,
+          examen: 8.4,
+          final: 8.52,
+        },
+        promedioFinal: 8.41,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-038',
+      name: 'Isabel Cristina Mora',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.4,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-039',
+      name: 'Kevin Alexander Guamán',
+      grades: {
+        quimestre1: {
+          parcial1: 6.5,
+          parcial2: 6.8,
+          examen: 6.4,
+          final: 6.60,
+        },
+        quimestre2: {
+          parcial1: 6.9,
+          parcial2: 6.7,
+          examen: 6.8,
+          final: 6.80,
+        },
+        promedioFinal: 6.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8C-040',
+      name: 'Mónica Valentina Cobo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.70,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.75,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    
+    },
+  
+  ],
+
+    '8vo EGB - Paralelo D': [
+    {
+      id: '8D-001',
+      name: 'Bruno Alejandro Díaz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.18,
+        },
+        quimestre2: {
+          parcial1: 8.4,
+          parcial2: 8.2,
+          examen: 8.3,
+          final: 8.28,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-002',
+      name: 'Elena Sofía Cisneros',
+      grades: {
+        quimestre1: {
+          parcial1: 6.5,
+          parcial2: 6.8,
+          examen: 6.4,
+          final: 6.62,
+        },
+        quimestre2: {
+          parcial1: 6.9,
+          parcial2: 6.7,
+          examen: 6.8,
+          final: 6.80,
+        },
+        promedioFinal: 6.71,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-003',
+      name: 'Ignacio Javier Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.28,
+        },
+        quimestre2: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.40,
+        },
+        promedioFinal: 9.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-004',
+      name: 'Mariana Belén Tapia',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.6,
+          final: 8.60,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.7,
+          final: 8.68,
+        },
+        promedioFinal: 8.64,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-005',
+      name: 'Tomás Alejandro Lara',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.8,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.7,
+          final: 7.88,
+        },
+        promedioFinal: 7.79,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-006',
+      name: 'Paula Andrea Villamar',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 9.1,
+          final: 9.12,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.2,
+          final: 9.24,
+        },
+        promedioFinal: 9.18,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-007',
+      name: 'Samuel Esteban Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 7.1,
+          parcial2: 7.3,
+          examen: 7.0,
+          final: 7.20,
+        },
+        quimestre2: {
+          parcial1: 7.5,
+          parcial2: 7.2,
+          examen: 7.4,
+          final: 7.36,
+        },
+        promedioFinal: 7.28,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-008',
+      name: 'Renata Nicole Flores',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 8.9,
+          examen: 8.7,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 8.9,
+          final: 8.90,
+        },
+        promedioFinal: 8.86,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-009',
+      name: 'David Andrés Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 7.9,
+          final: 7.90,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.10,
+        },
+        promedioFinal: 8.00,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-010',
+      name: 'Valeria Isabel Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 9.3,
+          parcial2: 9.1,
+          examen: 9.2,
+          final: 9.18,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.24,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '8D-011',
+      name: 'Joaquín Andrés Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        promedioFinal: 8.33,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-012',
+      name: 'Isabella Doménica Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.4,
+          examen: 9.3,
+          final: 9.32,
+        },
+        promedioFinal: 9.25,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-013',
+      name: 'Andrés Felipe Mora',
+      grades: {
+        quimestre1: {
+          parcial1: 7.3,
+          parcial2: 7.5,
+          examen: 7.1,
+          final: 7.36,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.5,
+          final: 7.50,
+        },
+        promedioFinal: 7.43,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-014',
+      name: 'Gabriela Fernanda León',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.68,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+     {
+      id: '8D-015',
+      name: 'Ariel Santillán Vega',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 9.0,
+          examen: 8.5,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 8.7,
+          examen: 9.0,
+          final: 8.88,
+        },
+        promedioFinal: 8.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-016',
+      name: 'Camila Esperanza Ríos',
+      grades: {
+        quimestre1: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        quimestre2: {
+          parcial1: 9.3,
+          parcial2: 9.0,
+          examen: 9.2,
+          final: 9.12,
+        },
+        promedioFinal: 9.10,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-017',
+      name: 'Dylan Javier Mendieta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.0,
+          parcial2: 7.2,
+          examen: 6.8,
+          final: 7.08,
+        },
+        quimestre2: {
+          parcial1: 7.4,
+          parcial2: 7.0,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.14,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '8D-018',
+      name: 'Valentina Sofía Cedeño',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.7,
+          examen: 8.5,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.9,
+          final: 8.74,
+        },
+        promedioFinal: 8.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-019',
+      name: 'Mateo Alejandro Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.8,
+          parcial2: 8.0,
+          examen: 7.5,
+          final: 7.82,
+        },
+        quimestre2: {
+          parcial1: 8.1,
+          parcial2: 7.9,
+          examen: 8.0,
+          final: 8.00,
+        },
+        promedioFinal: 7.91,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-020',
+      name: 'Sofía Emilia Andrade',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.2,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        promedioFinal: 9.08,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-021',
+      name: 'Sebastián Andrés Mera',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.1,
+          examen: 6.5,
+          final: 6.94,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 7.3,
+          examen: 6.9,
+          final: 7.12,
+        },
+        promedioFinal: 7.03,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-022',
+      name: 'Isabella Nicole Ruiz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.1,
+          examen: 8.8,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        promedioFinal: 9.03,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '8D-023',
+      name: 'Nicolás Javier León',
+      grades: {
+        quimestre1: {
+          parcial1: 7.5,
+          parcial2: 7.8,
+          examen: 7.2,
+          final: 7.55,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.6,
+          final: 7.88,
+        },
+        promedioFinal: 7.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-024',
+      name: 'María José Zambrano',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.5,
+          final: 9.34,
+        },
+        quimestre2: {
+          parcial1: 9.6,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.44,
+        },
+        promedioFinal: 9.39,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '8D-025',
+      name: 'Juan David Herrera',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.6,
+          final: 8.44,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-026',
+      name: 'Ana Paula Guerrero',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.9,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.8,
+          parcial2: 8.1,
+          examen: 7.9,
+          final: 7.94,
+        },
+        promedioFinal: 7.82,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-027',
+      name: 'Martín Alejandro Vera',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 8.9,
+          examen: 9.0,
+          final: 9.00,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.1,
+          examen: 9.3,
+          final: 9.18,
+        },
+        promedioFinal: 9.09,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-028',
+      name: 'Gabriela Fernanda Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 8.2,
+          examen: 7.8,
+          final: 8.04,
+        },
+        quimestre2: {
+          parcial1: 8.3,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.14,
+        },
+        promedioFinal: 8.09,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-029',
+      name: 'Luis Fernando Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 6.9,
+          parcial2: 7.2,
+          examen: 7.0,
+          final: 7.04,
+        },
+        quimestre2: {
+          parcial1: 7.3,
+          parcial2: 7.1,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.12,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-030',
+      name: 'Daniela Alejandra Torres',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.9,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.82,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '8D-031',
+      name: 'Andrés Sebastián Vaca',
+      grades: {
+        quimestre1: {
+          parcial1: 7.2,
+          parcial2: 7.5,
+          examen: 7.0,
+          final: 7.28,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.8,
+          final: 7.56,
+        },
+        promedioFinal: 7.42,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '8D-032',
+      name: 'Renata Isabel Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.6,
+          final: 9.44,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.6,
+          examen: 9.5,
+          final: 9.50,
+        },
+        promedioFinal: 9.47,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-033',
+      name: 'Cristóbal Nicolás Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.16,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.3,
+          final: 8.30,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-034',
+      name: 'Alejandra Nicole Méndez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 8.1,
+          final: 7.94,
+        },
+        promedioFinal: 7.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-035',
+      name: 'José Miguel Espinoza',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.4,
+          final: 8.64,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '8D-036',
+      name: 'Paula Andrea Castillo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.3,
+          parcial2: 8.1,
+          examen: 8.2,
+          final: 8.20,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.4,
+          examen: 8.6,
+          final: 8.48,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-037',
+      name: 'Jorge Luis Acosta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.4,
+          parcial2: 7.6,
+          examen: 7.2,
+          final: 7.44,
+        },
+        quimestre2: {
+          parcial1: 7.7,
+          parcial2: 7.5,
+          examen: 7.6,
+          final: 7.60,
+        },
+        promedioFinal: 7.52,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-038',
+      name: 'Micaela Fernanda Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 8.9,
+          final: 9.06,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        promedioFinal: 9.11,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-039',
+      name: 'Diego Esteban Lema',
+      grades: {
+        quimestre1: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.66,
+        },
+        promedioFinal: 8.54,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '8D-040',
+      name: 'Carolina Belén Rojas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.7,
+          parcial2: 6.9,
+          examen: 6.5,
+          final: 6.74,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 6.8,
+          examen: 7.1,
+          final: 6.94,
+        },
+        promedioFinal: 6.84,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+  ],   
+   
+  
+    '9no EGB - Paralelo A': [
+    {
+      id: '9A-001',
+      name: 'Ariel Santillán Vega',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 9.0,
+          examen: 8.5,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 8.7,
+          examen: 9.0,
+          final: 8.88,
+        },
+        promedioFinal: 8.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-002',
+      name: 'Camila Esperanza Ríos',
+      grades: {
+        quimestre1: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        quimestre2: {
+          parcial1: 9.3,
+          parcial2: 9.0,
+          examen: 9.2,
+          final: 9.12,
+        },
+        promedioFinal: 9.10,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-003',
+      name: 'Dylan Javier Mendieta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.0,
+          parcial2: 7.2,
+          examen: 6.8,
+          final: 7.08,
+        },
+        quimestre2: {
+          parcial1: 7.4,
+          parcial2: 7.0,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.14,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '9A-004',
+      name: 'Valentina Sofía Cedeño',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.7,
+          examen: 8.5,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.9,
+          final: 8.74,
+        },
+        promedioFinal: 8.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-005',
+      name: 'Mateo Alejandro Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.8,
+          parcial2: 8.0,
+          examen: 7.5,
+          final: 7.82,
+        },
+        quimestre2: {
+          parcial1: 8.1,
+          parcial2: 7.9,
+          examen: 8.0,
+          final: 8.00,
+        },
+        promedioFinal: 7.91,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-006',
+      name: 'Sofía Emilia Andrade',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.2,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        promedioFinal: 9.08,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-007',
+      name: 'Sebastián Andrés Mera',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.1,
+          examen: 6.5,
+          final: 6.94,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 7.3,
+          examen: 6.9,
+          final: 7.12,
+        },
+        promedioFinal: 7.03,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-008',
+      name: 'Isabella Nicole Ruiz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.1,
+          examen: 8.8,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        promedioFinal: 9.03,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '9A-009',
+      name: 'Nicolás Javier León',
+      grades: {
+        quimestre1: {
+          parcial1: 7.5,
+          parcial2: 7.8,
+          examen: 7.2,
+          final: 7.55,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.6,
+          final: 7.88,
+        },
+        promedioFinal: 7.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-010',
+      name: 'María José Zambrano',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.5,
+          final: 9.34,
+        },
+        quimestre2: {
+          parcial1: 9.6,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.44,
+        },
+        promedioFinal: 9.39,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '9A-011',
+      name: 'Juan David Herrera',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.6,
+          final: 8.44,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-012',
+      name: 'Ana Paula Guerrero',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.9,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.8,
+          parcial2: 8.1,
+          examen: 7.9,
+          final: 7.94,
+        },
+        promedioFinal: 7.82,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-013',
+      name: 'Martín Alejandro Vera',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 8.9,
+          examen: 9.0,
+          final: 9.00,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.1,
+          examen: 9.3,
+          final: 9.18,
+        },
+        promedioFinal: 9.09,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-014',
+      name: 'Gabriela Fernanda Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 8.2,
+          examen: 7.8,
+          final: 8.04,
+        },
+        quimestre2: {
+          parcial1: 8.3,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.14,
+        },
+        promedioFinal: 8.09,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-015',
+      name: 'Luis Fernando Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 6.9,
+          parcial2: 7.2,
+          examen: 7.0,
+          final: 7.04,
+        },
+        quimestre2: {
+          parcial1: 7.3,
+          parcial2: 7.1,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.12,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-016',
+      name: 'Daniela Alejandra Torres',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.9,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.82,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '9A-017',
+      name: 'Andrés Sebastián Vaca',
+      grades: {
+        quimestre1: {
+          parcial1: 7.2,
+          parcial2: 7.5,
+          examen: 7.0,
+          final: 7.28,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.8,
+          final: 7.56,
+        },
+        promedioFinal: 7.42,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '9A-018',
+      name: 'Renata Isabel Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.6,
+          final: 9.44,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.6,
+          examen: 9.5,
+          final: 9.50,
+        },
+        promedioFinal: 9.47,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-019',
+      name: 'Cristóbal Nicolás Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.16,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.3,
+          final: 8.30,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-020',
+      name: 'Alejandra Nicole Méndez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 8.1,
+          final: 7.94,
+        },
+        promedioFinal: 7.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-021',
+      name: 'José Miguel Espinoza',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.4,
+          final: 8.64,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '9A-022',
+      name: 'Paula Andrea Castillo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.3,
+          parcial2: 8.1,
+          examen: 8.2,
+          final: 8.20,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.4,
+          examen: 8.6,
+          final: 8.48,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-023',
+      name: 'Jorge Luis Acosta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.4,
+          parcial2: 7.6,
+          examen: 7.2,
+          final: 7.44,
+        },
+        quimestre2: {
+          parcial1: 7.7,
+          parcial2: 7.5,
+          examen: 7.6,
+          final: 7.60,
+        },
+        promedioFinal: 7.52,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-024',
+      name: 'Micaela Fernanda Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 8.9,
+          final: 9.06,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        promedioFinal: 9.11,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-025',
+      name: 'Diego Esteban Lema',
+      grades: {
+        quimestre1: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.66,
+        },
+        promedioFinal: 8.54,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-026',
+      name: 'Carolina Belén Rojas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.7,
+          parcial2: 6.9,
+          examen: 6.5,
+          final: 6.74,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 6.8,
+          examen: 7.1,
+          final: 6.94,
+        },
+        promedioFinal: 6.84,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+        {
+      id: '9A-027',
+      name: 'Fernando Javier Rosero',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.9,
+          examen: 8.6,
+          final: 8.76,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.7,
+          examen: 8.9,
+          final: 8.78,
+        },
+        promedioFinal: 8.77,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-028',
+      name: 'Luciana Sofía Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.3,
+          parcial2: 9.1,
+          examen: 9.2,
+          final: 9.20,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.25,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-029',
+      name: 'Ricardo Andrés Yánez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.9,
+          parcial2: 8.1,
+          examen: 7.8,
+          final: 8.00,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.08,
+        },
+        promedioFinal: 8.04,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-030',
+      name: 'Natalia Elizabeth Viteri',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.7,
+          final: 8.70,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 9.0,
+          examen: 8.8,
+          final: 8.92,
+        },
+        promedioFinal: 8.81,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-031',
+      name: 'Emmanuel David Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.0,
+          examen: 6.7,
+          final: 6.86,
+        },
+        quimestre2: {
+          parcial1: 7.2,
+          parcial2: 7.0,
+          examen: 7.1,
+          final: 7.10,
+        },
+        promedioFinal: 6.98,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-032',
+      name: 'Victoria Alejandra Núñez',
+      grades: {
+        quimestre1: {
+          parcial1: 9.6,
+          parcial2: 9.4,
+          examen: 9.5,
+          final: 9.50,
+        },
+        quimestre2: {
+          parcial1: 9.7,
+          parcial2: 9.5,
+          examen: 9.6,
+          final: 9.60,
+        },
+        promedioFinal: 9.55,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '9A-033',
+      name: 'Mateo Sebastián Hidalgo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.4,
+          examen: 8.2,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.40,
+        },
+        promedioFinal: 8.32,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-034',
+      name: 'Daniela Sofía Cabrera',
+      grades: {
+        quimestre1: {
+          parcial1: 7.3,
+          parcial2: 7.5,
+          examen: 7.2,
+          final: 7.36,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.8,
+          examen: 7.5,
+          final: 7.66,
+        },
+        promedioFinal: 7.51,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-035',
+      name: 'Alejandro José Villacís',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.0,
+          examen: 8.8,
+          final: 8.92,
+        },
+        quimestre2: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.1,
+          final: 8.94,
+        },
+        promedioFinal: 8.93,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '9A-036',
+      name: 'Emilia Fernanda Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 7.9,
+          final: 7.90,
+        },
+        promedioFinal: 7.83,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-037',
+      name: 'Gabriel Andrés Salinas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.2,
+          examen: 8.3,
+          final: 8.30,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.5,
+          examen: 8.4,
+          final: 8.52,
+        },
+        promedioFinal: 8.41,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-038',
+      name: 'Isabel Cristina Mora',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.4,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-039',
+      name: 'Kevin Alexander Guamán',
+      grades: {
+        quimestre1: {
+          parcial1: 6.5,
+          parcial2: 6.8,
+          examen: 6.4,
+          final: 6.60,
+        },
+        quimestre2: {
+          parcial1: 6.9,
+          parcial2: 6.7,
+          examen: 6.8,
+          final: 6.80,
+        },
+        promedioFinal: 6.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9A-040',
+      name: 'Mónica Valentina Cobo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.70,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.75,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+  ],
+
+    '9no EGB - Paralelo B': [
+    {
+      id: '9B-001',
+      name: 'Bruno Alejandro Díaz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.18,
+        },
+        quimestre2: {
+          parcial1: 8.4,
+          parcial2: 8.2,
+          examen: 8.3,
+          final: 8.28,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-002',
+      name: 'Elena Sofía Cisneros',
+      grades: {
+        quimestre1: {
+          parcial1: 6.5,
+          parcial2: 6.8,
+          examen: 6.4,
+          final: 6.62,
+        },
+        quimestre2: {
+          parcial1: 6.9,
+          parcial2: 6.7,
+          examen: 6.8,
+          final: 6.80,
+        },
+        promedioFinal: 6.71,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-003',
+      name: 'Ignacio Javier Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.28,
+        },
+        quimestre2: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.40,
+        },
+        promedioFinal: 9.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-004',
+      name: 'Mariana Belén Tapia',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.6,
+          final: 8.60,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.7,
+          final: 8.68,
+        },
+        promedioFinal: 8.64,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-005',
+      name: 'Tomás Alejandro Lara',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.8,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.7,
+          final: 7.88,
+        },
+        promedioFinal: 7.79,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-006',
+      name: 'Paula Andrea Villamar',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 9.1,
+          final: 9.12,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.2,
+          final: 9.24,
+        },
+        promedioFinal: 9.18,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-007',
+      name: 'Samuel Esteban Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 7.1,
+          parcial2: 7.3,
+          examen: 7.0,
+          final: 7.20,
+        },
+        quimestre2: {
+          parcial1: 7.5,
+          parcial2: 7.2,
+          examen: 7.4,
+          final: 7.36,
+        },
+        promedioFinal: 7.28,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-008',
+      name: 'Renata Nicole Flores',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 8.9,
+          examen: 8.7,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 8.9,
+          final: 8.90,
+        },
+        promedioFinal: 8.86,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-009',
+      name: 'David Andrés Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 7.9,
+          final: 7.90,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.10,
+        },
+        promedioFinal: 8.00,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-010',
+      name: 'Valeria Isabel Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 9.3,
+          parcial2: 9.1,
+          examen: 9.2,
+          final: 9.18,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.24,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '9B-011',
+      name: 'Joaquín Andrés Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        promedioFinal: 8.33,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-012',
+      name: 'Isabella Doménica Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.4,
+          examen: 9.3,
+          final: 9.32,
+        },
+        promedioFinal: 9.25,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-013',
+      name: 'Andrés Felipe Mora',
+      grades: {
+        quimestre1: {
+          parcial1: 7.3,
+          parcial2: 7.5,
+          examen: 7.1,
+          final: 7.36,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.5,
+          final: 7.50,
+        },
+        promedioFinal: 7.43,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-014',
+      name: 'Gabriela Fernanda León',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.68,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+     {
+      id: '9B-015',
+      name: 'Ariel Santillán Vega',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 9.0,
+          examen: 8.5,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 8.7,
+          examen: 9.0,
+          final: 8.88,
+        },
+        promedioFinal: 8.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-016',
+      name: 'Camila Esperanza Ríos',
+      grades: {
+        quimestre1: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        quimestre2: {
+          parcial1: 9.3,
+          parcial2: 9.0,
+          examen: 9.2,
+          final: 9.12,
+        },
+        promedioFinal: 9.10,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-017',
+      name: 'Dylan Javier Mendieta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.0,
+          parcial2: 7.2,
+          examen: 6.8,
+          final: 7.08,
+        },
+        quimestre2: {
+          parcial1: 7.4,
+          parcial2: 7.0,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.14,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '9B-018',
+      name: 'Valentina Sofía Cedeño',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.7,
+          examen: 8.5,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.9,
+          final: 8.74,
+        },
+        promedioFinal: 8.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-019',
+      name: 'Mateo Alejandro Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.8,
+          parcial2: 8.0,
+          examen: 7.5,
+          final: 7.82,
+        },
+        quimestre2: {
+          parcial1: 8.1,
+          parcial2: 7.9,
+          examen: 8.0,
+          final: 8.00,
+        },
+        promedioFinal: 7.91,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-020',
+      name: 'Sofía Emilia Andrade',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.2,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        promedioFinal: 9.08,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-021',
+      name: 'Sebastián Andrés Mera',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.1,
+          examen: 6.5,
+          final: 6.94,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 7.3,
+          examen: 6.9,
+          final: 7.12,
+        },
+        promedioFinal: 7.03,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-022',
+      name: 'Isabella Nicole Ruiz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.1,
+          examen: 8.8,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        promedioFinal: 9.03,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '9B-023',
+      name: 'Nicolás Javier León',
+      grades: {
+        quimestre1: {
+          parcial1: 7.5,
+          parcial2: 7.8,
+          examen: 7.2,
+          final: 7.55,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.6,
+          final: 7.88,
+        },
+        promedioFinal: 7.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-024',
+      name: 'María José Zambrano',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.5,
+          final: 9.34,
+        },
+        quimestre2: {
+          parcial1: 9.6,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.44,
+        },
+        promedioFinal: 9.39,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '9B-025',
+      name: 'Juan David Herrera',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.6,
+          final: 8.44,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-026',
+      name: 'Ana Paula Guerrero',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.9,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.8,
+          parcial2: 8.1,
+          examen: 7.9,
+          final: 7.94,
+        },
+        promedioFinal: 7.82,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-027',
+      name: 'Martín Alejandro Vera',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 8.9,
+          examen: 9.0,
+          final: 9.00,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.1,
+          examen: 9.3,
+          final: 9.18,
+        },
+        promedioFinal: 9.09,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-028',
+      name: 'Gabriela Fernanda Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 8.2,
+          examen: 7.8,
+          final: 8.04,
+        },
+        quimestre2: {
+          parcial1: 8.3,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.14,
+        },
+        promedioFinal: 8.09,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-029',
+      name: 'Luis Fernando Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 6.9,
+          parcial2: 7.2,
+          examen: 7.0,
+          final: 7.04,
+        },
+        quimestre2: {
+          parcial1: 7.3,
+          parcial2: 7.1,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.12,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-030',
+      name: 'Daniela Alejandra Torres',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.9,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.82,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '9B-031',
+      name: 'Andrés Sebastián Vaca',
+      grades: {
+        quimestre1: {
+          parcial1: 7.2,
+          parcial2: 7.5,
+          examen: 7.0,
+          final: 7.28,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.8,
+          final: 7.56,
+        },
+        promedioFinal: 7.42,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '9B-032',
+      name: 'Renata Isabel Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.6,
+          final: 9.44,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.6,
+          examen: 9.5,
+          final: 9.50,
+        },
+        promedioFinal: 9.47,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-033',
+      name: 'Cristóbal Nicolás Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.16,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.3,
+          final: 8.30,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-034',
+      name: 'Alejandra Nicole Méndez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 8.1,
+          final: 7.94,
+        },
+        promedioFinal: 7.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-035',
+      name: 'José Miguel Espinoza',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.4,
+          final: 8.64,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '9B-036',
+      name: 'Paula Andrea Castillo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.3,
+          parcial2: 8.1,
+          examen: 8.2,
+          final: 8.20,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.4,
+          examen: 8.6,
+          final: 8.48,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-037',
+      name: 'Jorge Luis Acosta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.4,
+          parcial2: 7.6,
+          examen: 7.2,
+          final: 7.44,
+        },
+        quimestre2: {
+          parcial1: 7.7,
+          parcial2: 7.5,
+          examen: 7.6,
+          final: 7.60,
+        },
+        promedioFinal: 7.52,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-038',
+      name: 'Micaela Fernanda Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 8.9,
+          final: 9.06,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        promedioFinal: 9.11,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-039',
+      name: 'Diego Esteban Lema',
+      grades: {
+        quimestre1: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.66,
+        },
+        promedioFinal: 8.54,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9B-040',
+      name: 'Carolina Belén Rojas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.7,
+          parcial2: 6.9,
+          examen: 6.5,
+          final: 6.74,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 6.8,
+          examen: 7.1,
+          final: 6.94,
+        },
+        promedioFinal: 6.84,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+  ], 
+    '9no EGB - Paralelo C': [
+    {
+      id: '9C-001',
+      name: 'Ariel Santillán Vega',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 9.0,
+          examen: 8.5,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 8.7,
+          examen: 9.0,
+          final: 8.88,
+        },
+        promedioFinal: 8.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-002',
+      name: 'Camila Esperanza Ríos',
+      grades: {
+        quimestre1: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        quimestre2: {
+          parcial1: 9.3,
+          parcial2: 9.0,
+          examen: 9.2,
+          final: 9.12,
+        },
+        promedioFinal: 9.10,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-003',
+      name: 'Dylan Javier Mendieta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.0,
+          parcial2: 7.2,
+          examen: 6.8,
+          final: 7.08,
+        },
+        quimestre2: {
+          parcial1: 7.4,
+          parcial2: 7.0,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.14,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '9C-004',
+      name: 'Valentina Sofía Cedeño',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.7,
+          examen: 8.5,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.9,
+          final: 8.74,
+        },
+        promedioFinal: 8.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-005',
+      name: 'Mateo Alejandro Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.8,
+          parcial2: 8.0,
+          examen: 7.5,
+          final: 7.82,
+        },
+        quimestre2: {
+          parcial1: 8.1,
+          parcial2: 7.9,
+          examen: 8.0,
+          final: 8.00,
+        },
+        promedioFinal: 7.91,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-006',
+      name: 'Sofía Emilia Andrade',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.2,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        promedioFinal: 9.08,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-007',
+      name: 'Sebastián Andrés Mera',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.1,
+          examen: 6.5,
+          final: 6.94,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 7.3,
+          examen: 6.9,
+          final: 7.12,
+        },
+        promedioFinal: 7.03,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-008',
+      name: 'Isabella Nicole Ruiz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.1,
+          examen: 8.8,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        promedioFinal: 9.03,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '9C-009',
+      name: 'Nicolás Javier León',
+      grades: {
+        quimestre1: {
+          parcial1: 7.5,
+          parcial2: 7.8,
+          examen: 7.2,
+          final: 7.55,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.6,
+          final: 7.88,
+        },
+        promedioFinal: 7.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-010',
+      name: 'María José Zambrano',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.5,
+          final: 9.34,
+        },
+        quimestre2: {
+          parcial1: 9.6,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.44,
+        },
+        promedioFinal: 9.39,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '9C-011',
+      name: 'Juan David Herrera',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.6,
+          final: 8.44,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-012',
+      name: 'Ana Paula Guerrero',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.9,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.8,
+          parcial2: 8.1,
+          examen: 7.9,
+          final: 7.94,
+        },
+        promedioFinal: 7.82,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-013',
+      name: 'Martín Alejandro Vera',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 8.9,
+          examen: 9.0,
+          final: 9.00,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.1,
+          examen: 9.3,
+          final: 9.18,
+        },
+        promedioFinal: 9.09,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-014',
+      name: 'Gabriela Fernanda Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 8.2,
+          examen: 7.8,
+          final: 8.04,
+        },
+        quimestre2: {
+          parcial1: 8.3,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.14,
+        },
+        promedioFinal: 8.09,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-015',
+      name: 'Luis Fernando Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 6.9,
+          parcial2: 7.2,
+          examen: 7.0,
+          final: 7.04,
+        },
+        quimestre2: {
+          parcial1: 7.3,
+          parcial2: 7.1,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.12,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-016',
+      name: 'Daniela Alejandra Torres',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.9,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.82,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '9C-017',
+      name: 'Andrés Sebastián Vaca',
+      grades: {
+        quimestre1: {
+          parcial1: 7.2,
+          parcial2: 7.5,
+          examen: 7.0,
+          final: 7.28,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.8,
+          final: 7.56,
+        },
+        promedioFinal: 7.42,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '9C-018',
+      name: 'Renata Isabel Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.6,
+          final: 9.44,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.6,
+          examen: 9.5,
+          final: 9.50,
+        },
+        promedioFinal: 9.47,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-019',
+      name: 'Cristóbal Nicolás Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.16,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.3,
+          final: 8.30,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-020',
+      name: 'Alejandra Nicole Méndez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 8.1,
+          final: 7.94,
+        },
+        promedioFinal: 7.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-021',
+      name: 'José Miguel Espinoza',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.4,
+          final: 8.64,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '9C-022',
+      name: 'Paula Andrea Castillo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.3,
+          parcial2: 8.1,
+          examen: 8.2,
+          final: 8.20,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.4,
+          examen: 8.6,
+          final: 8.48,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-023',
+      name: 'Jorge Luis Acosta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.4,
+          parcial2: 7.6,
+          examen: 7.2,
+          final: 7.44,
+        },
+        quimestre2: {
+          parcial1: 7.7,
+          parcial2: 7.5,
+          examen: 7.6,
+          final: 7.60,
+        },
+        promedioFinal: 7.52,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-024',
+      name: 'Micaela Fernanda Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 8.9,
+          final: 9.06,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        promedioFinal: 9.11,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-025',
+      name: 'Diego Esteban Lema',
+      grades: {
+        quimestre1: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.66,
+        },
+        promedioFinal: 8.54,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-026',
+      name: 'Carolina Belén Rojas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.7,
+          parcial2: 6.9,
+          examen: 6.5,
+          final: 6.74,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 6.8,
+          examen: 7.1,
+          final: 6.94,
+        },
+        promedioFinal: 6.84,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+        {
+      id: '9C-027',
+      name: 'Fernando Javier Rosero',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.9,
+          examen: 8.6,
+          final: 8.76,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.7,
+          examen: 8.9,
+          final: 8.78,
+        },
+        promedioFinal: 8.77,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-028',
+      name: 'Luciana Sofía Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.3,
+          parcial2: 9.1,
+          examen: 9.2,
+          final: 9.20,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.25,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-029',
+      name: 'Ricardo Andrés Yánez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.9,
+          parcial2: 8.1,
+          examen: 7.8,
+          final: 8.00,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.08,
+        },
+        promedioFinal: 8.04,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-030',
+      name: 'Natalia Elizabeth Viteri',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.7,
+          final: 8.70,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 9.0,
+          examen: 8.8,
+          final: 8.92,
+        },
+        promedioFinal: 8.81,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-031',
+      name: 'Emmanuel David Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.0,
+          examen: 6.7,
+          final: 6.86,
+        },
+        quimestre2: {
+          parcial1: 7.2,
+          parcial2: 7.0,
+          examen: 7.1,
+          final: 7.10,
+        },
+        promedioFinal: 6.98,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-032',
+      name: 'Victoria Alejandra Núñez',
+      grades: {
+        quimestre1: {
+          parcial1: 9.6,
+          parcial2: 9.4,
+          examen: 9.5,
+          final: 9.50,
+        },
+        quimestre2: {
+          parcial1: 9.7,
+          parcial2: 9.5,
+          examen: 9.6,
+          final: 9.60,
+        },
+        promedioFinal: 9.55,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '9C-033',
+      name: 'Mateo Sebastián Hidalgo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.4,
+          examen: 8.2,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.40,
+        },
+        promedioFinal: 8.32,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-034',
+      name: 'Daniela Sofía Cabrera',
+      grades: {
+        quimestre1: {
+          parcial1: 7.3,
+          parcial2: 7.5,
+          examen: 7.2,
+          final: 7.36,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.8,
+          examen: 7.5,
+          final: 7.66,
+        },
+        promedioFinal: 7.51,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-035',
+      name: 'Alejandro José Villacís',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.0,
+          examen: 8.8,
+          final: 8.92,
+        },
+        quimestre2: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.1,
+          final: 8.94,
+        },
+        promedioFinal: 8.93,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '9C-036',
+      name: 'Emilia Fernanda Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 7.9,
+          final: 7.90,
+        },
+        promedioFinal: 7.83,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-037',
+      name: 'Gabriel Andrés Salinas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.2,
+          examen: 8.3,
+          final: 8.30,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.5,
+          examen: 8.4,
+          final: 8.52,
+        },
+        promedioFinal: 8.41,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-038',
+      name: 'Isabel Cristina Mora',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.4,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-039',
+      name: 'Kevin Alexander Guamán',
+      grades: {
+        quimestre1: {
+          parcial1: 6.5,
+          parcial2: 6.8,
+          examen: 6.4,
+          final: 6.60,
+        },
+        quimestre2: {
+          parcial1: 6.9,
+          parcial2: 6.7,
+          examen: 6.8,
+          final: 6.80,
+        },
+        promedioFinal: 6.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9C-040',
+      name: 'Mónica Valentina Cobo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.70,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.75,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    
+    },
+  
+  ],
+
+    '9no EGB - Paralelo D': [
+    {
+      id: '9D-001',
+      name: 'Bruno Alejandro Díaz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.18,
+        },
+        quimestre2: {
+          parcial1: 8.4,
+          parcial2: 8.2,
+          examen: 8.3,
+          final: 8.28,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-002',
+      name: 'Elena Sofía Cisneros',
+      grades: {
+        quimestre1: {
+          parcial1: 6.5,
+          parcial2: 6.8,
+          examen: 6.4,
+          final: 6.62,
+        },
+        quimestre2: {
+          parcial1: 6.9,
+          parcial2: 6.7,
+          examen: 6.8,
+          final: 6.80,
+        },
+        promedioFinal: 6.71,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-003',
+      name: 'Ignacio Javier Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.28,
+        },
+        quimestre2: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.40,
+        },
+        promedioFinal: 9.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-004',
+      name: 'Mariana Belén Tapia',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.6,
+          final: 8.60,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.7,
+          final: 8.68,
+        },
+        promedioFinal: 8.64,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-005',
+      name: 'Tomás Alejandro Lara',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.8,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.7,
+          final: 7.88,
+        },
+        promedioFinal: 7.79,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-006',
+      name: 'Paula Andrea Villamar',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 9.1,
+          final: 9.12,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.2,
+          final: 9.24,
+        },
+        promedioFinal: 9.18,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-007',
+      name: 'Samuel Esteban Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 7.1,
+          parcial2: 7.3,
+          examen: 7.0,
+          final: 7.20,
+        },
+        quimestre2: {
+          parcial1: 7.5,
+          parcial2: 7.2,
+          examen: 7.4,
+          final: 7.36,
+        },
+        promedioFinal: 7.28,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-008',
+      name: 'Renata Nicole Flores',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 8.9,
+          examen: 8.7,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 8.9,
+          final: 8.90,
+        },
+        promedioFinal: 8.86,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-009',
+      name: 'David Andrés Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 7.9,
+          final: 7.90,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.10,
+        },
+        promedioFinal: 8.00,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-010',
+      name: 'Valeria Isabel Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 9.3,
+          parcial2: 9.1,
+          examen: 9.2,
+          final: 9.18,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.24,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '9D-011',
+      name: 'Joaquín Andrés Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        promedioFinal: 8.33,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-012',
+      name: 'Isabella Doménica Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.4,
+          examen: 9.3,
+          final: 9.32,
+        },
+        promedioFinal: 9.25,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-013',
+      name: 'Andrés Felipe Mora',
+      grades: {
+        quimestre1: {
+          parcial1: 7.3,
+          parcial2: 7.5,
+          examen: 7.1,
+          final: 7.36,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.5,
+          final: 7.50,
+        },
+        promedioFinal: 7.43,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-014',
+      name: 'Gabriela Fernanda León',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.68,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+     {
+      id: '9D-015',
+      name: 'Ariel Santillán Vega',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 9.0,
+          examen: 8.5,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 8.7,
+          examen: 9.0,
+          final: 8.88,
+        },
+        promedioFinal: 8.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-016',
+      name: 'Camila Esperanza Ríos',
+      grades: {
+        quimestre1: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        quimestre2: {
+          parcial1: 9.3,
+          parcial2: 9.0,
+          examen: 9.2,
+          final: 9.12,
+        },
+        promedioFinal: 9.10,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-017',
+      name: 'Dylan Javier Mendieta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.0,
+          parcial2: 7.2,
+          examen: 6.8,
+          final: 7.08,
+        },
+        quimestre2: {
+          parcial1: 7.4,
+          parcial2: 7.0,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.14,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '9D-018',
+      name: 'Valentina Sofía Cedeño',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.7,
+          examen: 8.5,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.9,
+          final: 8.74,
+        },
+        promedioFinal: 8.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-019',
+      name: 'Mateo Alejandro Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.8,
+          parcial2: 8.0,
+          examen: 7.5,
+          final: 7.82,
+        },
+        quimestre2: {
+          parcial1: 8.1,
+          parcial2: 7.9,
+          examen: 8.0,
+          final: 8.00,
+        },
+        promedioFinal: 7.91,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-020',
+      name: 'Sofía Emilia Andrade',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.2,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        promedioFinal: 9.08,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-021',
+      name: 'Sebastián Andrés Mera',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.1,
+          examen: 6.5,
+          final: 6.94,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 7.3,
+          examen: 6.9,
+          final: 7.12,
+        },
+        promedioFinal: 7.03,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-022',
+      name: 'Isabella Nicole Ruiz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.1,
+          examen: 8.8,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        promedioFinal: 9.03,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '9D-023',
+      name: 'Nicolás Javier León',
+      grades: {
+        quimestre1: {
+          parcial1: 7.5,
+          parcial2: 7.8,
+          examen: 7.2,
+          final: 7.55,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.6,
+          final: 7.88,
+        },
+        promedioFinal: 7.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-024',
+      name: 'María José Zambrano',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.5,
+          final: 9.34,
+        },
+        quimestre2: {
+          parcial1: 9.6,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.44,
+        },
+        promedioFinal: 9.39,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '9D-025',
+      name: 'Juan David Herrera',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.6,
+          final: 8.44,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-026',
+      name: 'Ana Paula Guerrero',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.9,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.8,
+          parcial2: 8.1,
+          examen: 7.9,
+          final: 7.94,
+        },
+        promedioFinal: 7.82,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-027',
+      name: 'Martín Alejandro Vera',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 8.9,
+          examen: 9.0,
+          final: 9.00,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.1,
+          examen: 9.3,
+          final: 9.18,
+        },
+        promedioFinal: 9.09,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-028',
+      name: 'Gabriela Fernanda Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 8.2,
+          examen: 7.8,
+          final: 8.04,
+        },
+        quimestre2: {
+          parcial1: 8.3,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.14,
+        },
+        promedioFinal: 8.09,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-029',
+      name: 'Luis Fernando Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 6.9,
+          parcial2: 7.2,
+          examen: 7.0,
+          final: 7.04,
+        },
+        quimestre2: {
+          parcial1: 7.3,
+          parcial2: 7.1,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.12,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-030',
+      name: 'Daniela Alejandra Torres',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.9,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.82,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '9D-031',
+      name: 'Andrés Sebastián Vaca',
+      grades: {
+        quimestre1: {
+          parcial1: 7.2,
+          parcial2: 7.5,
+          examen: 7.0,
+          final: 7.28,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.8,
+          final: 7.56,
+        },
+        promedioFinal: 7.42,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '9D-032',
+      name: 'Renata Isabel Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.6,
+          final: 9.44,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.6,
+          examen: 9.5,
+          final: 9.50,
+        },
+        promedioFinal: 9.47,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-033',
+      name: 'Cristóbal Nicolás Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.16,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.3,
+          final: 8.30,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-034',
+      name: 'Alejandra Nicole Méndez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 8.1,
+          final: 7.94,
+        },
+        promedioFinal: 7.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-035',
+      name: 'José Miguel Espinoza',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.4,
+          final: 8.64,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '9D-036',
+      name: 'Paula Andrea Castillo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.3,
+          parcial2: 8.1,
+          examen: 8.2,
+          final: 8.20,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.4,
+          examen: 8.6,
+          final: 8.48,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-037',
+      name: 'Jorge Luis Acosta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.4,
+          parcial2: 7.6,
+          examen: 7.2,
+          final: 7.44,
+        },
+        quimestre2: {
+          parcial1: 7.7,
+          parcial2: 7.5,
+          examen: 7.6,
+          final: 7.60,
+        },
+        promedioFinal: 7.52,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-038',
+      name: 'Micaela Fernanda Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 8.9,
+          final: 9.06,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        promedioFinal: 9.11,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-039',
+      name: 'Diego Esteban Lema',
+      grades: {
+        quimestre1: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.66,
+        },
+        promedioFinal: 8.54,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '9D-040',
+      name: 'Carolina Belén Rojas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.7,
+          parcial2: 6.9,
+          examen: 6.5,
+          final: 6.74,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 6.8,
+          examen: 7.1,
+          final: 6.94,
+        },
+        promedioFinal: 6.84,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+  ],   
+  
+    '10mo EGB - Paralelo A': [
+    {
+      id: '10A-001',
+      name: 'Ariel Santillán Vega',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 9.0,
+          examen: 8.5,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 8.7,
+          examen: 9.0,
+          final: 8.88,
+        },
+        promedioFinal: 8.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-002',
+      name: 'Camila Esperanza Ríos',
+      grades: {
+        quimestre1: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        quimestre2: {
+          parcial1: 9.3,
+          parcial2: 9.0,
+          examen: 9.2,
+          final: 9.12,
+        },
+        promedioFinal: 9.10,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-003',
+      name: 'Dylan Javier Mendieta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.0,
+          parcial2: 7.2,
+          examen: 6.8,
+          final: 7.08,
+        },
+        quimestre2: {
+          parcial1: 7.4,
+          parcial2: 7.0,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.14,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '10A-004',
+      name: 'Valentina Sofía Cedeño',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.7,
+          examen: 8.5,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.9,
+          final: 8.74,
+        },
+        promedioFinal: 8.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-005',
+      name: 'Mateo Alejandro Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.8,
+          parcial2: 8.0,
+          examen: 7.5,
+          final: 7.82,
+        },
+        quimestre2: {
+          parcial1: 8.1,
+          parcial2: 7.9,
+          examen: 8.0,
+          final: 8.00,
+        },
+        promedioFinal: 7.91,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-006',
+      name: 'Sofía Emilia Andrade',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.2,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        promedioFinal: 9.08,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-007',
+      name: 'Sebastián Andrés Mera',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.1,
+          examen: 6.5,
+          final: 6.94,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 7.3,
+          examen: 6.9,
+          final: 7.12,
+        },
+        promedioFinal: 7.03,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-008',
+      name: 'Isabella Nicole Ruiz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.1,
+          examen: 8.8,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        promedioFinal: 9.03,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '10A-009',
+      name: 'Nicolás Javier León',
+      grades: {
+        quimestre1: {
+          parcial1: 7.5,
+          parcial2: 7.8,
+          examen: 7.2,
+          final: 7.55,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.6,
+          final: 7.88,
+        },
+        promedioFinal: 7.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-010',
+      name: 'María José Zambrano',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.5,
+          final: 9.34,
+        },
+        quimestre2: {
+          parcial1: 9.6,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.44,
+        },
+        promedioFinal: 9.39,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '10A-011',
+      name: 'Juan David Herrera',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.6,
+          final: 8.44,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-012',
+      name: 'Ana Paula Guerrero',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.9,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.8,
+          parcial2: 8.1,
+          examen: 7.9,
+          final: 7.94,
+        },
+        promedioFinal: 7.82,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-013',
+      name: 'Martín Alejandro Vera',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 8.9,
+          examen: 9.0,
+          final: 9.00,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.1,
+          examen: 9.3,
+          final: 9.18,
+        },
+        promedioFinal: 9.09,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-014',
+      name: 'Gabriela Fernanda Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 8.2,
+          examen: 7.8,
+          final: 8.04,
+        },
+        quimestre2: {
+          parcial1: 8.3,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.14,
+        },
+        promedioFinal: 8.09,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-015',
+      name: 'Luis Fernando Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 6.9,
+          parcial2: 7.2,
+          examen: 7.0,
+          final: 7.04,
+        },
+        quimestre2: {
+          parcial1: 7.3,
+          parcial2: 7.1,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.12,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-016',
+      name: 'Daniela Alejandra Torres',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.9,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.82,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '10A-017',
+      name: 'Andrés Sebastián Vaca',
+      grades: {
+        quimestre1: {
+          parcial1: 7.2,
+          parcial2: 7.5,
+          examen: 7.0,
+          final: 7.28,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.8,
+          final: 7.56,
+        },
+        promedioFinal: 7.42,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '10A-018',
+      name: 'Renata Isabel Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.6,
+          final: 9.44,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.6,
+          examen: 9.5,
+          final: 9.50,
+        },
+        promedioFinal: 9.47,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-019',
+      name: 'Cristóbal Nicolás Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.16,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.3,
+          final: 8.30,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-020',
+      name: 'Alejandra Nicole Méndez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 8.1,
+          final: 7.94,
+        },
+        promedioFinal: 7.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-021',
+      name: 'José Miguel Espinoza',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.4,
+          final: 8.64,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '10A-022',
+      name: 'Paula Andrea Castillo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.3,
+          parcial2: 8.1,
+          examen: 8.2,
+          final: 8.20,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.4,
+          examen: 8.6,
+          final: 8.48,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-023',
+      name: 'Jorge Luis Acosta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.4,
+          parcial2: 7.6,
+          examen: 7.2,
+          final: 7.44,
+        },
+        quimestre2: {
+          parcial1: 7.7,
+          parcial2: 7.5,
+          examen: 7.6,
+          final: 7.60,
+        },
+        promedioFinal: 7.52,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-024',
+      name: 'Micaela Fernanda Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 8.9,
+          final: 9.06,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        promedioFinal: 9.11,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-025',
+      name: 'Diego Esteban Lema',
+      grades: {
+        quimestre1: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.66,
+        },
+        promedioFinal: 8.54,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-026',
+      name: 'Carolina Belén Rojas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.7,
+          parcial2: 6.9,
+          examen: 6.5,
+          final: 6.74,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 6.8,
+          examen: 7.1,
+          final: 6.94,
+        },
+        promedioFinal: 6.84,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+        {
+      id: '10A-027',
+      name: 'Fernando Javier Rosero',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.9,
+          examen: 8.6,
+          final: 8.76,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.7,
+          examen: 8.9,
+          final: 8.78,
+        },
+        promedioFinal: 8.77,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-028',
+      name: 'Luciana Sofía Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.3,
+          parcial2: 9.1,
+          examen: 9.2,
+          final: 9.20,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.25,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-029',
+      name: 'Ricardo Andrés Yánez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.9,
+          parcial2: 8.1,
+          examen: 7.8,
+          final: 8.00,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.08,
+        },
+        promedioFinal: 8.04,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-030',
+      name: 'Natalia Elizabeth Viteri',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.7,
+          final: 8.70,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 9.0,
+          examen: 8.8,
+          final: 8.92,
+        },
+        promedioFinal: 8.81,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-031',
+      name: 'Emmanuel David Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.0,
+          examen: 6.7,
+          final: 6.86,
+        },
+        quimestre2: {
+          parcial1: 7.2,
+          parcial2: 7.0,
+          examen: 7.1,
+          final: 7.10,
+        },
+        promedioFinal: 6.98,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-032',
+      name: 'Victoria Alejandra Núñez',
+      grades: {
+        quimestre1: {
+          parcial1: 9.6,
+          parcial2: 9.4,
+          examen: 9.5,
+          final: 9.50,
+        },
+        quimestre2: {
+          parcial1: 9.7,
+          parcial2: 9.5,
+          examen: 9.6,
+          final: 9.60,
+        },
+        promedioFinal: 9.55,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '10A-033',
+      name: 'Mateo Sebastián Hidalgo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.4,
+          examen: 8.2,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.40,
+        },
+        promedioFinal: 8.32,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-034',
+      name: 'Daniela Sofía Cabrera',
+      grades: {
+        quimestre1: {
+          parcial1: 7.3,
+          parcial2: 7.5,
+          examen: 7.2,
+          final: 7.36,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.8,
+          examen: 7.5,
+          final: 7.66,
+        },
+        promedioFinal: 7.51,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-035',
+      name: 'Alejandro José Villacís',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.0,
+          examen: 8.8,
+          final: 8.92,
+        },
+        quimestre2: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.1,
+          final: 8.94,
+        },
+        promedioFinal: 8.93,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '10A-036',
+      name: 'Emilia Fernanda Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 7.9,
+          final: 7.90,
+        },
+        promedioFinal: 7.83,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-037',
+      name: 'Gabriel Andrés Salinas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.2,
+          examen: 8.3,
+          final: 8.30,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.5,
+          examen: 8.4,
+          final: 8.52,
+        },
+        promedioFinal: 8.41,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-038',
+      name: 'Isabel Cristina Mora',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.4,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-039',
+      name: 'Kevin Alexander Guamán',
+      grades: {
+        quimestre1: {
+          parcial1: 6.5,
+          parcial2: 6.8,
+          examen: 6.4,
+          final: 6.60,
+        },
+        quimestre2: {
+          parcial1: 6.9,
+          parcial2: 6.7,
+          examen: 6.8,
+          final: 6.80,
+        },
+        promedioFinal: 6.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10A-040',
+      name: 'Mónica Valentina Cobo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.70,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.75,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+  ],
+
+    '10mo EGB - Paralelo B': [
+    {
+      id: '10B-001',
+      name: 'Bruno Alejandro Díaz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.18,
+        },
+        quimestre2: {
+          parcial1: 8.4,
+          parcial2: 8.2,
+          examen: 8.3,
+          final: 8.28,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-002',
+      name: 'Elena Sofía Cisneros',
+      grades: {
+        quimestre1: {
+          parcial1: 6.5,
+          parcial2: 6.8,
+          examen: 6.4,
+          final: 6.62,
+        },
+        quimestre2: {
+          parcial1: 6.9,
+          parcial2: 6.7,
+          examen: 6.8,
+          final: 6.80,
+        },
+        promedioFinal: 6.71,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-003',
+      name: 'Ignacio Javier Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.28,
+        },
+        quimestre2: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.40,
+        },
+        promedioFinal: 9.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-004',
+      name: 'Mariana Belén Tapia',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.6,
+          final: 8.60,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.7,
+          final: 8.68,
+        },
+        promedioFinal: 8.64,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-005',
+      name: 'Tomás Alejandro Lara',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.8,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.7,
+          final: 7.88,
+        },
+        promedioFinal: 7.79,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-006',
+      name: 'Paula Andrea Villamar',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 9.1,
+          final: 9.12,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.2,
+          final: 9.24,
+        },
+        promedioFinal: 9.18,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-007',
+      name: 'Samuel Esteban Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 7.1,
+          parcial2: 7.3,
+          examen: 7.0,
+          final: 7.20,
+        },
+        quimestre2: {
+          parcial1: 7.5,
+          parcial2: 7.2,
+          examen: 7.4,
+          final: 7.36,
+        },
+        promedioFinal: 7.28,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-008',
+      name: 'Renata Nicole Flores',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 8.9,
+          examen: 8.7,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 8.9,
+          final: 8.90,
+        },
+        promedioFinal: 8.86,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-009',
+      name: 'David Andrés Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 7.9,
+          final: 7.90,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.10,
+        },
+        promedioFinal: 8.00,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-010',
+      name: 'Valeria Isabel Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 9.3,
+          parcial2: 9.1,
+          examen: 9.2,
+          final: 9.18,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.24,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '10B-011',
+      name: 'Joaquín Andrés Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        promedioFinal: 8.33,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-012',
+      name: 'Isabella Doménica Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.4,
+          examen: 9.3,
+          final: 9.32,
+        },
+        promedioFinal: 9.25,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-013',
+      name: 'Andrés Felipe Mora',
+      grades: {
+        quimestre1: {
+          parcial1: 7.3,
+          parcial2: 7.5,
+          examen: 7.1,
+          final: 7.36,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.5,
+          final: 7.50,
+        },
+        promedioFinal: 7.43,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-014',
+      name: 'Gabriela Fernanda León',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.68,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+     {
+      id: '10B-015',
+      name: 'Ariel Santillán Vega',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 9.0,
+          examen: 8.5,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 8.7,
+          examen: 9.0,
+          final: 8.88,
+        },
+        promedioFinal: 8.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-016',
+      name: 'Camila Esperanza Ríos',
+      grades: {
+        quimestre1: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        quimestre2: {
+          parcial1: 9.3,
+          parcial2: 9.0,
+          examen: 9.2,
+          final: 9.12,
+        },
+        promedioFinal: 9.10,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-017',
+      name: 'Dylan Javier Mendieta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.0,
+          parcial2: 7.2,
+          examen: 6.8,
+          final: 7.08,
+        },
+        quimestre2: {
+          parcial1: 7.4,
+          parcial2: 7.0,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.14,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '10B-018',
+      name: 'Valentina Sofía Cedeño',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.7,
+          examen: 8.5,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.9,
+          final: 8.74,
+        },
+        promedioFinal: 8.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-019',
+      name: 'Mateo Alejandro Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.8,
+          parcial2: 8.0,
+          examen: 7.5,
+          final: 7.82,
+        },
+        quimestre2: {
+          parcial1: 8.1,
+          parcial2: 7.9,
+          examen: 8.0,
+          final: 8.00,
+        },
+        promedioFinal: 7.91,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-020',
+      name: 'Sofía Emilia Andrade',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.2,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        promedioFinal: 9.08,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-021',
+      name: 'Sebastián Andrés Mera',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.1,
+          examen: 6.5,
+          final: 6.94,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 7.3,
+          examen: 6.9,
+          final: 7.12,
+        },
+        promedioFinal: 7.03,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-022',
+      name: 'Isabella Nicole Ruiz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.1,
+          examen: 8.8,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        promedioFinal: 9.03,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '10B-023',
+      name: 'Nicolás Javier León',
+      grades: {
+        quimestre1: {
+          parcial1: 7.5,
+          parcial2: 7.8,
+          examen: 7.2,
+          final: 7.55,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.6,
+          final: 7.88,
+        },
+        promedioFinal: 7.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-024',
+      name: 'María José Zambrano',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.5,
+          final: 9.34,
+        },
+        quimestre2: {
+          parcial1: 9.6,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.44,
+        },
+        promedioFinal: 9.39,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '10B-025',
+      name: 'Juan David Herrera',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.6,
+          final: 8.44,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-026',
+      name: 'Ana Paula Guerrero',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.9,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.8,
+          parcial2: 8.1,
+          examen: 7.9,
+          final: 7.94,
+        },
+        promedioFinal: 7.82,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-027',
+      name: 'Martín Alejandro Vera',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 8.9,
+          examen: 9.0,
+          final: 9.00,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.1,
+          examen: 9.3,
+          final: 9.18,
+        },
+        promedioFinal: 9.09,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-028',
+      name: 'Gabriela Fernanda Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 8.2,
+          examen: 7.8,
+          final: 8.04,
+        },
+        quimestre2: {
+          parcial1: 8.3,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.14,
+        },
+        promedioFinal: 8.09,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-029',
+      name: 'Luis Fernando Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 6.9,
+          parcial2: 7.2,
+          examen: 7.0,
+          final: 7.04,
+        },
+        quimestre2: {
+          parcial1: 7.3,
+          parcial2: 7.1,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.12,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-030',
+      name: 'Daniela Alejandra Torres',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.9,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.82,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '10B-031',
+      name: 'Andrés Sebastián Vaca',
+      grades: {
+        quimestre1: {
+          parcial1: 7.2,
+          parcial2: 7.5,
+          examen: 7.0,
+          final: 7.28,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.8,
+          final: 7.56,
+        },
+        promedioFinal: 7.42,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '10B-032',
+      name: 'Renata Isabel Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.6,
+          final: 9.44,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.6,
+          examen: 9.5,
+          final: 9.50,
+        },
+        promedioFinal: 9.47,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-033',
+      name: 'Cristóbal Nicolás Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.16,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.3,
+          final: 8.30,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-034',
+      name: 'Alejandra Nicole Méndez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 8.1,
+          final: 7.94,
+        },
+        promedioFinal: 7.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-035',
+      name: 'José Miguel Espinoza',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.4,
+          final: 8.64,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '10B-036',
+      name: 'Paula Andrea Castillo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.3,
+          parcial2: 8.1,
+          examen: 8.2,
+          final: 8.20,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.4,
+          examen: 8.6,
+          final: 8.48,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-037',
+      name: 'Jorge Luis Acosta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.4,
+          parcial2: 7.6,
+          examen: 7.2,
+          final: 7.44,
+        },
+        quimestre2: {
+          parcial1: 7.7,
+          parcial2: 7.5,
+          examen: 7.6,
+          final: 7.60,
+        },
+        promedioFinal: 7.52,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-038',
+      name: 'Micaela Fernanda Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 8.9,
+          final: 9.06,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        promedioFinal: 9.11,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-039',
+      name: 'Diego Esteban Lema',
+      grades: {
+        quimestre1: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.66,
+        },
+        promedioFinal: 8.54,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10B-040',
+      name: 'Carolina Belén Rojas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.7,
+          parcial2: 6.9,
+          examen: 6.5,
+          final: 6.74,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 6.8,
+          examen: 7.1,
+          final: 6.94,
+        },
+        promedioFinal: 6.84,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+  ], 
+    '10mo EGB - Paralelo C': [
+    {
+      id: '10C-001',
+      name: 'Ariel Santillán Vega',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 9.0,
+          examen: 8.5,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 8.7,
+          examen: 9.0,
+          final: 8.88,
+        },
+        promedioFinal: 8.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-002',
+      name: 'Camila Esperanza Ríos',
+      grades: {
+        quimestre1: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        quimestre2: {
+          parcial1: 9.3,
+          parcial2: 9.0,
+          examen: 9.2,
+          final: 9.12,
+        },
+        promedioFinal: 9.10,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-003',
+      name: 'Dylan Javier Mendieta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.0,
+          parcial2: 7.2,
+          examen: 6.8,
+          final: 7.08,
+        },
+        quimestre2: {
+          parcial1: 7.4,
+          parcial2: 7.0,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.14,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '10C-004',
+      name: 'Valentina Sofía Cedeño',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.7,
+          examen: 8.5,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.9,
+          final: 8.74,
+        },
+        promedioFinal: 8.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-005',
+      name: 'Mateo Alejandro Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.8,
+          parcial2: 8.0,
+          examen: 7.5,
+          final: 7.82,
+        },
+        quimestre2: {
+          parcial1: 8.1,
+          parcial2: 7.9,
+          examen: 8.0,
+          final: 8.00,
+        },
+        promedioFinal: 7.91,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-006',
+      name: 'Sofía Emilia Andrade',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.2,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        promedioFinal: 9.08,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-007',
+      name: 'Sebastián Andrés Mera',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.1,
+          examen: 6.5,
+          final: 6.94,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 7.3,
+          examen: 6.9,
+          final: 7.12,
+        },
+        promedioFinal: 7.03,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-008',
+      name: 'Isabella Nicole Ruiz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.1,
+          examen: 8.8,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        promedioFinal: 9.03,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '10C-009',
+      name: 'Nicolás Javier León',
+      grades: {
+        quimestre1: {
+          parcial1: 7.5,
+          parcial2: 7.8,
+          examen: 7.2,
+          final: 7.55,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.6,
+          final: 7.88,
+        },
+        promedioFinal: 7.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-010',
+      name: 'María José Zambrano',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.5,
+          final: 9.34,
+        },
+        quimestre2: {
+          parcial1: 9.6,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.44,
+        },
+        promedioFinal: 9.39,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '10C-011',
+      name: 'Juan David Herrera',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.6,
+          final: 8.44,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-012',
+      name: 'Ana Paula Guerrero',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.9,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.8,
+          parcial2: 8.1,
+          examen: 7.9,
+          final: 7.94,
+        },
+        promedioFinal: 7.82,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-013',
+      name: 'Martín Alejandro Vera',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 8.9,
+          examen: 9.0,
+          final: 9.00,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.1,
+          examen: 9.3,
+          final: 9.18,
+        },
+        promedioFinal: 9.09,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-014',
+      name: 'Gabriela Fernanda Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 8.2,
+          examen: 7.8,
+          final: 8.04,
+        },
+        quimestre2: {
+          parcial1: 8.3,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.14,
+        },
+        promedioFinal: 8.09,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-015',
+      name: 'Luis Fernando Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 6.9,
+          parcial2: 7.2,
+          examen: 7.0,
+          final: 7.04,
+        },
+        quimestre2: {
+          parcial1: 7.3,
+          parcial2: 7.1,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.12,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-016',
+      name: 'Daniela Alejandra Torres',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.9,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.82,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '10C-017',
+      name: 'Andrés Sebastián Vaca',
+      grades: {
+        quimestre1: {
+          parcial1: 7.2,
+          parcial2: 7.5,
+          examen: 7.0,
+          final: 7.28,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.8,
+          final: 7.56,
+        },
+        promedioFinal: 7.42,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '10C-018',
+      name: 'Renata Isabel Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.6,
+          final: 9.44,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.6,
+          examen: 9.5,
+          final: 9.50,
+        },
+        promedioFinal: 9.47,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-019',
+      name: 'Cristóbal Nicolás Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.16,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.3,
+          final: 8.30,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-020',
+      name: 'Alejandra Nicole Méndez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 8.1,
+          final: 7.94,
+        },
+        promedioFinal: 7.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-021',
+      name: 'José Miguel Espinoza',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.4,
+          final: 8.64,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '10C-022',
+      name: 'Paula Andrea Castillo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.3,
+          parcial2: 8.1,
+          examen: 8.2,
+          final: 8.20,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.4,
+          examen: 8.6,
+          final: 8.48,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-023',
+      name: 'Jorge Luis Acosta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.4,
+          parcial2: 7.6,
+          examen: 7.2,
+          final: 7.44,
+        },
+        quimestre2: {
+          parcial1: 7.7,
+          parcial2: 7.5,
+          examen: 7.6,
+          final: 7.60,
+        },
+        promedioFinal: 7.52,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-024',
+      name: 'Micaela Fernanda Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 8.9,
+          final: 9.06,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        promedioFinal: 9.11,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-025',
+      name: 'Diego Esteban Lema',
+      grades: {
+        quimestre1: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.66,
+        },
+        promedioFinal: 8.54,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-026',
+      name: 'Carolina Belén Rojas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.7,
+          parcial2: 6.9,
+          examen: 6.5,
+          final: 6.74,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 6.8,
+          examen: 7.1,
+          final: 6.94,
+        },
+        promedioFinal: 6.84,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+        {
+      id: '10C-027',
+      name: 'Fernando Javier Rosero',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.9,
+          examen: 8.6,
+          final: 8.76,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.7,
+          examen: 8.9,
+          final: 8.78,
+        },
+        promedioFinal: 8.77,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-028',
+      name: 'Luciana Sofía Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.3,
+          parcial2: 9.1,
+          examen: 9.2,
+          final: 9.20,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.25,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-029',
+      name: 'Ricardo Andrés Yánez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.9,
+          parcial2: 8.1,
+          examen: 7.8,
+          final: 8.00,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.08,
+        },
+        promedioFinal: 8.04,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-030',
+      name: 'Natalia Elizabeth Viteri',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.7,
+          final: 8.70,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 9.0,
+          examen: 8.8,
+          final: 8.92,
+        },
+        promedioFinal: 8.81,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-031',
+      name: 'Emmanuel David Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.0,
+          examen: 6.7,
+          final: 6.86,
+        },
+        quimestre2: {
+          parcial1: 7.2,
+          parcial2: 7.0,
+          examen: 7.1,
+          final: 7.10,
+        },
+        promedioFinal: 6.98,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-032',
+      name: 'Victoria Alejandra Núñez',
+      grades: {
+        quimestre1: {
+          parcial1: 9.6,
+          parcial2: 9.4,
+          examen: 9.5,
+          final: 9.50,
+        },
+        quimestre2: {
+          parcial1: 9.7,
+          parcial2: 9.5,
+          examen: 9.6,
+          final: 9.60,
+        },
+        promedioFinal: 9.55,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '10C-033',
+      name: 'Mateo Sebastián Hidalgo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.4,
+          examen: 8.2,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.40,
+        },
+        promedioFinal: 8.32,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-034',
+      name: 'Daniela Sofía Cabrera',
+      grades: {
+        quimestre1: {
+          parcial1: 7.3,
+          parcial2: 7.5,
+          examen: 7.2,
+          final: 7.36,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.8,
+          examen: 7.5,
+          final: 7.66,
+        },
+        promedioFinal: 7.51,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-035',
+      name: 'Alejandro José Villacís',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.0,
+          examen: 8.8,
+          final: 8.92,
+        },
+        quimestre2: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.1,
+          final: 8.94,
+        },
+        promedioFinal: 8.93,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '10C-036',
+      name: 'Emilia Fernanda Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 7.9,
+          final: 7.90,
+        },
+        promedioFinal: 7.83,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-037',
+      name: 'Gabriel Andrés Salinas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.2,
+          examen: 8.3,
+          final: 8.30,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.5,
+          examen: 8.4,
+          final: 8.52,
+        },
+        promedioFinal: 8.41,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-038',
+      name: 'Isabel Cristina Mora',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.4,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-039',
+      name: 'Kevin Alexander Guamán',
+      grades: {
+        quimestre1: {
+          parcial1: 6.5,
+          parcial2: 6.8,
+          examen: 6.4,
+          final: 6.60,
+        },
+        quimestre2: {
+          parcial1: 6.9,
+          parcial2: 6.7,
+          examen: 6.8,
+          final: 6.80,
+        },
+        promedioFinal: 6.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10C-040',
+      name: 'Mónica Valentina Cobo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.70,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.75,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    
+    },
+  
+  ],
+
+    '10mo EGB - Paralelo D': [
+    {
+      id: '10D-001',
+      name: 'Bruno Alejandro Díaz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.18,
+        },
+        quimestre2: {
+          parcial1: 8.4,
+          parcial2: 8.2,
+          examen: 8.3,
+          final: 8.28,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-002',
+      name: 'Elena Sofía Cisneros',
+      grades: {
+        quimestre1: {
+          parcial1: 6.5,
+          parcial2: 6.8,
+          examen: 6.4,
+          final: 6.62,
+        },
+        quimestre2: {
+          parcial1: 6.9,
+          parcial2: 6.7,
+          examen: 6.8,
+          final: 6.80,
+        },
+        promedioFinal: 6.71,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-003',
+      name: 'Ignacio Javier Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.28,
+        },
+        quimestre2: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.40,
+        },
+        promedioFinal: 9.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-004',
+      name: 'Mariana Belén Tapia',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.6,
+          final: 8.60,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.7,
+          final: 8.68,
+        },
+        promedioFinal: 8.64,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-005',
+      name: 'Tomás Alejandro Lara',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.8,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.7,
+          final: 7.88,
+        },
+        promedioFinal: 7.79,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-006',
+      name: 'Paula Andrea Villamar',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 9.1,
+          final: 9.12,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.2,
+          final: 9.24,
+        },
+        promedioFinal: 9.18,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-007',
+      name: 'Samuel Esteban Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 7.1,
+          parcial2: 7.3,
+          examen: 7.0,
+          final: 7.20,
+        },
+        quimestre2: {
+          parcial1: 7.5,
+          parcial2: 7.2,
+          examen: 7.4,
+          final: 7.36,
+        },
+        promedioFinal: 7.28,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-008',
+      name: 'Renata Nicole Flores',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 8.9,
+          examen: 8.7,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 8.9,
+          final: 8.90,
+        },
+        promedioFinal: 8.86,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-009',
+      name: 'David Andrés Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 7.9,
+          final: 7.90,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.10,
+        },
+        promedioFinal: 8.00,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-010',
+      name: 'Valeria Isabel Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 9.3,
+          parcial2: 9.1,
+          examen: 9.2,
+          final: 9.18,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.24,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '10D-011',
+      name: 'Joaquín Andrés Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        promedioFinal: 8.33,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-012',
+      name: 'Isabella Doménica Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.4,
+          examen: 9.3,
+          final: 9.32,
+        },
+        promedioFinal: 9.25,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-013',
+      name: 'Andrés Felipe Mora',
+      grades: {
+        quimestre1: {
+          parcial1: 7.3,
+          parcial2: 7.5,
+          examen: 7.1,
+          final: 7.36,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.5,
+          final: 7.50,
+        },
+        promedioFinal: 7.43,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-014',
+      name: 'Gabriela Fernanda León',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.68,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+     {
+      id: '10D-015',
+      name: 'Ariel Santillán Vega',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 9.0,
+          examen: 8.5,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 8.7,
+          examen: 9.0,
+          final: 8.88,
+        },
+        promedioFinal: 8.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-016',
+      name: 'Camila Esperanza Ríos',
+      grades: {
+        quimestre1: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        quimestre2: {
+          parcial1: 9.3,
+          parcial2: 9.0,
+          examen: 9.2,
+          final: 9.12,
+        },
+        promedioFinal: 9.10,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-017',
+      name: 'Dylan Javier Mendieta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.0,
+          parcial2: 7.2,
+          examen: 6.8,
+          final: 7.08,
+        },
+        quimestre2: {
+          parcial1: 7.4,
+          parcial2: 7.0,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.14,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '10D-018',
+      name: 'Valentina Sofía Cedeño',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.7,
+          examen: 8.5,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.9,
+          final: 8.74,
+        },
+        promedioFinal: 8.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-019',
+      name: 'Mateo Alejandro Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.8,
+          parcial2: 8.0,
+          examen: 7.5,
+          final: 7.82,
+        },
+        quimestre2: {
+          parcial1: 8.1,
+          parcial2: 7.9,
+          examen: 8.0,
+          final: 8.00,
+        },
+        promedioFinal: 7.91,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-020',
+      name: 'Sofía Emilia Andrade',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.2,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        promedioFinal: 9.08,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-021',
+      name: 'Sebastián Andrés Mera',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.1,
+          examen: 6.5,
+          final: 6.94,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 7.3,
+          examen: 6.9,
+          final: 7.12,
+        },
+        promedioFinal: 7.03,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-022',
+      name: 'Isabella Nicole Ruiz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.1,
+          examen: 8.8,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        promedioFinal: 9.03,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '10D-023',
+      name: 'Nicolás Javier León',
+      grades: {
+        quimestre1: {
+          parcial1: 7.5,
+          parcial2: 7.8,
+          examen: 7.2,
+          final: 7.55,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.6,
+          final: 7.88,
+        },
+        promedioFinal: 7.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-024',
+      name: 'María José Zambrano',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.5,
+          final: 9.34,
+        },
+        quimestre2: {
+          parcial1: 9.6,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.44,
+        },
+        promedioFinal: 9.39,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '10D-025',
+      name: 'Juan David Herrera',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.6,
+          final: 8.44,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-026',
+      name: 'Ana Paula Guerrero',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.9,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.8,
+          parcial2: 8.1,
+          examen: 7.9,
+          final: 7.94,
+        },
+        promedioFinal: 7.82,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-027',
+      name: 'Martín Alejandro Vera',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 8.9,
+          examen: 9.0,
+          final: 9.00,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.1,
+          examen: 9.3,
+          final: 9.18,
+        },
+        promedioFinal: 9.09,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-028',
+      name: 'Gabriela Fernanda Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 8.2,
+          examen: 7.8,
+          final: 8.04,
+        },
+        quimestre2: {
+          parcial1: 8.3,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.14,
+        },
+        promedioFinal: 8.09,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-029',
+      name: 'Luis Fernando Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 6.9,
+          parcial2: 7.2,
+          examen: 7.0,
+          final: 7.04,
+        },
+        quimestre2: {
+          parcial1: 7.3,
+          parcial2: 7.1,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.12,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-030',
+      name: 'Daniela Alejandra Torres',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.9,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.82,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '10D-031',
+      name: 'Andrés Sebastián Vaca',
+      grades: {
+        quimestre1: {
+          parcial1: 7.2,
+          parcial2: 7.5,
+          examen: 7.0,
+          final: 7.28,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.8,
+          final: 7.56,
+        },
+        promedioFinal: 7.42,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '10D-032',
+      name: 'Renata Isabel Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.6,
+          final: 9.44,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.6,
+          examen: 9.5,
+          final: 9.50,
+        },
+        promedioFinal: 9.47,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-033',
+      name: 'Cristóbal Nicolás Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.16,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.3,
+          final: 8.30,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-034',
+      name: 'Alejandra Nicole Méndez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 8.1,
+          final: 7.94,
+        },
+        promedioFinal: 7.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-035',
+      name: 'José Miguel Espinoza',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.4,
+          final: 8.64,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '10D-036',
+      name: 'Paula Andrea Castillo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.3,
+          parcial2: 8.1,
+          examen: 8.2,
+          final: 8.20,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.4,
+          examen: 8.6,
+          final: 8.48,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-037',
+      name: 'Jorge Luis Acosta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.4,
+          parcial2: 7.6,
+          examen: 7.2,
+          final: 7.44,
+        },
+        quimestre2: {
+          parcial1: 7.7,
+          parcial2: 7.5,
+          examen: 7.6,
+          final: 7.60,
+        },
+        promedioFinal: 7.52,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-038',
+      name: 'Micaela Fernanda Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 8.9,
+          final: 9.06,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        promedioFinal: 9.11,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-039',
+      name: 'Diego Esteban Lema',
+      grades: {
+        quimestre1: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.66,
+        },
+        promedioFinal: 8.54,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '10D-040',
+      name: 'Carolina Belén Rojas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.7,
+          parcial2: 6.9,
+          examen: 6.5,
+          final: 6.74,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 6.8,
+          examen: 7.1,
+          final: 6.94,
+        },
+        promedioFinal: 6.84,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+  ],   
+  
+    '1ro BGU - Paralelo A': [
+    {
+      id: '1A-001',
+      name: 'Ariel Santillán Vega',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 9.0,
+          examen: 8.5,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 8.7,
+          examen: 9.0,
+          final: 8.88,
+        },
+        promedioFinal: 8.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-002',
+      name: 'Camila Esperanza Ríos',
+      grades: {
+        quimestre1: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        quimestre2: {
+          parcial1: 9.3,
+          parcial2: 9.0,
+          examen: 9.2,
+          final: 9.12,
+        },
+        promedioFinal: 9.10,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-003',
+      name: 'Dylan Javier Mendieta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.0,
+          parcial2: 7.2,
+          examen: 6.8,
+          final: 7.08,
+        },
+        quimestre2: {
+          parcial1: 7.4,
+          parcial2: 7.0,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.14,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '1A-004',
+      name: 'Valentina Sofía Cedeño',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.7,
+          examen: 8.5,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.9,
+          final: 8.74,
+        },
+        promedioFinal: 8.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-005',
+      name: 'Mateo Alejandro Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.8,
+          parcial2: 8.0,
+          examen: 7.5,
+          final: 7.82,
+        },
+        quimestre2: {
+          parcial1: 8.1,
+          parcial2: 7.9,
+          examen: 8.0,
+          final: 8.00,
+        },
+        promedioFinal: 7.91,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-006',
+      name: 'Sofía Emilia Andrade',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.2,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        promedioFinal: 9.08,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-007',
+      name: 'Sebastián Andrés Mera',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.1,
+          examen: 6.5,
+          final: 6.94,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 7.3,
+          examen: 6.9,
+          final: 7.12,
+        },
+        promedioFinal: 7.03,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-008',
+      name: 'Isabella Nicole Ruiz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.1,
+          examen: 8.8,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        promedioFinal: 9.03,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '1A-009',
+      name: 'Nicolás Javier León',
+      grades: {
+        quimestre1: {
+          parcial1: 7.5,
+          parcial2: 7.8,
+          examen: 7.2,
+          final: 7.55,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.6,
+          final: 7.88,
+        },
+        promedioFinal: 7.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-010',
+      name: 'María José Zambrano',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.5,
+          final: 9.34,
+        },
+        quimestre2: {
+          parcial1: 9.6,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.44,
+        },
+        promedioFinal: 9.39,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '1A-011',
+      name: 'Juan David Herrera',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.6,
+          final: 8.44,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-012',
+      name: 'Ana Paula Guerrero',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.9,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.8,
+          parcial2: 8.1,
+          examen: 7.9,
+          final: 7.94,
+        },
+        promedioFinal: 7.82,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-013',
+      name: 'Martín Alejandro Vera',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 8.9,
+          examen: 9.0,
+          final: 9.00,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.1,
+          examen: 9.3,
+          final: 9.18,
+        },
+        promedioFinal: 9.09,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-014',
+      name: 'Gabriela Fernanda Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 8.2,
+          examen: 7.8,
+          final: 8.04,
+        },
+        quimestre2: {
+          parcial1: 8.3,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.14,
+        },
+        promedioFinal: 8.09,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-015',
+      name: 'Luis Fernando Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 6.9,
+          parcial2: 7.2,
+          examen: 7.0,
+          final: 7.04,
+        },
+        quimestre2: {
+          parcial1: 7.3,
+          parcial2: 7.1,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.12,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-016',
+      name: 'Daniela Alejandra Torres',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.9,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.82,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '1A-017',
+      name: 'Andrés Sebastián Vaca',
+      grades: {
+        quimestre1: {
+          parcial1: 7.2,
+          parcial2: 7.5,
+          examen: 7.0,
+          final: 7.28,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.8,
+          final: 7.56,
+        },
+        promedioFinal: 7.42,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '1A-018',
+      name: 'Renata Isabel Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.6,
+          final: 9.44,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.6,
+          examen: 9.5,
+          final: 9.50,
+        },
+        promedioFinal: 9.47,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-019',
+      name: 'Cristóbal Nicolás Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.16,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.3,
+          final: 8.30,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-020',
+      name: 'Alejandra Nicole Méndez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 8.1,
+          final: 7.94,
+        },
+        promedioFinal: 7.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-021',
+      name: 'José Miguel Espinoza',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.4,
+          final: 8.64,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '1A-022',
+      name: 'Paula Andrea Castillo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.3,
+          parcial2: 8.1,
+          examen: 8.2,
+          final: 8.20,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.4,
+          examen: 8.6,
+          final: 8.48,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-023',
+      name: 'Jorge Luis Acosta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.4,
+          parcial2: 7.6,
+          examen: 7.2,
+          final: 7.44,
+        },
+        quimestre2: {
+          parcial1: 7.7,
+          parcial2: 7.5,
+          examen: 7.6,
+          final: 7.60,
+        },
+        promedioFinal: 7.52,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-024',
+      name: 'Micaela Fernanda Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 8.9,
+          final: 9.06,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        promedioFinal: 9.11,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-025',
+      name: 'Diego Esteban Lema',
+      grades: {
+        quimestre1: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.66,
+        },
+        promedioFinal: 8.54,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-026',
+      name: 'Carolina Belén Rojas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.7,
+          parcial2: 6.9,
+          examen: 6.5,
+          final: 6.74,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 6.8,
+          examen: 7.1,
+          final: 6.94,
+        },
+        promedioFinal: 6.84,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+        {
+      id: '1A-027',
+      name: 'Fernando Javier Rosero',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.9,
+          examen: 8.6,
+          final: 8.76,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.7,
+          examen: 8.9,
+          final: 8.78,
+        },
+        promedioFinal: 8.77,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-028',
+      name: 'Luciana Sofía Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.3,
+          parcial2: 9.1,
+          examen: 9.2,
+          final: 9.20,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.25,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-029',
+      name: 'Ricardo Andrés Yánez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.9,
+          parcial2: 8.1,
+          examen: 7.8,
+          final: 8.00,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.08,
+        },
+        promedioFinal: 8.04,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-030',
+      name: 'Natalia Elizabeth Viteri',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.7,
+          final: 8.70,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 9.0,
+          examen: 8.8,
+          final: 8.92,
+        },
+        promedioFinal: 8.81,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-031',
+      name: 'Emmanuel David Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.0,
+          examen: 6.7,
+          final: 6.86,
+        },
+        quimestre2: {
+          parcial1: 7.2,
+          parcial2: 7.0,
+          examen: 7.1,
+          final: 7.10,
+        },
+        promedioFinal: 6.98,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-032',
+      name: 'Victoria Alejandra Núñez',
+      grades: {
+        quimestre1: {
+          parcial1: 9.6,
+          parcial2: 9.4,
+          examen: 9.5,
+          final: 9.50,
+        },
+        quimestre2: {
+          parcial1: 9.7,
+          parcial2: 9.5,
+          examen: 9.6,
+          final: 9.60,
+        },
+        promedioFinal: 9.55,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '1A-033',
+      name: 'Mateo Sebastián Hidalgo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.4,
+          examen: 8.2,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.40,
+        },
+        promedioFinal: 8.32,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-034',
+      name: 'Daniela Sofía Cabrera',
+      grades: {
+        quimestre1: {
+          parcial1: 7.3,
+          parcial2: 7.5,
+          examen: 7.2,
+          final: 7.36,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.8,
+          examen: 7.5,
+          final: 7.66,
+        },
+        promedioFinal: 7.51,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-035',
+      name: 'Alejandro José Villacís',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.0,
+          examen: 8.8,
+          final: 8.92,
+        },
+        quimestre2: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.1,
+          final: 8.94,
+        },
+        promedioFinal: 8.93,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '1A-036',
+      name: 'Emilia Fernanda Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 7.9,
+          final: 7.90,
+        },
+        promedioFinal: 7.83,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-037',
+      name: 'Gabriel Andrés Salinas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.2,
+          examen: 8.3,
+          final: 8.30,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.5,
+          examen: 8.4,
+          final: 8.52,
+        },
+        promedioFinal: 8.41,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-038',
+      name: 'Isabel Cristina Mora',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.4,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-039',
+      name: 'Kevin Alexander Guamán',
+      grades: {
+        quimestre1: {
+          parcial1: 6.5,
+          parcial2: 6.8,
+          examen: 6.4,
+          final: 6.60,
+        },
+        quimestre2: {
+          parcial1: 6.9,
+          parcial2: 6.7,
+          examen: 6.8,
+          final: 6.80,
+        },
+        promedioFinal: 6.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1A-040',
+      name: 'Mónica Valentina Cobo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.70,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.75,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+  ],
+
+    '1ro BGU - Paralelo B': [
+    {
+      id: '1B-001',
+      name: 'Bruno Alejandro Díaz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.18,
+        },
+        quimestre2: {
+          parcial1: 8.4,
+          parcial2: 8.2,
+          examen: 8.3,
+          final: 8.28,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-002',
+      name: 'Elena Sofía Cisneros',
+      grades: {
+        quimestre1: {
+          parcial1: 6.5,
+          parcial2: 6.8,
+          examen: 6.4,
+          final: 6.62,
+        },
+        quimestre2: {
+          parcial1: 6.9,
+          parcial2: 6.7,
+          examen: 6.8,
+          final: 6.80,
+        },
+        promedioFinal: 6.71,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-003',
+      name: 'Ignacio Javier Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.28,
+        },
+        quimestre2: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.40,
+        },
+        promedioFinal: 9.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-004',
+      name: 'Mariana Belén Tapia',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.6,
+          final: 8.60,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.7,
+          final: 8.68,
+        },
+        promedioFinal: 8.64,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-005',
+      name: 'Tomás Alejandro Lara',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.8,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.7,
+          final: 7.88,
+        },
+        promedioFinal: 7.79,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-006',
+      name: 'Paula Andrea Villamar',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 9.1,
+          final: 9.12,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.2,
+          final: 9.24,
+        },
+        promedioFinal: 9.18,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-007',
+      name: 'Samuel Esteban Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 7.1,
+          parcial2: 7.3,
+          examen: 7.0,
+          final: 7.20,
+        },
+        quimestre2: {
+          parcial1: 7.5,
+          parcial2: 7.2,
+          examen: 7.4,
+          final: 7.36,
+        },
+        promedioFinal: 7.28,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-008',
+      name: 'Renata Nicole Flores',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 8.9,
+          examen: 8.7,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 8.9,
+          final: 8.90,
+        },
+        promedioFinal: 8.86,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-009',
+      name: 'David Andrés Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 7.9,
+          final: 7.90,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.10,
+        },
+        promedioFinal: 8.00,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-010',
+      name: 'Valeria Isabel Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 9.3,
+          parcial2: 9.1,
+          examen: 9.2,
+          final: 9.18,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.24,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '1B-011',
+      name: 'Joaquín Andrés Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        promedioFinal: 8.33,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-012',
+      name: 'Isabella Doménica Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.4,
+          examen: 9.3,
+          final: 9.32,
+        },
+        promedioFinal: 9.25,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-013',
+      name: 'Andrés Felipe Mora',
+      grades: {
+        quimestre1: {
+          parcial1: 7.3,
+          parcial2: 7.5,
+          examen: 7.1,
+          final: 7.36,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.5,
+          final: 7.50,
+        },
+        promedioFinal: 7.43,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-014',
+      name: 'Gabriela Fernanda León',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.68,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+     {
+      id: '1B-015',
+      name: 'Ariel Santillán Vega',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 9.0,
+          examen: 8.5,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 8.7,
+          examen: 9.0,
+          final: 8.88,
+        },
+        promedioFinal: 8.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-016',
+      name: 'Camila Esperanza Ríos',
+      grades: {
+        quimestre1: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        quimestre2: {
+          parcial1: 9.3,
+          parcial2: 9.0,
+          examen: 9.2,
+          final: 9.12,
+        },
+        promedioFinal: 9.10,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-017',
+      name: 'Dylan Javier Mendieta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.0,
+          parcial2: 7.2,
+          examen: 6.8,
+          final: 7.08,
+        },
+        quimestre2: {
+          parcial1: 7.4,
+          parcial2: 7.0,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.14,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '1B-018',
+      name: 'Valentina Sofía Cedeño',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.7,
+          examen: 8.5,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.9,
+          final: 8.74,
+        },
+        promedioFinal: 8.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-019',
+      name: 'Mateo Alejandro Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.8,
+          parcial2: 8.0,
+          examen: 7.5,
+          final: 7.82,
+        },
+        quimestre2: {
+          parcial1: 8.1,
+          parcial2: 7.9,
+          examen: 8.0,
+          final: 8.00,
+        },
+        promedioFinal: 7.91,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-020',
+      name: 'Sofía Emilia Andrade',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.2,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        promedioFinal: 9.08,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-021',
+      name: 'Sebastián Andrés Mera',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.1,
+          examen: 6.5,
+          final: 6.94,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 7.3,
+          examen: 6.9,
+          final: 7.12,
+        },
+        promedioFinal: 7.03,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-022',
+      name: 'Isabella Nicole Ruiz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.1,
+          examen: 8.8,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        promedioFinal: 9.03,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '1B-023',
+      name: 'Nicolás Javier León',
+      grades: {
+        quimestre1: {
+          parcial1: 7.5,
+          parcial2: 7.8,
+          examen: 7.2,
+          final: 7.55,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.6,
+          final: 7.88,
+        },
+        promedioFinal: 7.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-024',
+      name: 'María José Zambrano',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.5,
+          final: 9.34,
+        },
+        quimestre2: {
+          parcial1: 9.6,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.44,
+        },
+        promedioFinal: 9.39,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '1B-025',
+      name: 'Juan David Herrera',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.6,
+          final: 8.44,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-026',
+      name: 'Ana Paula Guerrero',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.9,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.8,
+          parcial2: 8.1,
+          examen: 7.9,
+          final: 7.94,
+        },
+        promedioFinal: 7.82,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-027',
+      name: 'Martín Alejandro Vera',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 8.9,
+          examen: 9.0,
+          final: 9.00,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.1,
+          examen: 9.3,
+          final: 9.18,
+        },
+        promedioFinal: 9.09,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-028',
+      name: 'Gabriela Fernanda Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 8.2,
+          examen: 7.8,
+          final: 8.04,
+        },
+        quimestre2: {
+          parcial1: 8.3,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.14,
+        },
+        promedioFinal: 8.09,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-029',
+      name: 'Luis Fernando Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 6.9,
+          parcial2: 7.2,
+          examen: 7.0,
+          final: 7.04,
+        },
+        quimestre2: {
+          parcial1: 7.3,
+          parcial2: 7.1,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.12,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-030',
+      name: 'Daniela Alejandra Torres',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.9,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.82,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '1B-031',
+      name: 'Andrés Sebastián Vaca',
+      grades: {
+        quimestre1: {
+          parcial1: 7.2,
+          parcial2: 7.5,
+          examen: 7.0,
+          final: 7.28,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.8,
+          final: 7.56,
+        },
+        promedioFinal: 7.42,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '1B-032',
+      name: 'Renata Isabel Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.6,
+          final: 9.44,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.6,
+          examen: 9.5,
+          final: 9.50,
+        },
+        promedioFinal: 9.47,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-033',
+      name: 'Cristóbal Nicolás Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.16,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.3,
+          final: 8.30,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-034',
+      name: 'Alejandra Nicole Méndez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 8.1,
+          final: 7.94,
+        },
+        promedioFinal: 7.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-035',
+      name: 'José Miguel Espinoza',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.4,
+          final: 8.64,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '1B-036',
+      name: 'Paula Andrea Castillo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.3,
+          parcial2: 8.1,
+          examen: 8.2,
+          final: 8.20,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.4,
+          examen: 8.6,
+          final: 8.48,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-037',
+      name: 'Jorge Luis Acosta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.4,
+          parcial2: 7.6,
+          examen: 7.2,
+          final: 7.44,
+        },
+        quimestre2: {
+          parcial1: 7.7,
+          parcial2: 7.5,
+          examen: 7.6,
+          final: 7.60,
+        },
+        promedioFinal: 7.52,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-038',
+      name: 'Micaela Fernanda Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 8.9,
+          final: 9.06,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        promedioFinal: 9.11,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-039',
+      name: 'Diego Esteban Lema',
+      grades: {
+        quimestre1: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.66,
+        },
+        promedioFinal: 8.54,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1B-040',
+      name: 'Carolina Belén Rojas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.7,
+          parcial2: 6.9,
+          examen: 6.5,
+          final: 6.74,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 6.8,
+          examen: 7.1,
+          final: 6.94,
+        },
+        promedioFinal: 6.84,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+  ], 
+    '1ro BGU - Paralelo C': [
+    {
+      id: '1C-001',
+      name: 'Ariel Santillán Vega',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 9.0,
+          examen: 8.5,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 8.7,
+          examen: 9.0,
+          final: 8.88,
+        },
+        promedioFinal: 8.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-002',
+      name: 'Camila Esperanza Ríos',
+      grades: {
+        quimestre1: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        quimestre2: {
+          parcial1: 9.3,
+          parcial2: 9.0,
+          examen: 9.2,
+          final: 9.12,
+        },
+        promedioFinal: 9.10,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-003',
+      name: 'Dylan Javier Mendieta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.0,
+          parcial2: 7.2,
+          examen: 6.8,
+          final: 7.08,
+        },
+        quimestre2: {
+          parcial1: 7.4,
+          parcial2: 7.0,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.14,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '1C-004',
+      name: 'Valentina Sofía Cedeño',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.7,
+          examen: 8.5,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.9,
+          final: 8.74,
+        },
+        promedioFinal: 8.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-005',
+      name: 'Mateo Alejandro Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.8,
+          parcial2: 8.0,
+          examen: 7.5,
+          final: 7.82,
+        },
+        quimestre2: {
+          parcial1: 8.1,
+          parcial2: 7.9,
+          examen: 8.0,
+          final: 8.00,
+        },
+        promedioFinal: 7.91,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-006',
+      name: 'Sofía Emilia Andrade',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.2,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        promedioFinal: 9.08,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-007',
+      name: 'Sebastián Andrés Mera',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.1,
+          examen: 6.5,
+          final: 6.94,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 7.3,
+          examen: 6.9,
+          final: 7.12,
+        },
+        promedioFinal: 7.03,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-008',
+      name: 'Isabella Nicole Ruiz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.1,
+          examen: 8.8,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        promedioFinal: 9.03,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '1C-009',
+      name: 'Nicolás Javier León',
+      grades: {
+        quimestre1: {
+          parcial1: 7.5,
+          parcial2: 7.8,
+          examen: 7.2,
+          final: 7.55,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.6,
+          final: 7.88,
+        },
+        promedioFinal: 7.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-010',
+      name: 'María José Zambrano',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.5,
+          final: 9.34,
+        },
+        quimestre2: {
+          parcial1: 9.6,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.44,
+        },
+        promedioFinal: 9.39,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '1C-011',
+      name: 'Juan David Herrera',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.6,
+          final: 8.44,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-012',
+      name: 'Ana Paula Guerrero',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.9,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.8,
+          parcial2: 8.1,
+          examen: 7.9,
+          final: 7.94,
+        },
+        promedioFinal: 7.82,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-013',
+      name: 'Martín Alejandro Vera',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 8.9,
+          examen: 9.0,
+          final: 9.00,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.1,
+          examen: 9.3,
+          final: 9.18,
+        },
+        promedioFinal: 9.09,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-014',
+      name: 'Gabriela Fernanda Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 8.2,
+          examen: 7.8,
+          final: 8.04,
+        },
+        quimestre2: {
+          parcial1: 8.3,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.14,
+        },
+        promedioFinal: 8.09,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-015',
+      name: 'Luis Fernando Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 6.9,
+          parcial2: 7.2,
+          examen: 7.0,
+          final: 7.04,
+        },
+        quimestre2: {
+          parcial1: 7.3,
+          parcial2: 7.1,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.12,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-016',
+      name: 'Daniela Alejandra Torres',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.9,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.82,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '1C-017',
+      name: 'Andrés Sebastián Vaca',
+      grades: {
+        quimestre1: {
+          parcial1: 7.2,
+          parcial2: 7.5,
+          examen: 7.0,
+          final: 7.28,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.8,
+          final: 7.56,
+        },
+        promedioFinal: 7.42,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '1C-018',
+      name: 'Renata Isabel Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.6,
+          final: 9.44,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.6,
+          examen: 9.5,
+          final: 9.50,
+        },
+        promedioFinal: 9.47,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-019',
+      name: 'Cristóbal Nicolás Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.16,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.3,
+          final: 8.30,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-020',
+      name: 'Alejandra Nicole Méndez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 8.1,
+          final: 7.94,
+        },
+        promedioFinal: 7.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-021',
+      name: 'José Miguel Espinoza',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.4,
+          final: 8.64,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '1C-022',
+      name: 'Paula Andrea Castillo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.3,
+          parcial2: 8.1,
+          examen: 8.2,
+          final: 8.20,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.4,
+          examen: 8.6,
+          final: 8.48,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-023',
+      name: 'Jorge Luis Acosta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.4,
+          parcial2: 7.6,
+          examen: 7.2,
+          final: 7.44,
+        },
+        quimestre2: {
+          parcial1: 7.7,
+          parcial2: 7.5,
+          examen: 7.6,
+          final: 7.60,
+        },
+        promedioFinal: 7.52,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-024',
+      name: 'Micaela Fernanda Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 8.9,
+          final: 9.06,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        promedioFinal: 9.11,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-025',
+      name: 'Diego Esteban Lema',
+      grades: {
+        quimestre1: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.66,
+        },
+        promedioFinal: 8.54,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-026',
+      name: 'Carolina Belén Rojas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.7,
+          parcial2: 6.9,
+          examen: 6.5,
+          final: 6.74,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 6.8,
+          examen: 7.1,
+          final: 6.94,
+        },
+        promedioFinal: 6.84,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+        {
+      id: '1C-027',
+      name: 'Fernando Javier Rosero',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.9,
+          examen: 8.6,
+          final: 8.76,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.7,
+          examen: 8.9,
+          final: 8.78,
+        },
+        promedioFinal: 8.77,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-028',
+      name: 'Luciana Sofía Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.3,
+          parcial2: 9.1,
+          examen: 9.2,
+          final: 9.20,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.25,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-029',
+      name: 'Ricardo Andrés Yánez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.9,
+          parcial2: 8.1,
+          examen: 7.8,
+          final: 8.00,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.08,
+        },
+        promedioFinal: 8.04,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-030',
+      name: 'Natalia Elizabeth Viteri',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.7,
+          final: 8.70,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 9.0,
+          examen: 8.8,
+          final: 8.92,
+        },
+        promedioFinal: 8.81,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-031',
+      name: 'Emmanuel David Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.0,
+          examen: 6.7,
+          final: 6.86,
+        },
+        quimestre2: {
+          parcial1: 7.2,
+          parcial2: 7.0,
+          examen: 7.1,
+          final: 7.10,
+        },
+        promedioFinal: 6.98,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-032',
+      name: 'Victoria Alejandra Núñez',
+      grades: {
+        quimestre1: {
+          parcial1: 9.6,
+          parcial2: 9.4,
+          examen: 9.5,
+          final: 9.50,
+        },
+        quimestre2: {
+          parcial1: 9.7,
+          parcial2: 9.5,
+          examen: 9.6,
+          final: 9.60,
+        },
+        promedioFinal: 9.55,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '1C-033',
+      name: 'Mateo Sebastián Hidalgo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.4,
+          examen: 8.2,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.40,
+        },
+        promedioFinal: 8.32,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-034',
+      name: 'Daniela Sofía Cabrera',
+      grades: {
+        quimestre1: {
+          parcial1: 7.3,
+          parcial2: 7.5,
+          examen: 7.2,
+          final: 7.36,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.8,
+          examen: 7.5,
+          final: 7.66,
+        },
+        promedioFinal: 7.51,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-035',
+      name: 'Alejandro José Villacís',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.0,
+          examen: 8.8,
+          final: 8.92,
+        },
+        quimestre2: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.1,
+          final: 8.94,
+        },
+        promedioFinal: 8.93,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '1C-036',
+      name: 'Emilia Fernanda Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 7.9,
+          final: 7.90,
+        },
+        promedioFinal: 7.83,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-037',
+      name: 'Gabriel Andrés Salinas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.2,
+          examen: 8.3,
+          final: 8.30,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.5,
+          examen: 8.4,
+          final: 8.52,
+        },
+        promedioFinal: 8.41,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-038',
+      name: 'Isabel Cristina Mora',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.4,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-039',
+      name: 'Kevin Alexander Guamán',
+      grades: {
+        quimestre1: {
+          parcial1: 6.5,
+          parcial2: 6.8,
+          examen: 6.4,
+          final: 6.60,
+        },
+        quimestre2: {
+          parcial1: 6.9,
+          parcial2: 6.7,
+          examen: 6.8,
+          final: 6.80,
+        },
+        promedioFinal: 6.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1C-040',
+      name: 'Mónica Valentina Cobo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.70,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.75,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    
+    },
+  
+  ],
+
+    '1ro BGU - Paralelo D': [
+    {
+      id: '1D-001',
+      name: 'Bruno Alejandro Díaz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.18,
+        },
+        quimestre2: {
+          parcial1: 8.4,
+          parcial2: 8.2,
+          examen: 8.3,
+          final: 8.28,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-002',
+      name: 'Elena Sofía Cisneros',
+      grades: {
+        quimestre1: {
+          parcial1: 6.5,
+          parcial2: 6.8,
+          examen: 6.4,
+          final: 6.62,
+        },
+        quimestre2: {
+          parcial1: 6.9,
+          parcial2: 6.7,
+          examen: 6.8,
+          final: 6.80,
+        },
+        promedioFinal: 6.71,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-003',
+      name: 'Ignacio Javier Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.28,
+        },
+        quimestre2: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.40,
+        },
+        promedioFinal: 9.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-004',
+      name: 'Mariana Belén Tapia',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.6,
+          final: 8.60,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.7,
+          final: 8.68,
+        },
+        promedioFinal: 8.64,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-005',
+      name: 'Tomás Alejandro Lara',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.8,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.7,
+          final: 7.88,
+        },
+        promedioFinal: 7.79,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-006',
+      name: 'Paula Andrea Villamar',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 9.1,
+          final: 9.12,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.2,
+          final: 9.24,
+        },
+        promedioFinal: 9.18,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-007',
+      name: 'Samuel Esteban Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 7.1,
+          parcial2: 7.3,
+          examen: 7.0,
+          final: 7.20,
+        },
+        quimestre2: {
+          parcial1: 7.5,
+          parcial2: 7.2,
+          examen: 7.4,
+          final: 7.36,
+        },
+        promedioFinal: 7.28,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-008',
+      name: 'Renata Nicole Flores',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 8.9,
+          examen: 8.7,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 8.9,
+          final: 8.90,
+        },
+        promedioFinal: 8.86,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-009',
+      name: 'David Andrés Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 7.9,
+          final: 7.90,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.10,
+        },
+        promedioFinal: 8.00,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-010',
+      name: 'Valeria Isabel Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 9.3,
+          parcial2: 9.1,
+          examen: 9.2,
+          final: 9.18,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.24,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '1D-011',
+      name: 'Joaquín Andrés Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        promedioFinal: 8.33,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-012',
+      name: 'Isabella Doménica Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.4,
+          examen: 9.3,
+          final: 9.32,
+        },
+        promedioFinal: 9.25,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-013',
+      name: 'Andrés Felipe Mora',
+      grades: {
+        quimestre1: {
+          parcial1: 7.3,
+          parcial2: 7.5,
+          examen: 7.1,
+          final: 7.36,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.5,
+          final: 7.50,
+        },
+        promedioFinal: 7.43,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-014',
+      name: 'Gabriela Fernanda León',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.68,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+     {
+      id: '1D-015',
+      name: 'Ariel Santillán Vega',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 9.0,
+          examen: 8.5,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 8.7,
+          examen: 9.0,
+          final: 8.88,
+        },
+        promedioFinal: 8.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-016',
+      name: 'Camila Esperanza Ríos',
+      grades: {
+        quimestre1: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        quimestre2: {
+          parcial1: 9.3,
+          parcial2: 9.0,
+          examen: 9.2,
+          final: 9.12,
+        },
+        promedioFinal: 9.10,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-017',
+      name: 'Dylan Javier Mendieta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.0,
+          parcial2: 7.2,
+          examen: 6.8,
+          final: 7.08,
+        },
+        quimestre2: {
+          parcial1: 7.4,
+          parcial2: 7.0,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.14,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '1D-018',
+      name: 'Valentina Sofía Cedeño',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.7,
+          examen: 8.5,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.9,
+          final: 8.74,
+        },
+        promedioFinal: 8.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-019',
+      name: 'Mateo Alejandro Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.8,
+          parcial2: 8.0,
+          examen: 7.5,
+          final: 7.82,
+        },
+        quimestre2: {
+          parcial1: 8.1,
+          parcial2: 7.9,
+          examen: 8.0,
+          final: 8.00,
+        },
+        promedioFinal: 7.91,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-020',
+      name: 'Sofía Emilia Andrade',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.2,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        promedioFinal: 9.08,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-021',
+      name: 'Sebastián Andrés Mera',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.1,
+          examen: 6.5,
+          final: 6.94,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 7.3,
+          examen: 6.9,
+          final: 7.12,
+        },
+        promedioFinal: 7.03,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-022',
+      name: 'Isabella Nicole Ruiz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.1,
+          examen: 8.8,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        promedioFinal: 9.03,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '1D-023',
+      name: 'Nicolás Javier León',
+      grades: {
+        quimestre1: {
+          parcial1: 7.5,
+          parcial2: 7.8,
+          examen: 7.2,
+          final: 7.55,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.6,
+          final: 7.88,
+        },
+        promedioFinal: 7.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-024',
+      name: 'María José Zambrano',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.5,
+          final: 9.34,
+        },
+        quimestre2: {
+          parcial1: 9.6,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.44,
+        },
+        promedioFinal: 9.39,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '1D-025',
+      name: 'Juan David Herrera',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.6,
+          final: 8.44,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-026',
+      name: 'Ana Paula Guerrero',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.9,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.8,
+          parcial2: 8.1,
+          examen: 7.9,
+          final: 7.94,
+        },
+        promedioFinal: 7.82,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-027',
+      name: 'Martín Alejandro Vera',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 8.9,
+          examen: 9.0,
+          final: 9.00,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.1,
+          examen: 9.3,
+          final: 9.18,
+        },
+        promedioFinal: 9.09,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-028',
+      name: 'Gabriela Fernanda Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 8.2,
+          examen: 7.8,
+          final: 8.04,
+        },
+        quimestre2: {
+          parcial1: 8.3,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.14,
+        },
+        promedioFinal: 8.09,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-029',
+      name: 'Luis Fernando Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 6.9,
+          parcial2: 7.2,
+          examen: 7.0,
+          final: 7.04,
+        },
+        quimestre2: {
+          parcial1: 7.3,
+          parcial2: 7.1,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.12,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-030',
+      name: 'Daniela Alejandra Torres',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.9,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.82,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '1D-031',
+      name: 'Andrés Sebastián Vaca',
+      grades: {
+        quimestre1: {
+          parcial1: 7.2,
+          parcial2: 7.5,
+          examen: 7.0,
+          final: 7.28,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.8,
+          final: 7.56,
+        },
+        promedioFinal: 7.42,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '1D-032',
+      name: 'Renata Isabel Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.6,
+          final: 9.44,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.6,
+          examen: 9.5,
+          final: 9.50,
+        },
+        promedioFinal: 9.47,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-033',
+      name: 'Cristóbal Nicolás Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.16,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.3,
+          final: 8.30,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-034',
+      name: 'Alejandra Nicole Méndez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 8.1,
+          final: 7.94,
+        },
+        promedioFinal: 7.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-035',
+      name: 'José Miguel Espinoza',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.4,
+          final: 8.64,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '1D-036',
+      name: 'Paula Andrea Castillo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.3,
+          parcial2: 8.1,
+          examen: 8.2,
+          final: 8.20,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.4,
+          examen: 8.6,
+          final: 8.48,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-037',
+      name: 'Jorge Luis Acosta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.4,
+          parcial2: 7.6,
+          examen: 7.2,
+          final: 7.44,
+        },
+        quimestre2: {
+          parcial1: 7.7,
+          parcial2: 7.5,
+          examen: 7.6,
+          final: 7.60,
+        },
+        promedioFinal: 7.52,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-038',
+      name: 'Micaela Fernanda Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 8.9,
+          final: 9.06,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        promedioFinal: 9.11,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-039',
+      name: 'Diego Esteban Lema',
+      grades: {
+        quimestre1: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.66,
+        },
+        promedioFinal: 8.54,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '1D-040',
+      name: 'Carolina Belén Rojas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.7,
+          parcial2: 6.9,
+          examen: 6.5,
+          final: 6.74,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 6.8,
+          examen: 7.1,
+          final: 6.94,
+        },
+        promedioFinal: 6.84,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+  ],   
+  
+    '2do BGU - Paralelo A': [
+    {
+      id: '2A-001',
+      name: 'Ariel Santillán Vega',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 9.0,
+          examen: 8.5,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 8.7,
+          examen: 9.0,
+          final: 8.88,
+        },
+        promedioFinal: 8.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-002',
+      name: 'Camila Esperanza Ríos',
+      grades: {
+        quimestre1: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        quimestre2: {
+          parcial1: 9.3,
+          parcial2: 9.0,
+          examen: 9.2,
+          final: 9.12,
+        },
+        promedioFinal: 9.10,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-003',
+      name: 'Dylan Javier Mendieta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.0,
+          parcial2: 7.2,
+          examen: 6.8,
+          final: 7.08,
+        },
+        quimestre2: {
+          parcial1: 7.4,
+          parcial2: 7.0,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.14,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '2A-004',
+      name: 'Valentina Sofía Cedeño',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.7,
+          examen: 8.5,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.9,
+          final: 8.74,
+        },
+        promedioFinal: 8.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-005',
+      name: 'Mateo Alejandro Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.8,
+          parcial2: 8.0,
+          examen: 7.5,
+          final: 7.82,
+        },
+        quimestre2: {
+          parcial1: 8.1,
+          parcial2: 7.9,
+          examen: 8.0,
+          final: 8.00,
+        },
+        promedioFinal: 7.91,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-006',
+      name: 'Sofía Emilia Andrade',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.2,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        promedioFinal: 9.08,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-007',
+      name: 'Sebastián Andrés Mera',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.1,
+          examen: 6.5,
+          final: 6.94,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 7.3,
+          examen: 6.9,
+          final: 7.12,
+        },
+        promedioFinal: 7.03,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-008',
+      name: 'Isabella Nicole Ruiz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.1,
+          examen: 8.8,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        promedioFinal: 9.03,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '2A-009',
+      name: 'Nicolás Javier León',
+      grades: {
+        quimestre1: {
+          parcial1: 7.5,
+          parcial2: 7.8,
+          examen: 7.2,
+          final: 7.55,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.6,
+          final: 7.88,
+        },
+        promedioFinal: 7.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-010',
+      name: 'María José Zambrano',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.5,
+          final: 9.34,
+        },
+        quimestre2: {
+          parcial1: 9.6,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.44,
+        },
+        promedioFinal: 9.39,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '2A-011',
+      name: 'Juan David Herrera',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.6,
+          final: 8.44,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-012',
+      name: 'Ana Paula Guerrero',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.9,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.8,
+          parcial2: 8.1,
+          examen: 7.9,
+          final: 7.94,
+        },
+        promedioFinal: 7.82,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-013',
+      name: 'Martín Alejandro Vera',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 8.9,
+          examen: 9.0,
+          final: 9.00,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.1,
+          examen: 9.3,
+          final: 9.18,
+        },
+        promedioFinal: 9.09,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-014',
+      name: 'Gabriela Fernanda Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 8.2,
+          examen: 7.8,
+          final: 8.04,
+        },
+        quimestre2: {
+          parcial1: 8.3,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.14,
+        },
+        promedioFinal: 8.09,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-015',
+      name: 'Luis Fernando Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 6.9,
+          parcial2: 7.2,
+          examen: 7.0,
+          final: 7.04,
+        },
+        quimestre2: {
+          parcial1: 7.3,
+          parcial2: 7.1,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.12,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-016',
+      name: 'Daniela Alejandra Torres',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.9,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.82,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '2A-017',
+      name: 'Andrés Sebastián Vaca',
+      grades: {
+        quimestre1: {
+          parcial1: 7.2,
+          parcial2: 7.5,
+          examen: 7.0,
+          final: 7.28,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.8,
+          final: 7.56,
+        },
+        promedioFinal: 7.42,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '2A-018',
+      name: 'Renata Isabel Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.6,
+          final: 9.44,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.6,
+          examen: 9.5,
+          final: 9.50,
+        },
+        promedioFinal: 9.47,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-019',
+      name: 'Cristóbal Nicolás Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.16,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.3,
+          final: 8.30,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-020',
+      name: 'Alejandra Nicole Méndez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 8.1,
+          final: 7.94,
+        },
+        promedioFinal: 7.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-021',
+      name: 'José Miguel Espinoza',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.4,
+          final: 8.64,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '2A-022',
+      name: 'Paula Andrea Castillo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.3,
+          parcial2: 8.1,
+          examen: 8.2,
+          final: 8.20,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.4,
+          examen: 8.6,
+          final: 8.48,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-023',
+      name: 'Jorge Luis Acosta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.4,
+          parcial2: 7.6,
+          examen: 7.2,
+          final: 7.44,
+        },
+        quimestre2: {
+          parcial1: 7.7,
+          parcial2: 7.5,
+          examen: 7.6,
+          final: 7.60,
+        },
+        promedioFinal: 7.52,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-024',
+      name: 'Micaela Fernanda Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 8.9,
+          final: 9.06,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        promedioFinal: 9.11,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-025',
+      name: 'Diego Esteban Lema',
+      grades: {
+        quimestre1: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.66,
+        },
+        promedioFinal: 8.54,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-026',
+      name: 'Carolina Belén Rojas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.7,
+          parcial2: 6.9,
+          examen: 6.5,
+          final: 6.74,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 6.8,
+          examen: 7.1,
+          final: 6.94,
+        },
+        promedioFinal: 6.84,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+        {
+      id: '2A-027',
+      name: 'Fernando Javier Rosero',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.9,
+          examen: 8.6,
+          final: 8.76,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.7,
+          examen: 8.9,
+          final: 8.78,
+        },
+        promedioFinal: 8.77,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-028',
+      name: 'Luciana Sofía Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.3,
+          parcial2: 9.1,
+          examen: 9.2,
+          final: 9.20,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.25,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-029',
+      name: 'Ricardo Andrés Yánez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.9,
+          parcial2: 8.1,
+          examen: 7.8,
+          final: 8.00,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.08,
+        },
+        promedioFinal: 8.04,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-030',
+      name: 'Natalia Elizabeth Viteri',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.7,
+          final: 8.70,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 9.0,
+          examen: 8.8,
+          final: 8.92,
+        },
+        promedioFinal: 8.81,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-031',
+      name: 'Emmanuel David Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.0,
+          examen: 6.7,
+          final: 6.86,
+        },
+        quimestre2: {
+          parcial1: 7.2,
+          parcial2: 7.0,
+          examen: 7.1,
+          final: 7.10,
+        },
+        promedioFinal: 6.98,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-032',
+      name: 'Victoria Alejandra Núñez',
+      grades: {
+        quimestre1: {
+          parcial1: 9.6,
+          parcial2: 9.4,
+          examen: 9.5,
+          final: 9.50,
+        },
+        quimestre2: {
+          parcial1: 9.7,
+          parcial2: 9.5,
+          examen: 9.6,
+          final: 9.60,
+        },
+        promedioFinal: 9.55,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '2A-033',
+      name: 'Mateo Sebastián Hidalgo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.4,
+          examen: 8.2,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.40,
+        },
+        promedioFinal: 8.32,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-034',
+      name: 'Daniela Sofía Cabrera',
+      grades: {
+        quimestre1: {
+          parcial1: 7.3,
+          parcial2: 7.5,
+          examen: 7.2,
+          final: 7.36,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.8,
+          examen: 7.5,
+          final: 7.66,
+        },
+        promedioFinal: 7.51,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-035',
+      name: 'Alejandro José Villacís',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.0,
+          examen: 8.8,
+          final: 8.92,
+        },
+        quimestre2: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.1,
+          final: 8.94,
+        },
+        promedioFinal: 8.93,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '2A-036',
+      name: 'Emilia Fernanda Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 7.9,
+          final: 7.90,
+        },
+        promedioFinal: 7.83,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-037',
+      name: 'Gabriel Andrés Salinas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.2,
+          examen: 8.3,
+          final: 8.30,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.5,
+          examen: 8.4,
+          final: 8.52,
+        },
+        promedioFinal: 8.41,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-038',
+      name: 'Isabel Cristina Mora',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.4,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-039',
+      name: 'Kevin Alexander Guamán',
+      grades: {
+        quimestre1: {
+          parcial1: 6.5,
+          parcial2: 6.8,
+          examen: 6.4,
+          final: 6.60,
+        },
+        quimestre2: {
+          parcial1: 6.9,
+          parcial2: 6.7,
+          examen: 6.8,
+          final: 6.80,
+        },
+        promedioFinal: 6.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2A-040',
+      name: 'Mónica Valentina Cobo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.70,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.75,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+  ],
+
+    '2do BGU - Paralelo B': [
+    {
+      id: '2B-001',
+      name: 'Bruno Alejandro Díaz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.18,
+        },
+        quimestre2: {
+          parcial1: 8.4,
+          parcial2: 8.2,
+          examen: 8.3,
+          final: 8.28,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-002',
+      name: 'Elena Sofía Cisneros',
+      grades: {
+        quimestre1: {
+          parcial1: 6.5,
+          parcial2: 6.8,
+          examen: 6.4,
+          final: 6.62,
+        },
+        quimestre2: {
+          parcial1: 6.9,
+          parcial2: 6.7,
+          examen: 6.8,
+          final: 6.80,
+        },
+        promedioFinal: 6.71,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-003',
+      name: 'Ignacio Javier Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.28,
+        },
+        quimestre2: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.40,
+        },
+        promedioFinal: 9.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-004',
+      name: 'Mariana Belén Tapia',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.6,
+          final: 8.60,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.7,
+          final: 8.68,
+        },
+        promedioFinal: 8.64,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-005',
+      name: 'Tomás Alejandro Lara',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.8,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.7,
+          final: 7.88,
+        },
+        promedioFinal: 7.79,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-006',
+      name: 'Paula Andrea Villamar',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 9.1,
+          final: 9.12,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.2,
+          final: 9.24,
+        },
+        promedioFinal: 9.18,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-007',
+      name: 'Samuel Esteban Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 7.1,
+          parcial2: 7.3,
+          examen: 7.0,
+          final: 7.20,
+        },
+        quimestre2: {
+          parcial1: 7.5,
+          parcial2: 7.2,
+          examen: 7.4,
+          final: 7.36,
+        },
+        promedioFinal: 7.28,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-008',
+      name: 'Renata Nicole Flores',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 8.9,
+          examen: 8.7,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 8.9,
+          final: 8.90,
+        },
+        promedioFinal: 8.86,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-009',
+      name: 'David Andrés Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 7.9,
+          final: 7.90,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.10,
+        },
+        promedioFinal: 8.00,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-010',
+      name: 'Valeria Isabel Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 9.3,
+          parcial2: 9.1,
+          examen: 9.2,
+          final: 9.18,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.24,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '2B-011',
+      name: 'Joaquín Andrés Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        promedioFinal: 8.33,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-012',
+      name: 'Isabella Doménica Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.4,
+          examen: 9.3,
+          final: 9.32,
+        },
+        promedioFinal: 9.25,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-013',
+      name: 'Andrés Felipe Mora',
+      grades: {
+        quimestre1: {
+          parcial1: 7.3,
+          parcial2: 7.5,
+          examen: 7.1,
+          final: 7.36,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.5,
+          final: 7.50,
+        },
+        promedioFinal: 7.43,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-014',
+      name: 'Gabriela Fernanda León',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.68,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+     {
+      id: '2B-015',
+      name: 'Ariel Santillán Vega',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 9.0,
+          examen: 8.5,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 8.7,
+          examen: 9.0,
+          final: 8.88,
+        },
+        promedioFinal: 8.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-016',
+      name: 'Camila Esperanza Ríos',
+      grades: {
+        quimestre1: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        quimestre2: {
+          parcial1: 9.3,
+          parcial2: 9.0,
+          examen: 9.2,
+          final: 9.12,
+        },
+        promedioFinal: 9.10,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-017',
+      name: 'Dylan Javier Mendieta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.0,
+          parcial2: 7.2,
+          examen: 6.8,
+          final: 7.08,
+        },
+        quimestre2: {
+          parcial1: 7.4,
+          parcial2: 7.0,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.14,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '2B-018',
+      name: 'Valentina Sofía Cedeño',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.7,
+          examen: 8.5,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.9,
+          final: 8.74,
+        },
+        promedioFinal: 8.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-019',
+      name: 'Mateo Alejandro Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.8,
+          parcial2: 8.0,
+          examen: 7.5,
+          final: 7.82,
+        },
+        quimestre2: {
+          parcial1: 8.1,
+          parcial2: 7.9,
+          examen: 8.0,
+          final: 8.00,
+        },
+        promedioFinal: 7.91,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-020',
+      name: 'Sofía Emilia Andrade',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.2,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        promedioFinal: 9.08,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-021',
+      name: 'Sebastián Andrés Mera',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.1,
+          examen: 6.5,
+          final: 6.94,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 7.3,
+          examen: 6.9,
+          final: 7.12,
+        },
+        promedioFinal: 7.03,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-022',
+      name: 'Isabella Nicole Ruiz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.1,
+          examen: 8.8,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        promedioFinal: 9.03,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '2B-023',
+      name: 'Nicolás Javier León',
+      grades: {
+        quimestre1: {
+          parcial1: 7.5,
+          parcial2: 7.8,
+          examen: 7.2,
+          final: 7.55,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.6,
+          final: 7.88,
+        },
+        promedioFinal: 7.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-024',
+      name: 'María José Zambrano',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.5,
+          final: 9.34,
+        },
+        quimestre2: {
+          parcial1: 9.6,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.44,
+        },
+        promedioFinal: 9.39,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '2B-025',
+      name: 'Juan David Herrera',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.6,
+          final: 8.44,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-026',
+      name: 'Ana Paula Guerrero',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.9,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.8,
+          parcial2: 8.1,
+          examen: 7.9,
+          final: 7.94,
+        },
+        promedioFinal: 7.82,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-027',
+      name: 'Martín Alejandro Vera',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 8.9,
+          examen: 9.0,
+          final: 9.00,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.1,
+          examen: 9.3,
+          final: 9.18,
+        },
+        promedioFinal: 9.09,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-028',
+      name: 'Gabriela Fernanda Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 8.2,
+          examen: 7.8,
+          final: 8.04,
+        },
+        quimestre2: {
+          parcial1: 8.3,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.14,
+        },
+        promedioFinal: 8.09,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-029',
+      name: 'Luis Fernando Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 6.9,
+          parcial2: 7.2,
+          examen: 7.0,
+          final: 7.04,
+        },
+        quimestre2: {
+          parcial1: 7.3,
+          parcial2: 7.1,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.12,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-030',
+      name: 'Daniela Alejandra Torres',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.9,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.82,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '2B-031',
+      name: 'Andrés Sebastián Vaca',
+      grades: {
+        quimestre1: {
+          parcial1: 7.2,
+          parcial2: 7.5,
+          examen: 7.0,
+          final: 7.28,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.8,
+          final: 7.56,
+        },
+        promedioFinal: 7.42,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '2B-032',
+      name: 'Renata Isabel Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.6,
+          final: 9.44,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.6,
+          examen: 9.5,
+          final: 9.50,
+        },
+        promedioFinal: 9.47,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-033',
+      name: 'Cristóbal Nicolás Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.16,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.3,
+          final: 8.30,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-034',
+      name: 'Alejandra Nicole Méndez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 8.1,
+          final: 7.94,
+        },
+        promedioFinal: 7.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-035',
+      name: 'José Miguel Espinoza',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.4,
+          final: 8.64,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '2B-036',
+      name: 'Paula Andrea Castillo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.3,
+          parcial2: 8.1,
+          examen: 8.2,
+          final: 8.20,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.4,
+          examen: 8.6,
+          final: 8.48,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-037',
+      name: 'Jorge Luis Acosta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.4,
+          parcial2: 7.6,
+          examen: 7.2,
+          final: 7.44,
+        },
+        quimestre2: {
+          parcial1: 7.7,
+          parcial2: 7.5,
+          examen: 7.6,
+          final: 7.60,
+        },
+        promedioFinal: 7.52,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-038',
+      name: 'Micaela Fernanda Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 8.9,
+          final: 9.06,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        promedioFinal: 9.11,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-039',
+      name: 'Diego Esteban Lema',
+      grades: {
+        quimestre1: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.66,
+        },
+        promedioFinal: 8.54,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2B-040',
+      name: 'Carolina Belén Rojas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.7,
+          parcial2: 6.9,
+          examen: 6.5,
+          final: 6.74,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 6.8,
+          examen: 7.1,
+          final: 6.94,
+        },
+        promedioFinal: 6.84,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+  ], 
+    '2do BGU - Paralelo C': [
+    {
+      id: '2C-001',
+      name: 'Ariel Santillán Vega',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 9.0,
+          examen: 8.5,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 8.7,
+          examen: 9.0,
+          final: 8.88,
+        },
+        promedioFinal: 8.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-002',
+      name: 'Camila Esperanza Ríos',
+      grades: {
+        quimestre1: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        quimestre2: {
+          parcial1: 9.3,
+          parcial2: 9.0,
+          examen: 9.2,
+          final: 9.12,
+        },
+        promedioFinal: 9.10,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-003',
+      name: 'Dylan Javier Mendieta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.0,
+          parcial2: 7.2,
+          examen: 6.8,
+          final: 7.08,
+        },
+        quimestre2: {
+          parcial1: 7.4,
+          parcial2: 7.0,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.14,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '2C-004',
+      name: 'Valentina Sofía Cedeño',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.7,
+          examen: 8.5,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.9,
+          final: 8.74,
+        },
+        promedioFinal: 8.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-005',
+      name: 'Mateo Alejandro Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.8,
+          parcial2: 8.0,
+          examen: 7.5,
+          final: 7.82,
+        },
+        quimestre2: {
+          parcial1: 8.1,
+          parcial2: 7.9,
+          examen: 8.0,
+          final: 8.00,
+        },
+        promedioFinal: 7.91,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-006',
+      name: 'Sofía Emilia Andrade',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.2,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        promedioFinal: 9.08,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-007',
+      name: 'Sebastián Andrés Mera',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.1,
+          examen: 6.5,
+          final: 6.94,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 7.3,
+          examen: 6.9,
+          final: 7.12,
+        },
+        promedioFinal: 7.03,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-008',
+      name: 'Isabella Nicole Ruiz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.1,
+          examen: 8.8,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        promedioFinal: 9.03,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '2C-009',
+      name: 'Nicolás Javier León',
+      grades: {
+        quimestre1: {
+          parcial1: 7.5,
+          parcial2: 7.8,
+          examen: 7.2,
+          final: 7.55,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.6,
+          final: 7.88,
+        },
+        promedioFinal: 7.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-010',
+      name: 'María José Zambrano',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.5,
+          final: 9.34,
+        },
+        quimestre2: {
+          parcial1: 9.6,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.44,
+        },
+        promedioFinal: 9.39,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '2C-011',
+      name: 'Juan David Herrera',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.6,
+          final: 8.44,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-012',
+      name: 'Ana Paula Guerrero',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.9,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.8,
+          parcial2: 8.1,
+          examen: 7.9,
+          final: 7.94,
+        },
+        promedioFinal: 7.82,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-013',
+      name: 'Martín Alejandro Vera',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 8.9,
+          examen: 9.0,
+          final: 9.00,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.1,
+          examen: 9.3,
+          final: 9.18,
+        },
+        promedioFinal: 9.09,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-014',
+      name: 'Gabriela Fernanda Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 8.2,
+          examen: 7.8,
+          final: 8.04,
+        },
+        quimestre2: {
+          parcial1: 8.3,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.14,
+        },
+        promedioFinal: 8.09,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-015',
+      name: 'Luis Fernando Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 6.9,
+          parcial2: 7.2,
+          examen: 7.0,
+          final: 7.04,
+        },
+        quimestre2: {
+          parcial1: 7.3,
+          parcial2: 7.1,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.12,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-016',
+      name: 'Daniela Alejandra Torres',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.9,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.82,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '2C-017',
+      name: 'Andrés Sebastián Vaca',
+      grades: {
+        quimestre1: {
+          parcial1: 7.2,
+          parcial2: 7.5,
+          examen: 7.0,
+          final: 7.28,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.8,
+          final: 7.56,
+        },
+        promedioFinal: 7.42,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '2C-018',
+      name: 'Renata Isabel Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.6,
+          final: 9.44,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.6,
+          examen: 9.5,
+          final: 9.50,
+        },
+        promedioFinal: 9.47,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-019',
+      name: 'Cristóbal Nicolás Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.16,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.3,
+          final: 8.30,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-020',
+      name: 'Alejandra Nicole Méndez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 8.1,
+          final: 7.94,
+        },
+        promedioFinal: 7.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-021',
+      name: 'José Miguel Espinoza',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.4,
+          final: 8.64,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '2C-022',
+      name: 'Paula Andrea Castillo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.3,
+          parcial2: 8.1,
+          examen: 8.2,
+          final: 8.20,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.4,
+          examen: 8.6,
+          final: 8.48,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-023',
+      name: 'Jorge Luis Acosta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.4,
+          parcial2: 7.6,
+          examen: 7.2,
+          final: 7.44,
+        },
+        quimestre2: {
+          parcial1: 7.7,
+          parcial2: 7.5,
+          examen: 7.6,
+          final: 7.60,
+        },
+        promedioFinal: 7.52,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-024',
+      name: 'Micaela Fernanda Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 8.9,
+          final: 9.06,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        promedioFinal: 9.11,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-025',
+      name: 'Diego Esteban Lema',
+      grades: {
+        quimestre1: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.66,
+        },
+        promedioFinal: 8.54,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-026',
+      name: 'Carolina Belén Rojas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.7,
+          parcial2: 6.9,
+          examen: 6.5,
+          final: 6.74,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 6.8,
+          examen: 7.1,
+          final: 6.94,
+        },
+        promedioFinal: 6.84,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+        {
+      id: '2C-027',
+      name: 'Fernando Javier Rosero',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.9,
+          examen: 8.6,
+          final: 8.76,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.7,
+          examen: 8.9,
+          final: 8.78,
+        },
+        promedioFinal: 8.77,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-028',
+      name: 'Luciana Sofía Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.3,
+          parcial2: 9.1,
+          examen: 9.2,
+          final: 9.20,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.25,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-029',
+      name: 'Ricardo Andrés Yánez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.9,
+          parcial2: 8.1,
+          examen: 7.8,
+          final: 8.00,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.08,
+        },
+        promedioFinal: 8.04,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-030',
+      name: 'Natalia Elizabeth Viteri',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.7,
+          final: 8.70,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 9.0,
+          examen: 8.8,
+          final: 8.92,
+        },
+        promedioFinal: 8.81,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-031',
+      name: 'Emmanuel David Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.0,
+          examen: 6.7,
+          final: 6.86,
+        },
+        quimestre2: {
+          parcial1: 7.2,
+          parcial2: 7.0,
+          examen: 7.1,
+          final: 7.10,
+        },
+        promedioFinal: 6.98,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-032',
+      name: 'Victoria Alejandra Núñez',
+      grades: {
+        quimestre1: {
+          parcial1: 9.6,
+          parcial2: 9.4,
+          examen: 9.5,
+          final: 9.50,
+        },
+        quimestre2: {
+          parcial1: 9.7,
+          parcial2: 9.5,
+          examen: 9.6,
+          final: 9.60,
+        },
+        promedioFinal: 9.55,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '2C-033',
+      name: 'Mateo Sebastián Hidalgo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.4,
+          examen: 8.2,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.40,
+        },
+        promedioFinal: 8.32,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-034',
+      name: 'Daniela Sofía Cabrera',
+      grades: {
+        quimestre1: {
+          parcial1: 7.3,
+          parcial2: 7.5,
+          examen: 7.2,
+          final: 7.36,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.8,
+          examen: 7.5,
+          final: 7.66,
+        },
+        promedioFinal: 7.51,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-035',
+      name: 'Alejandro José Villacís',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.0,
+          examen: 8.8,
+          final: 8.92,
+        },
+        quimestre2: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.1,
+          final: 8.94,
+        },
+        promedioFinal: 8.93,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '2C-036',
+      name: 'Emilia Fernanda Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 7.9,
+          final: 7.90,
+        },
+        promedioFinal: 7.83,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-037',
+      name: 'Gabriel Andrés Salinas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.2,
+          examen: 8.3,
+          final: 8.30,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.5,
+          examen: 8.4,
+          final: 8.52,
+        },
+        promedioFinal: 8.41,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-038',
+      name: 'Isabel Cristina Mora',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.4,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-039',
+      name: 'Kevin Alexander Guamán',
+      grades: {
+        quimestre1: {
+          parcial1: 6.5,
+          parcial2: 6.8,
+          examen: 6.4,
+          final: 6.60,
+        },
+        quimestre2: {
+          parcial1: 6.9,
+          parcial2: 6.7,
+          examen: 6.8,
+          final: 6.80,
+        },
+        promedioFinal: 6.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2C-040',
+      name: 'Mónica Valentina Cobo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.70,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.75,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    
+    },
+  
+  ],
+
+    '2do BGU - Paralelo D': [
+    {
+      id: '2D-001',
+      name: 'Bruno Alejandro Díaz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.18,
+        },
+        quimestre2: {
+          parcial1: 8.4,
+          parcial2: 8.2,
+          examen: 8.3,
+          final: 8.28,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-002',
+      name: 'Elena Sofía Cisneros',
+      grades: {
+        quimestre1: {
+          parcial1: 6.5,
+          parcial2: 6.8,
+          examen: 6.4,
+          final: 6.62,
+        },
+        quimestre2: {
+          parcial1: 6.9,
+          parcial2: 6.7,
+          examen: 6.8,
+          final: 6.80,
+        },
+        promedioFinal: 6.71,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-003',
+      name: 'Ignacio Javier Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.28,
+        },
+        quimestre2: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.40,
+        },
+        promedioFinal: 9.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-004',
+      name: 'Mariana Belén Tapia',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.6,
+          final: 8.60,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.7,
+          final: 8.68,
+        },
+        promedioFinal: 8.64,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-005',
+      name: 'Tomás Alejandro Lara',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.8,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.7,
+          final: 7.88,
+        },
+        promedioFinal: 7.79,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-006',
+      name: 'Paula Andrea Villamar',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 9.1,
+          final: 9.12,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.2,
+          final: 9.24,
+        },
+        promedioFinal: 9.18,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-007',
+      name: 'Samuel Esteban Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 7.1,
+          parcial2: 7.3,
+          examen: 7.0,
+          final: 7.20,
+        },
+        quimestre2: {
+          parcial1: 7.5,
+          parcial2: 7.2,
+          examen: 7.4,
+          final: 7.36,
+        },
+        promedioFinal: 7.28,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-008',
+      name: 'Renata Nicole Flores',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 8.9,
+          examen: 8.7,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 8.9,
+          final: 8.90,
+        },
+        promedioFinal: 8.86,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-009',
+      name: 'David Andrés Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 7.9,
+          final: 7.90,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.10,
+        },
+        promedioFinal: 8.00,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-010',
+      name: 'Valeria Isabel Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 9.3,
+          parcial2: 9.1,
+          examen: 9.2,
+          final: 9.18,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.24,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '2D-011',
+      name: 'Joaquín Andrés Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        promedioFinal: 8.33,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-012',
+      name: 'Isabella Doménica Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.4,
+          examen: 9.3,
+          final: 9.32,
+        },
+        promedioFinal: 9.25,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-013',
+      name: 'Andrés Felipe Mora',
+      grades: {
+        quimestre1: {
+          parcial1: 7.3,
+          parcial2: 7.5,
+          examen: 7.1,
+          final: 7.36,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.5,
+          final: 7.50,
+        },
+        promedioFinal: 7.43,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-014',
+      name: 'Gabriela Fernanda León',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.68,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+     {
+      id: '2D-015',
+      name: 'Ariel Santillán Vega',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 9.0,
+          examen: 8.5,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 8.7,
+          examen: 9.0,
+          final: 8.88,
+        },
+        promedioFinal: 8.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-016',
+      name: 'Camila Esperanza Ríos',
+      grades: {
+        quimestre1: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        quimestre2: {
+          parcial1: 9.3,
+          parcial2: 9.0,
+          examen: 9.2,
+          final: 9.12,
+        },
+        promedioFinal: 9.10,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-017',
+      name: 'Dylan Javier Mendieta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.0,
+          parcial2: 7.2,
+          examen: 6.8,
+          final: 7.08,
+        },
+        quimestre2: {
+          parcial1: 7.4,
+          parcial2: 7.0,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.14,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '2D-018',
+      name: 'Valentina Sofía Cedeño',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.7,
+          examen: 8.5,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.9,
+          final: 8.74,
+        },
+        promedioFinal: 8.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-019',
+      name: 'Mateo Alejandro Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.8,
+          parcial2: 8.0,
+          examen: 7.5,
+          final: 7.82,
+        },
+        quimestre2: {
+          parcial1: 8.1,
+          parcial2: 7.9,
+          examen: 8.0,
+          final: 8.00,
+        },
+        promedioFinal: 7.91,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-020',
+      name: 'Sofía Emilia Andrade',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.2,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        promedioFinal: 9.08,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-021',
+      name: 'Sebastián Andrés Mera',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.1,
+          examen: 6.5,
+          final: 6.94,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 7.3,
+          examen: 6.9,
+          final: 7.12,
+        },
+        promedioFinal: 7.03,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-022',
+      name: 'Isabella Nicole Ruiz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.1,
+          examen: 8.8,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        promedioFinal: 9.03,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '2D-023',
+      name: 'Nicolás Javier León',
+      grades: {
+        quimestre1: {
+          parcial1: 7.5,
+          parcial2: 7.8,
+          examen: 7.2,
+          final: 7.55,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.6,
+          final: 7.88,
+        },
+        promedioFinal: 7.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-024',
+      name: 'María José Zambrano',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.5,
+          final: 9.34,
+        },
+        quimestre2: {
+          parcial1: 9.6,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.44,
+        },
+        promedioFinal: 9.39,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '2D-025',
+      name: 'Juan David Herrera',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.6,
+          final: 8.44,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-026',
+      name: 'Ana Paula Guerrero',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.9,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.8,
+          parcial2: 8.1,
+          examen: 7.9,
+          final: 7.94,
+        },
+        promedioFinal: 7.82,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-027',
+      name: 'Martín Alejandro Vera',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 8.9,
+          examen: 9.0,
+          final: 9.00,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.1,
+          examen: 9.3,
+          final: 9.18,
+        },
+        promedioFinal: 9.09,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-028',
+      name: 'Gabriela Fernanda Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 8.2,
+          examen: 7.8,
+          final: 8.04,
+        },
+        quimestre2: {
+          parcial1: 8.3,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.14,
+        },
+        promedioFinal: 8.09,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-029',
+      name: 'Luis Fernando Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 6.9,
+          parcial2: 7.2,
+          examen: 7.0,
+          final: 7.04,
+        },
+        quimestre2: {
+          parcial1: 7.3,
+          parcial2: 7.1,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.12,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-030',
+      name: 'Daniela Alejandra Torres',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.9,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.82,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '2D-031',
+      name: 'Andrés Sebastián Vaca',
+      grades: {
+        quimestre1: {
+          parcial1: 7.2,
+          parcial2: 7.5,
+          examen: 7.0,
+          final: 7.28,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.8,
+          final: 7.56,
+        },
+        promedioFinal: 7.42,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '2D-032',
+      name: 'Renata Isabel Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.6,
+          final: 9.44,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.6,
+          examen: 9.5,
+          final: 9.50,
+        },
+        promedioFinal: 9.47,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-033',
+      name: 'Cristóbal Nicolás Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.16,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.3,
+          final: 8.30,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-034',
+      name: 'Alejandra Nicole Méndez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 8.1,
+          final: 7.94,
+        },
+        promedioFinal: 7.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-035',
+      name: 'José Miguel Espinoza',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.4,
+          final: 8.64,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '2D-036',
+      name: 'Paula Andrea Castillo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.3,
+          parcial2: 8.1,
+          examen: 8.2,
+          final: 8.20,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.4,
+          examen: 8.6,
+          final: 8.48,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-037',
+      name: 'Jorge Luis Acosta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.4,
+          parcial2: 7.6,
+          examen: 7.2,
+          final: 7.44,
+        },
+        quimestre2: {
+          parcial1: 7.7,
+          parcial2: 7.5,
+          examen: 7.6,
+          final: 7.60,
+        },
+        promedioFinal: 7.52,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-038',
+      name: 'Micaela Fernanda Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 8.9,
+          final: 9.06,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        promedioFinal: 9.11,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-039',
+      name: 'Diego Esteban Lema',
+      grades: {
+        quimestre1: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.66,
+        },
+        promedioFinal: 8.54,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '2D-040',
+      name: 'Carolina Belén Rojas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.7,
+          parcial2: 6.9,
+          examen: 6.5,
+          final: 6.74,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 6.8,
+          examen: 7.1,
+          final: 6.94,
+        },
+        promedioFinal: 6.84,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+  ],   
+  
+
+    '3ro BGU - Paralelo A': [
+    {
+      id: '3A-001',
+      name: 'Ariel Santillán Vega',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 9.0,
+          examen: 8.5,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 8.7,
+          examen: 9.0,
+          final: 8.88,
+        },
+        promedioFinal: 8.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-002',
+      name: 'Camila Esperanza Ríos',
+      grades: {
+        quimestre1: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        quimestre2: {
+          parcial1: 9.3,
+          parcial2: 9.0,
+          examen: 9.2,
+          final: 9.12,
+        },
+        promedioFinal: 9.10,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-003',
+      name: 'Dylan Javier Mendieta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.0,
+          parcial2: 7.2,
+          examen: 6.8,
+          final: 7.08,
+        },
+        quimestre2: {
+          parcial1: 7.4,
+          parcial2: 7.0,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.14,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '3A-004',
+      name: 'Valentina Sofía Cedeño',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.7,
+          examen: 8.5,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.9,
+          final: 8.74,
+        },
+        promedioFinal: 8.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-005',
+      name: 'Mateo Alejandro Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.8,
+          parcial2: 8.0,
+          examen: 7.5,
+          final: 7.82,
+        },
+        quimestre2: {
+          parcial1: 8.1,
+          parcial2: 7.9,
+          examen: 8.0,
+          final: 8.00,
+        },
+        promedioFinal: 7.91,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-006',
+      name: 'Sofía Emilia Andrade',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.2,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        promedioFinal: 9.08,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-007',
+      name: 'Sebastián Andrés Mera',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.1,
+          examen: 6.5,
+          final: 6.94,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 7.3,
+          examen: 6.9,
+          final: 7.12,
+        },
+        promedioFinal: 7.03,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-008',
+      name: 'Isabella Nicole Ruiz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.1,
+          examen: 8.8,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        promedioFinal: 9.03,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '3A-009',
+      name: 'Nicolás Javier León',
+      grades: {
+        quimestre1: {
+          parcial1: 7.5,
+          parcial2: 7.8,
+          examen: 7.2,
+          final: 7.55,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.6,
+          final: 7.88,
+        },
+        promedioFinal: 7.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-010',
+      name: 'María José Zambrano',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.5,
+          final: 9.34,
+        },
+        quimestre2: {
+          parcial1: 9.6,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.44,
+        },
+        promedioFinal: 9.39,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '3A-011',
+      name: 'Juan David Herrera',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.6,
+          final: 8.44,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-012',
+      name: 'Ana Paula Guerrero',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.9,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.8,
+          parcial2: 8.1,
+          examen: 7.9,
+          final: 7.94,
+        },
+        promedioFinal: 7.82,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-013',
+      name: 'Martín Alejandro Vera',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 8.9,
+          examen: 9.0,
+          final: 9.00,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.1,
+          examen: 9.3,
+          final: 9.18,
+        },
+        promedioFinal: 9.09,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-014',
+      name: 'Gabriela Fernanda Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 8.2,
+          examen: 7.8,
+          final: 8.04,
+        },
+        quimestre2: {
+          parcial1: 8.3,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.14,
+        },
+        promedioFinal: 8.09,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-015',
+      name: 'Luis Fernando Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 6.9,
+          parcial2: 7.2,
+          examen: 7.0,
+          final: 7.04,
+        },
+        quimestre2: {
+          parcial1: 7.3,
+          parcial2: 7.1,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.12,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-016',
+      name: 'Daniela Alejandra Torres',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.9,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.82,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '3A-017',
+      name: 'Andrés Sebastián Vaca',
+      grades: {
+        quimestre1: {
+          parcial1: 7.2,
+          parcial2: 7.5,
+          examen: 7.0,
+          final: 7.28,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.8,
+          final: 7.56,
+        },
+        promedioFinal: 7.42,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '3A-018',
+      name: 'Renata Isabel Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.6,
+          final: 9.44,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.6,
+          examen: 9.5,
+          final: 9.50,
+        },
+        promedioFinal: 9.47,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-019',
+      name: 'Cristóbal Nicolás Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.16,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.3,
+          final: 8.30,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-020',
+      name: 'Alejandra Nicole Méndez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 8.1,
+          final: 7.94,
+        },
+        promedioFinal: 7.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-021',
+      name: 'José Miguel Espinoza',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.4,
+          final: 8.64,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '3A-022',
+      name: 'Paula Andrea Castillo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.3,
+          parcial2: 8.1,
+          examen: 8.2,
+          final: 8.20,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.4,
+          examen: 8.6,
+          final: 8.48,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-023',
+      name: 'Jorge Luis Acosta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.4,
+          parcial2: 7.6,
+          examen: 7.2,
+          final: 7.44,
+        },
+        quimestre2: {
+          parcial1: 7.7,
+          parcial2: 7.5,
+          examen: 7.6,
+          final: 7.60,
+        },
+        promedioFinal: 7.52,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-024',
+      name: 'Micaela Fernanda Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 8.9,
+          final: 9.06,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        promedioFinal: 9.11,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-025',
+      name: 'Diego Esteban Lema',
+      grades: {
+        quimestre1: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.66,
+        },
+        promedioFinal: 8.54,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-026',
+      name: 'Carolina Belén Rojas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.7,
+          parcial2: 6.9,
+          examen: 6.5,
+          final: 6.74,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 6.8,
+          examen: 7.1,
+          final: 6.94,
+        },
+        promedioFinal: 6.84,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+        {
+      id: '3A-027',
+      name: 'Fernando Javier Rosero',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.9,
+          examen: 8.6,
+          final: 8.76,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.7,
+          examen: 8.9,
+          final: 8.78,
+        },
+        promedioFinal: 8.77,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-028',
+      name: 'Luciana Sofía Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.3,
+          parcial2: 9.1,
+          examen: 9.2,
+          final: 9.20,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.25,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-029',
+      name: 'Ricardo Andrés Yánez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.9,
+          parcial2: 8.1,
+          examen: 7.8,
+          final: 8.00,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.08,
+        },
+        promedioFinal: 8.04,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-030',
+      name: 'Natalia Elizabeth Viteri',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.7,
+          final: 8.70,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 9.0,
+          examen: 8.8,
+          final: 8.92,
+        },
+        promedioFinal: 8.81,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-031',
+      name: 'Emmanuel David Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.0,
+          examen: 6.7,
+          final: 6.86,
+        },
+        quimestre2: {
+          parcial1: 7.2,
+          parcial2: 7.0,
+          examen: 7.1,
+          final: 7.10,
+        },
+        promedioFinal: 6.98,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-032',
+      name: 'Victoria Alejandra Núñez',
+      grades: {
+        quimestre1: {
+          parcial1: 9.6,
+          parcial2: 9.4,
+          examen: 9.5,
+          final: 9.50,
+        },
+        quimestre2: {
+          parcial1: 9.7,
+          parcial2: 9.5,
+          examen: 9.6,
+          final: 9.60,
+        },
+        promedioFinal: 9.55,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '3A-033',
+      name: 'Mateo Sebastián Hidalgo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.4,
+          examen: 8.2,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.40,
+        },
+        promedioFinal: 8.32,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-034',
+      name: 'Daniela Sofía Cabrera',
+      grades: {
+        quimestre1: {
+          parcial1: 7.3,
+          parcial2: 7.5,
+          examen: 7.2,
+          final: 7.36,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.8,
+          examen: 7.5,
+          final: 7.66,
+        },
+        promedioFinal: 7.51,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-035',
+      name: 'Alejandro José Villacís',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.0,
+          examen: 8.8,
+          final: 8.92,
+        },
+        quimestre2: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.1,
+          final: 8.94,
+        },
+        promedioFinal: 8.93,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '3A-036',
+      name: 'Emilia Fernanda Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 7.9,
+          final: 7.90,
+        },
+        promedioFinal: 7.83,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-037',
+      name: 'Gabriel Andrés Salinas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.2,
+          examen: 8.3,
+          final: 8.30,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.5,
+          examen: 8.4,
+          final: 8.52,
+        },
+        promedioFinal: 8.41,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-038',
+      name: 'Isabel Cristina Mora',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.4,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-039',
+      name: 'Kevin Alexander Guamán',
+      grades: {
+        quimestre1: {
+          parcial1: 6.5,
+          parcial2: 6.8,
+          examen: 6.4,
+          final: 6.60,
+        },
+        quimestre2: {
+          parcial1: 6.9,
+          parcial2: 6.7,
+          examen: 6.8,
+          final: 6.80,
+        },
+        promedioFinal: 6.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3A-040',
+      name: 'Mónica Valentina Cobo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.70,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.75,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+  ],
+
+    '3ro BGU - Paralelo B': [
+    {
+      id: '3B-001',
+      name: 'Bruno Alejandro Díaz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.18,
+        },
+        quimestre2: {
+          parcial1: 8.4,
+          parcial2: 8.2,
+          examen: 8.3,
+          final: 8.28,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-002',
+      name: 'Elena Sofía Cisneros',
+      grades: {
+        quimestre1: {
+          parcial1: 6.5,
+          parcial2: 6.8,
+          examen: 6.4,
+          final: 6.62,
+        },
+        quimestre2: {
+          parcial1: 6.9,
+          parcial2: 6.7,
+          examen: 6.8,
+          final: 6.80,
+        },
+        promedioFinal: 6.71,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-003',
+      name: 'Ignacio Javier Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.28,
+        },
+        quimestre2: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.40,
+        },
+        promedioFinal: 9.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-004',
+      name: 'Mariana Belén Tapia',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.6,
+          final: 8.60,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.7,
+          final: 8.68,
+        },
+        promedioFinal: 8.64,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-005',
+      name: 'Tomás Alejandro Lara',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.8,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.7,
+          final: 7.88,
+        },
+        promedioFinal: 7.79,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-006',
+      name: 'Paula Andrea Villamar',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 9.1,
+          final: 9.12,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.2,
+          final: 9.24,
+        },
+        promedioFinal: 9.18,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-007',
+      name: 'Samuel Esteban Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 7.1,
+          parcial2: 7.3,
+          examen: 7.0,
+          final: 7.20,
+        },
+        quimestre2: {
+          parcial1: 7.5,
+          parcial2: 7.2,
+          examen: 7.4,
+          final: 7.36,
+        },
+        promedioFinal: 7.28,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-008',
+      name: 'Renata Nicole Flores',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 8.9,
+          examen: 8.7,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 8.9,
+          final: 8.90,
+        },
+        promedioFinal: 8.86,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-009',
+      name: 'David Andrés Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 7.9,
+          final: 7.90,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.10,
+        },
+        promedioFinal: 8.00,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-010',
+      name: 'Valeria Isabel Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 9.3,
+          parcial2: 9.1,
+          examen: 9.2,
+          final: 9.18,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.24,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '3B-011',
+      name: 'Joaquín Andrés Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        promedioFinal: 8.33,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-012',
+      name: 'Isabella Doménica Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.4,
+          examen: 9.3,
+          final: 9.32,
+        },
+        promedioFinal: 9.25,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-013',
+      name: 'Andrés Felipe Mora',
+      grades: {
+        quimestre1: {
+          parcial1: 7.3,
+          parcial2: 7.5,
+          examen: 7.1,
+          final: 7.36,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.5,
+          final: 7.50,
+        },
+        promedioFinal: 7.43,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-014',
+      name: 'Gabriela Fernanda León',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.68,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+     {
+      id: '3B-015',
+      name: 'Ariel Santillán Vega',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 9.0,
+          examen: 8.5,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 8.7,
+          examen: 9.0,
+          final: 8.88,
+        },
+        promedioFinal: 8.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-016',
+      name: 'Camila Esperanza Ríos',
+      grades: {
+        quimestre1: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        quimestre2: {
+          parcial1: 9.3,
+          parcial2: 9.0,
+          examen: 9.2,
+          final: 9.12,
+        },
+        promedioFinal: 9.10,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-017',
+      name: 'Dylan Javier Mendieta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.0,
+          parcial2: 7.2,
+          examen: 6.8,
+          final: 7.08,
+        },
+        quimestre2: {
+          parcial1: 7.4,
+          parcial2: 7.0,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.14,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '3B-018',
+      name: 'Valentina Sofía Cedeño',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.7,
+          examen: 8.5,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.9,
+          final: 8.74,
+        },
+        promedioFinal: 8.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-019',
+      name: 'Mateo Alejandro Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.8,
+          parcial2: 8.0,
+          examen: 7.5,
+          final: 7.82,
+        },
+        quimestre2: {
+          parcial1: 8.1,
+          parcial2: 7.9,
+          examen: 8.0,
+          final: 8.00,
+        },
+        promedioFinal: 7.91,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-020',
+      name: 'Sofía Emilia Andrade',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.2,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        promedioFinal: 9.08,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-021',
+      name: 'Sebastián Andrés Mera',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.1,
+          examen: 6.5,
+          final: 6.94,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 7.3,
+          examen: 6.9,
+          final: 7.12,
+        },
+        promedioFinal: 7.03,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-022',
+      name: 'Isabella Nicole Ruiz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.1,
+          examen: 8.8,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        promedioFinal: 9.03,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '3B-023',
+      name: 'Nicolás Javier León',
+      grades: {
+        quimestre1: {
+          parcial1: 7.5,
+          parcial2: 7.8,
+          examen: 7.2,
+          final: 7.55,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.6,
+          final: 7.88,
+        },
+        promedioFinal: 7.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-024',
+      name: 'María José Zambrano',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.5,
+          final: 9.34,
+        },
+        quimestre2: {
+          parcial1: 9.6,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.44,
+        },
+        promedioFinal: 9.39,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '3B-025',
+      name: 'Juan David Herrera',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.6,
+          final: 8.44,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-026',
+      name: 'Ana Paula Guerrero',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.9,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.8,
+          parcial2: 8.1,
+          examen: 7.9,
+          final: 7.94,
+        },
+        promedioFinal: 7.82,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-027',
+      name: 'Martín Alejandro Vera',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 8.9,
+          examen: 9.0,
+          final: 9.00,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.1,
+          examen: 9.3,
+          final: 9.18,
+        },
+        promedioFinal: 9.09,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-028',
+      name: 'Gabriela Fernanda Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 8.2,
+          examen: 7.8,
+          final: 8.04,
+        },
+        quimestre2: {
+          parcial1: 8.3,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.14,
+        },
+        promedioFinal: 8.09,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-029',
+      name: 'Luis Fernando Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 6.9,
+          parcial2: 7.2,
+          examen: 7.0,
+          final: 7.04,
+        },
+        quimestre2: {
+          parcial1: 7.3,
+          parcial2: 7.1,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.12,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-030',
+      name: 'Daniela Alejandra Torres',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.9,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.82,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '3B-031',
+      name: 'Andrés Sebastián Vaca',
+      grades: {
+        quimestre1: {
+          parcial1: 7.2,
+          parcial2: 7.5,
+          examen: 7.0,
+          final: 7.28,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.8,
+          final: 7.56,
+        },
+        promedioFinal: 7.42,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '3B-032',
+      name: 'Renata Isabel Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.6,
+          final: 9.44,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.6,
+          examen: 9.5,
+          final: 9.50,
+        },
+        promedioFinal: 9.47,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-033',
+      name: 'Cristóbal Nicolás Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.16,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.3,
+          final: 8.30,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-034',
+      name: 'Alejandra Nicole Méndez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 8.1,
+          final: 7.94,
+        },
+        promedioFinal: 7.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-035',
+      name: 'José Miguel Espinoza',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.4,
+          final: 8.64,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '3B-036',
+      name: 'Paula Andrea Castillo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.3,
+          parcial2: 8.1,
+          examen: 8.2,
+          final: 8.20,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.4,
+          examen: 8.6,
+          final: 8.48,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-037',
+      name: 'Jorge Luis Acosta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.4,
+          parcial2: 7.6,
+          examen: 7.2,
+          final: 7.44,
+        },
+        quimestre2: {
+          parcial1: 7.7,
+          parcial2: 7.5,
+          examen: 7.6,
+          final: 7.60,
+        },
+        promedioFinal: 7.52,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-038',
+      name: 'Micaela Fernanda Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 8.9,
+          final: 9.06,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        promedioFinal: 9.11,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-039',
+      name: 'Diego Esteban Lema',
+      grades: {
+        quimestre1: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.66,
+        },
+        promedioFinal: 8.54,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3B-040',
+      name: 'Carolina Belén Rojas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.7,
+          parcial2: 6.9,
+          examen: 6.5,
+          final: 6.74,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 6.8,
+          examen: 7.1,
+          final: 6.94,
+        },
+        promedioFinal: 6.84,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+  ], 
+    '3ro BGU - Paralelo C': [
+    {
+      id: '3C-001',
+      name: 'Ariel Santillán Vega',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 9.0,
+          examen: 8.5,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 8.7,
+          examen: 9.0,
+          final: 8.88,
+        },
+        promedioFinal: 8.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-002',
+      name: 'Camila Esperanza Ríos',
+      grades: {
+        quimestre1: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        quimestre2: {
+          parcial1: 9.3,
+          parcial2: 9.0,
+          examen: 9.2,
+          final: 9.12,
+        },
+        promedioFinal: 9.10,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-003',
+      name: 'Dylan Javier Mendieta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.0,
+          parcial2: 7.2,
+          examen: 6.8,
+          final: 7.08,
+        },
+        quimestre2: {
+          parcial1: 7.4,
+          parcial2: 7.0,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.14,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '3C-004',
+      name: 'Valentina Sofía Cedeño',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.7,
+          examen: 8.5,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.9,
+          final: 8.74,
+        },
+        promedioFinal: 8.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-005',
+      name: 'Mateo Alejandro Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.8,
+          parcial2: 8.0,
+          examen: 7.5,
+          final: 7.82,
+        },
+        quimestre2: {
+          parcial1: 8.1,
+          parcial2: 7.9,
+          examen: 8.0,
+          final: 8.00,
+        },
+        promedioFinal: 7.91,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-006',
+      name: 'Sofía Emilia Andrade',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.2,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        promedioFinal: 9.08,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-007',
+      name: 'Sebastián Andrés Mera',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.1,
+          examen: 6.5,
+          final: 6.94,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 7.3,
+          examen: 6.9,
+          final: 7.12,
+        },
+        promedioFinal: 7.03,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-008',
+      name: 'Isabella Nicole Ruiz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.1,
+          examen: 8.8,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        promedioFinal: 9.03,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '3C-009',
+      name: 'Nicolás Javier León',
+      grades: {
+        quimestre1: {
+          parcial1: 7.5,
+          parcial2: 7.8,
+          examen: 7.2,
+          final: 7.55,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.6,
+          final: 7.88,
+        },
+        promedioFinal: 7.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-010',
+      name: 'María José Zambrano',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.5,
+          final: 9.34,
+        },
+        quimestre2: {
+          parcial1: 9.6,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.44,
+        },
+        promedioFinal: 9.39,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '3C-011',
+      name: 'Juan David Herrera',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.6,
+          final: 8.44,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-012',
+      name: 'Ana Paula Guerrero',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.9,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.8,
+          parcial2: 8.1,
+          examen: 7.9,
+          final: 7.94,
+        },
+        promedioFinal: 7.82,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-013',
+      name: 'Martín Alejandro Vera',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 8.9,
+          examen: 9.0,
+          final: 9.00,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.1,
+          examen: 9.3,
+          final: 9.18,
+        },
+        promedioFinal: 9.09,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-014',
+      name: 'Gabriela Fernanda Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 8.2,
+          examen: 7.8,
+          final: 8.04,
+        },
+        quimestre2: {
+          parcial1: 8.3,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.14,
+        },
+        promedioFinal: 8.09,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-015',
+      name: 'Luis Fernando Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 6.9,
+          parcial2: 7.2,
+          examen: 7.0,
+          final: 7.04,
+        },
+        quimestre2: {
+          parcial1: 7.3,
+          parcial2: 7.1,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.12,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-016',
+      name: 'Daniela Alejandra Torres',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.9,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.82,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '3C-017',
+      name: 'Andrés Sebastián Vaca',
+      grades: {
+        quimestre1: {
+          parcial1: 7.2,
+          parcial2: 7.5,
+          examen: 7.0,
+          final: 7.28,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.8,
+          final: 7.56,
+        },
+        promedioFinal: 7.42,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '3C-018',
+      name: 'Renata Isabel Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.6,
+          final: 9.44,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.6,
+          examen: 9.5,
+          final: 9.50,
+        },
+        promedioFinal: 9.47,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-019',
+      name: 'Cristóbal Nicolás Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.16,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.3,
+          final: 8.30,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-020',
+      name: 'Alejandra Nicole Méndez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 8.1,
+          final: 7.94,
+        },
+        promedioFinal: 7.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-021',
+      name: 'José Miguel Espinoza',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.4,
+          final: 8.64,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '3C-022',
+      name: 'Paula Andrea Castillo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.3,
+          parcial2: 8.1,
+          examen: 8.2,
+          final: 8.20,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.4,
+          examen: 8.6,
+          final: 8.48,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-023',
+      name: 'Jorge Luis Acosta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.4,
+          parcial2: 7.6,
+          examen: 7.2,
+          final: 7.44,
+        },
+        quimestre2: {
+          parcial1: 7.7,
+          parcial2: 7.5,
+          examen: 7.6,
+          final: 7.60,
+        },
+        promedioFinal: 7.52,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-024',
+      name: 'Micaela Fernanda Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 8.9,
+          final: 9.06,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        promedioFinal: 9.11,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-025',
+      name: 'Diego Esteban Lema',
+      grades: {
+        quimestre1: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.66,
+        },
+        promedioFinal: 8.54,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-026',
+      name: 'Carolina Belén Rojas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.7,
+          parcial2: 6.9,
+          examen: 6.5,
+          final: 6.74,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 6.8,
+          examen: 7.1,
+          final: 6.94,
+        },
+        promedioFinal: 6.84,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+        {
+      id: '3C-027',
+      name: 'Fernando Javier Rosero',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.9,
+          examen: 8.6,
+          final: 8.76,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.7,
+          examen: 8.9,
+          final: 8.78,
+        },
+        promedioFinal: 8.77,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-028',
+      name: 'Luciana Sofía Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.3,
+          parcial2: 9.1,
+          examen: 9.2,
+          final: 9.20,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.25,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-029',
+      name: 'Ricardo Andrés Yánez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.9,
+          parcial2: 8.1,
+          examen: 7.8,
+          final: 8.00,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.08,
+        },
+        promedioFinal: 8.04,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-030',
+      name: 'Natalia Elizabeth Viteri',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.7,
+          final: 8.70,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 9.0,
+          examen: 8.8,
+          final: 8.92,
+        },
+        promedioFinal: 8.81,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-031',
+      name: 'Emmanuel David Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.0,
+          examen: 6.7,
+          final: 6.86,
+        },
+        quimestre2: {
+          parcial1: 7.2,
+          parcial2: 7.0,
+          examen: 7.1,
+          final: 7.10,
+        },
+        promedioFinal: 6.98,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-032',
+      name: 'Victoria Alejandra Núñez',
+      grades: {
+        quimestre1: {
+          parcial1: 9.6,
+          parcial2: 9.4,
+          examen: 9.5,
+          final: 9.50,
+        },
+        quimestre2: {
+          parcial1: 9.7,
+          parcial2: 9.5,
+          examen: 9.6,
+          final: 9.60,
+        },
+        promedioFinal: 9.55,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '3C-033',
+      name: 'Mateo Sebastián Hidalgo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.4,
+          examen: 8.2,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.40,
+        },
+        promedioFinal: 8.32,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-034',
+      name: 'Daniela Sofía Cabrera',
+      grades: {
+        quimestre1: {
+          parcial1: 7.3,
+          parcial2: 7.5,
+          examen: 7.2,
+          final: 7.36,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.8,
+          examen: 7.5,
+          final: 7.66,
+        },
+        promedioFinal: 7.51,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-035',
+      name: 'Alejandro José Villacís',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.0,
+          examen: 8.8,
+          final: 8.92,
+        },
+        quimestre2: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.1,
+          final: 8.94,
+        },
+        promedioFinal: 8.93,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '3C-036',
+      name: 'Emilia Fernanda Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 7.9,
+          final: 7.90,
+        },
+        promedioFinal: 7.83,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-037',
+      name: 'Gabriel Andrés Salinas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.2,
+          examen: 8.3,
+          final: 8.30,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.5,
+          examen: 8.4,
+          final: 8.52,
+        },
+        promedioFinal: 8.41,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-038',
+      name: 'Isabel Cristina Mora',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.4,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-039',
+      name: 'Kevin Alexander Guamán',
+      grades: {
+        quimestre1: {
+          parcial1: 6.5,
+          parcial2: 6.8,
+          examen: 6.4,
+          final: 6.60,
+        },
+        quimestre2: {
+          parcial1: 6.9,
+          parcial2: 6.7,
+          examen: 6.8,
+          final: 6.80,
+        },
+        promedioFinal: 6.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3C-040',
+      name: 'Mónica Valentina Cobo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.70,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.75,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    
+    },
+  
+  ],
+
+    '3ro BGU - Paralelo D': [
+    {
+      id: '3D-001',
+      name: 'Bruno Alejandro Díaz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.18,
+        },
+        quimestre2: {
+          parcial1: 8.4,
+          parcial2: 8.2,
+          examen: 8.3,
+          final: 8.28,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-002',
+      name: 'Elena Sofía Cisneros',
+      grades: {
+        quimestre1: {
+          parcial1: 6.5,
+          parcial2: 6.8,
+          examen: 6.4,
+          final: 6.62,
+        },
+        quimestre2: {
+          parcial1: 6.9,
+          parcial2: 6.7,
+          examen: 6.8,
+          final: 6.80,
+        },
+        promedioFinal: 6.71,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-003',
+      name: 'Ignacio Javier Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.28,
+        },
+        quimestre2: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.40,
+        },
+        promedioFinal: 9.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-004',
+      name: 'Mariana Belén Tapia',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.6,
+          final: 8.60,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.7,
+          final: 8.68,
+        },
+        promedioFinal: 8.64,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-005',
+      name: 'Tomás Alejandro Lara',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.8,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.7,
+          final: 7.88,
+        },
+        promedioFinal: 7.79,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-006',
+      name: 'Paula Andrea Villamar',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 9.1,
+          final: 9.12,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.2,
+          final: 9.24,
+        },
+        promedioFinal: 9.18,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-007',
+      name: 'Samuel Esteban Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 7.1,
+          parcial2: 7.3,
+          examen: 7.0,
+          final: 7.20,
+        },
+        quimestre2: {
+          parcial1: 7.5,
+          parcial2: 7.2,
+          examen: 7.4,
+          final: 7.36,
+        },
+        promedioFinal: 7.28,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-008',
+      name: 'Renata Nicole Flores',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 8.9,
+          examen: 8.7,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 8.9,
+          final: 8.90,
+        },
+        promedioFinal: 8.86,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-009',
+      name: 'David Andrés Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 7.9,
+          final: 7.90,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.10,
+        },
+        promedioFinal: 8.00,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-010',
+      name: 'Valeria Isabel Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 9.3,
+          parcial2: 9.1,
+          examen: 9.2,
+          final: 9.18,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.3,
+          final: 9.30,
+        },
+        promedioFinal: 9.24,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '3D-011',
+      name: 'Joaquín Andrés Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        promedioFinal: 8.33,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-012',
+      name: 'Isabella Doménica Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.4,
+          examen: 9.3,
+          final: 9.32,
+        },
+        promedioFinal: 9.25,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-013',
+      name: 'Andrés Felipe Mora',
+      grades: {
+        quimestre1: {
+          parcial1: 7.3,
+          parcial2: 7.5,
+          examen: 7.1,
+          final: 7.36,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.5,
+          final: 7.50,
+        },
+        promedioFinal: 7.43,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-014',
+      name: 'Gabriela Fernanda León',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.68,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+     {
+      id: '3D-015',
+      name: 'Ariel Santillán Vega',
+      grades: {
+        quimestre1: {
+          parcial1: 8.8,
+          parcial2: 9.0,
+          examen: 8.5,
+          final: 8.82,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 8.7,
+          examen: 9.0,
+          final: 8.88,
+        },
+        promedioFinal: 8.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-016',
+      name: 'Camila Esperanza Ríos',
+      grades: {
+        quimestre1: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        quimestre2: {
+          parcial1: 9.3,
+          parcial2: 9.0,
+          examen: 9.2,
+          final: 9.12,
+        },
+        promedioFinal: 9.10,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-017',
+      name: 'Dylan Javier Mendieta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.0,
+          parcial2: 7.2,
+          examen: 6.8,
+          final: 7.08,
+        },
+        quimestre2: {
+          parcial1: 7.4,
+          parcial2: 7.0,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.14,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '3D-018',
+      name: 'Valentina Sofía Cedeño',
+      grades: {
+        quimestre1: {
+          parcial1: 8.4,
+          parcial2: 8.7,
+          examen: 8.5,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.8,
+          parcial2: 8.6,
+          examen: 8.9,
+          final: 8.74,
+        },
+        promedioFinal: 8.70,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-019',
+      name: 'Mateo Alejandro Ponce',
+      grades: {
+        quimestre1: {
+          parcial1: 7.8,
+          parcial2: 8.0,
+          examen: 7.5,
+          final: 7.82,
+        },
+        quimestre2: {
+          parcial1: 8.1,
+          parcial2: 7.9,
+          examen: 8.0,
+          final: 8.00,
+        },
+        promedioFinal: 7.91,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-020',
+      name: 'Sofía Emilia Andrade',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 8.8,
+          examen: 9.2,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.18,
+        },
+        promedioFinal: 9.08,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-021',
+      name: 'Sebastián Andrés Mera',
+      grades: {
+        quimestre1: {
+          parcial1: 6.8,
+          parcial2: 7.1,
+          examen: 6.5,
+          final: 6.94,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 7.3,
+          examen: 6.9,
+          final: 7.12,
+        },
+        promedioFinal: 7.03,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-022',
+      name: 'Isabella Nicole Ruiz',
+      grades: {
+        quimestre1: {
+          parcial1: 8.9,
+          parcial2: 9.1,
+          examen: 8.8,
+          final: 8.98,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.0,
+          examen: 9.1,
+          final: 9.08,
+        },
+        promedioFinal: 9.03,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '3D-023',
+      name: 'Nicolás Javier León',
+      grades: {
+        quimestre1: {
+          parcial1: 7.5,
+          parcial2: 7.8,
+          examen: 7.2,
+          final: 7.55,
+        },
+        quimestre2: {
+          parcial1: 7.9,
+          parcial2: 8.0,
+          examen: 7.6,
+          final: 7.88,
+        },
+        promedioFinal: 7.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-024',
+      name: 'María José Zambrano',
+      grades: {
+        quimestre1: {
+          parcial1: 9.4,
+          parcial2: 9.2,
+          examen: 9.5,
+          final: 9.34,
+        },
+        quimestre2: {
+          parcial1: 9.6,
+          parcial2: 9.3,
+          examen: 9.4,
+          final: 9.44,
+        },
+        promedioFinal: 9.39,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '3D-025',
+      name: 'Juan David Herrera',
+      grades: {
+        quimestre1: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.0,
+          final: 8.24,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.6,
+          final: 8.44,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-026',
+      name: 'Ana Paula Guerrero',
+      grades: {
+        quimestre1: {
+          parcial1: 7.6,
+          parcial2: 7.9,
+          examen: 7.5,
+          final: 7.70,
+        },
+        quimestre2: {
+          parcial1: 7.8,
+          parcial2: 8.1,
+          examen: 7.9,
+          final: 7.94,
+        },
+        promedioFinal: 7.82,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-027',
+      name: 'Martín Alejandro Vera',
+      grades: {
+        quimestre1: {
+          parcial1: 9.1,
+          parcial2: 8.9,
+          examen: 9.0,
+          final: 9.00,
+        },
+        quimestre2: {
+          parcial1: 9.2,
+          parcial2: 9.1,
+          examen: 9.3,
+          final: 9.18,
+        },
+        promedioFinal: 9.09,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-028',
+      name: 'Gabriela Fernanda Cárdenas',
+      grades: {
+        quimestre1: {
+          parcial1: 8.0,
+          parcial2: 8.2,
+          examen: 7.8,
+          final: 8.04,
+        },
+        quimestre2: {
+          parcial1: 8.3,
+          parcial2: 8.0,
+          examen: 8.1,
+          final: 8.14,
+        },
+        promedioFinal: 8.09,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-029',
+      name: 'Luis Fernando Molina',
+      grades: {
+        quimestre1: {
+          parcial1: 6.9,
+          parcial2: 7.2,
+          examen: 7.0,
+          final: 7.04,
+        },
+        quimestre2: {
+          parcial1: 7.3,
+          parcial2: 7.1,
+          examen: 7.2,
+          final: 7.20,
+        },
+        promedioFinal: 7.12,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-030',
+      name: 'Daniela Alejandra Torres',
+      grades: {
+        quimestre1: {
+          parcial1: 8.7,
+          parcial2: 8.5,
+          examen: 8.9,
+          final: 8.66,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.8,
+          examen: 8.7,
+          final: 8.82,
+        },
+        promedioFinal: 8.74,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '3D-031',
+      name: 'Andrés Sebastián Vaca',
+      grades: {
+        quimestre1: {
+          parcial1: 7.2,
+          parcial2: 7.5,
+          examen: 7.0,
+          final: 7.28,
+        },
+        quimestre2: {
+          parcial1: 7.6,
+          parcial2: 7.4,
+          examen: 7.8,
+          final: 7.56,
+        },
+        promedioFinal: 7.42,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+    {
+      id: '3D-032',
+      name: 'Renata Isabel Paredes',
+      grades: {
+        quimestre1: {
+          parcial1: 9.5,
+          parcial2: 9.3,
+          examen: 9.6,
+          final: 9.44,
+        },
+        quimestre2: {
+          parcial1: 9.4,
+          parcial2: 9.6,
+          examen: 9.5,
+          final: 9.50,
+        },
+        promedioFinal: 9.47,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-033',
+      name: 'Cristóbal Nicolás Salazar',
+      grades: {
+        quimestre1: {
+          parcial1: 8.1,
+          parcial2: 8.3,
+          examen: 8.0,
+          final: 8.16,
+        },
+        quimestre2: {
+          parcial1: 8.2,
+          parcial2: 8.4,
+          examen: 8.3,
+          final: 8.30,
+        },
+        promedioFinal: 8.23,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-034',
+      name: 'Alejandra Nicole Méndez',
+      grades: {
+        quimestre1: {
+          parcial1: 7.7,
+          parcial2: 7.9,
+          examen: 7.6,
+          final: 7.76,
+        },
+        quimestre2: {
+          parcial1: 8.0,
+          parcial2: 7.8,
+          examen: 8.1,
+          final: 7.94,
+        },
+        promedioFinal: 7.85,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-035',
+      name: 'José Miguel Espinoza',
+      grades: {
+        quimestre1: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.4,
+          final: 8.64,
+        },
+        quimestre2: {
+          parcial1: 8.9,
+          parcial2: 8.7,
+          examen: 8.8,
+          final: 8.80,
+        },
+        promedioFinal: 8.72,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+        {
+      id: '3D-036',
+      name: 'Paula Andrea Castillo',
+      grades: {
+        quimestre1: {
+          parcial1: 8.3,
+          parcial2: 8.1,
+          examen: 8.2,
+          final: 8.20,
+        },
+        quimestre2: {
+          parcial1: 8.5,
+          parcial2: 8.4,
+          examen: 8.6,
+          final: 8.48,
+        },
+        promedioFinal: 8.34,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: false,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-037',
+      name: 'Jorge Luis Acosta',
+      grades: {
+        quimestre1: {
+          parcial1: 7.4,
+          parcial2: 7.6,
+          examen: 7.2,
+          final: 7.44,
+        },
+        quimestre2: {
+          parcial1: 7.7,
+          parcial2: 7.5,
+          examen: 7.6,
+          final: 7.60,
+        },
+        promedioFinal: 7.52,
+      },
+      attendance: {
+        lunes: true,
+        martes: false,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-038',
+      name: 'Micaela Fernanda Ortiz',
+      grades: {
+        quimestre1: {
+          parcial1: 9.0,
+          parcial2: 9.2,
+          examen: 8.9,
+          final: 9.06,
+        },
+        quimestre2: {
+          parcial1: 9.1,
+          parcial2: 9.3,
+          examen: 9.0,
+          final: 9.16,
+        },
+        promedioFinal: 9.11,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-039',
+      name: 'Diego Esteban Lema',
+      grades: {
+        quimestre1: {
+          parcial1: 8.5,
+          parcial2: 8.3,
+          examen: 8.4,
+          final: 8.42,
+        },
+        quimestre2: {
+          parcial1: 8.6,
+          parcial2: 8.8,
+          examen: 8.5,
+          final: 8.66,
+        },
+        promedioFinal: 8.54,
+      },
+      attendance: {
+        lunes: true,
+        martes: true,
+        miercoles: false,
+        jueves: true,
+        viernes: true,
+      },
+    },
+
+    {
+      id: '3D-040',
+      name: 'Carolina Belén Rojas',
+      grades: {
+        quimestre1: {
+          parcial1: 6.7,
+          parcial2: 6.9,
+          examen: 6.5,
+          final: 6.74,
+        },
+        quimestre2: {
+          parcial1: 7.0,
+          parcial2: 6.8,
+          examen: 7.1,
+          final: 6.94,
+        },
+        promedioFinal: 6.84,
+      },
+      attendance: {
+        lunes: false,
+        martes: true,
+        miercoles: true,
+        jueves: true,
+        viernes: false,
+      },
+    },
+
+  ],   
 };
 
-const createGrades = (base: number): StudentGrades => {
-  const createPeriod = (): QuimestreGrades => ({
-    parcial1: base,
-    parcial2: base,
-    examen: base,
-    final: calculateQuimestre(base, base, base),
-  });
 
-  const quimestre1 = createPeriod();
-  const quimestre2 = createPeriod();
-
-  return {
-    quimestre1,
-    quimestre2,
-    promedioFinal: Number(
-      ((quimestre1.final + quimestre2.final) / 2).toFixed(2)
-    ),
-  };
-};
-
-const ALL_COURSES = [
+const ALL_COURSES: string[] = [
   '8vo EGB - Paralelo A',
   '8vo EGB - Paralelo B',
   '8vo EGB - Paralelo C',
+  '8vo EGB - Paralelo D',
   '9no EGB - Paralelo A',
   '9no EGB - Paralelo B',
   '9no EGB - Paralelo C',
+  '9no EGB - Paralelo D',
   '10mo EGB - Paralelo A',
   '10mo EGB - Paralelo B',
   '10mo EGB - Paralelo C',
+  '10mo EGB - Paralelo D',
   '1ro BGU - Paralelo A',
   '1ro BGU - Paralelo B',
   '1ro BGU - Paralelo C',
+  '1ro BGU - Paralelo D',
   '2do BGU - Paralelo A',
   '2do BGU - Paralelo B',
   '2do BGU - Paralelo C',
+  '2do BGU - Paralelo D',
   '3ro BGU - Paralelo A',
   '3ro BGU - Paralelo B',
   '3ro BGU - Paralelo C',
+  '3ro BGU - Paralelo D',
 ];
 
-const STUDENT_NAMES = [
-  'Ariel Santillán Vega',
-  'Camila Esperanza Ríos',
-  'Dylan Javier Mendieta',
-  'Bruno Alejandro Díaz',
-  'Elena Sofía Cisneros',
-  'Ignacio Javier Paredes',
-  'Mateo Sebastián Lasso',
-  'Valeria Nicole Gómez',
-  'Isaac Daniel Altamirano',
-  'Alan Josué Barahona',
-  'Bianca Estefanía Loza',
-  'Carlos Andrés Morán',
-  'Daniela Belén Proaño',
-  'Emilio Rafael Andrade',
-  'Fiorella María Solís',
-  'Gonzalo Xavier Ortega',
-  'Hanna Valentina Vaca',
-  'Ian Stefano Burbano',
-  'Lucas Gabriel Mendoza',
-  'Doménica Paz Miño',
-];
 
-const getCourseCode = (course: string): string => {
-  const match = course.match(/^(\d+)(?:ro|to|mo|vo|no|do)/i);
-  const parallel = course.match(/Paralelo ([A-C])/i)?.[1] || 'A';
-
-  return `${match?.[1] || 'X'}${parallel.toUpperCase()}`;
-};
-
-const createAttendance = (index: number): AttendanceDays => ({
-  lunes: index % 7 !== 0,
-  martes: index % 5 !== 0,
-  miercoles: index % 6 !== 0,
-  jueves: index % 8 !== 0,
-  viernes: index % 4 !== 0,
-});
-
-const createStudentsForCourse = (
-  course: string
-): StudentData[] => {
-  const courseCode = getCourseCode(course);
-
-  return Array.from({ length: 20 }, (_, index) => {
-    const number = index + 1;
-    const grade = Number(
-      (6 + ((index * 7) % 40) / 10).toFixed(1)
-    );
-
-    return {
-      id: `${courseCode}-${String(number).padStart(3, '0')}`,
-      name: STUDENT_NAMES[index],
-      grades: createGrades(grade),
-      attendance: createAttendance(number),
-    };
-  });
-};
-
-const INITIAL_STUDENTS_BY_COURSE: Record<
-  string,
-  StudentData[]
-> = Object.fromEntries(
-  ALL_COURSES.map((course) => [
-    course,
-    createStudentsForCourse(course),
-  ])
-);
 
 const parseGrade = (value: string): number => {
   const number = Number(value.replace(',', '.'));
@@ -528,56 +26510,71 @@ function TeacherDashboard({
     studentsByCourse[selectedCourse] || [];
 
   const updateGrade = (
-    studentId: string,
-    period: GradePeriod,
-    field: GradeField,
-    value: string
-  ) => {
-    const numericValue = parseGrade(value);
+  studentId: string,
+  period: GradePeriod,
+  field: GradeField,
+  value: string
+) => {
+  const numericValue = parseGrade(value);
 
-    setStudentsByCourse((previous) => ({
-      ...previous,
-      [selectedCourse]: currentStudents.map((student) => {
-        if (student.id !== studentId) return student;
+  setStudentsByCourse((previous) => ({
+    ...previous,
+    [selectedCourse]: currentStudents.map((student) => {
+      if (student.id !== studentId) {
+        return student;
+      }
 
-        const oldPeriod = student.grades[period];
+      const oldPeriod = student.grades[period];
 
-        const updatedPeriod: QuimestreGrades = {
-          ...oldPeriod,
-          [field]: numericValue,
-          final: calculateQuimestre(
-            field === 'parcial1'
-              ? numericValue
-              : oldPeriod.parcial1,
-            field === 'parcial2'
-              ? numericValue
-              : oldPeriod.parcial2,
-            field === 'examen'
-              ? numericValue
-              : oldPeriod.examen
-          ),
-        };
+      const parcial1 =
+        field === 'parcial1'
+          ? numericValue
+          : oldPeriod.parcial1;
 
-        const updatedGrades: StudentGrades = {
-          ...student.grades,
-          [period]: updatedPeriod,
-        };
+      const parcial2 =
+        field === 'parcial2'
+          ? numericValue
+          : oldPeriod.parcial2;
 
-        updatedGrades.promedioFinal = Number(
-          (
-            (updatedGrades.quimestre1.final +
-              updatedGrades.quimestre2.final) /
-            2
-          ).toFixed(2)
-        );
+      const examen =
+        field === 'examen'
+          ? numericValue
+          : oldPeriod.examen;
 
-        return {
-          ...student,
-          grades: updatedGrades,
-        };
-      }),
-    }));
-  };
+      const promedioParciales = (parcial1 + parcial2) / 2;
+
+      const final = Number(
+        (promedioParciales * 0.8 + examen * 0.2).toFixed(2)
+      );
+
+      const updatedPeriod: QuimestreGrades = {
+        parcial1,
+        parcial2,
+        examen,
+        final,
+      };
+
+      const updatedGrades: StudentGrades = {
+        ...student.grades,
+        [period]: updatedPeriod,
+      };
+
+      updatedGrades.promedioFinal = Number(
+        (
+          (updatedGrades.quimestre1.final +
+            updatedGrades.quimestre2.final) /
+          2
+        ).toFixed(2)
+      );
+
+      return {
+        ...student,
+        grades: updatedGrades,
+      };
+    }),
+  }));
+};
+
 
   const updateAttendance = (
     studentId: string,
