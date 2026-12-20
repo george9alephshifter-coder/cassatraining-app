@@ -5,7 +5,7 @@ from sqlalchemy.orm import sessionmaker, declarative_base
 # 1. Obtenemos la URL de las variables de entorno o usamos tu fallback
 DATABASE_URL = os.getenv(
     "DATABASE_URL", 
-    "postgresql+psycopg2://postgres.zxkzshentjtrmgfjtwuf:S96Au52Phv1bx30@aws-0-us-east-1.pooler.supabase.com:5432/postgres"
+    "postgresql+psycopg2://postgresql://postgres.zxkzshentjtrmgfjtwuf:exqGNz3VtMp3SoR4@aws-0-us-east-1.pooler.supabase.com:5432/postgres"
 )
 
 # 2. Forzamos la compatibilidad con psycopg2 para SQLAlchemy 2.0
