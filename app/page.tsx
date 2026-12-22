@@ -246,6 +246,22 @@ const USER_DATABASE: Record<string, UserRecord> = {
 
 };
 
+const TEACHER_RECIPIENTS = [
+  { username: 'teacher_math', name: 'Hugo Peña Ortiz', subject: 'Matemáticas' },
+  { username: 'teacher_edf', name: 'Miguel Cárdenas Torres', subject: 'Educación Física' },
+  { username: 'teacher_ing', name: 'María López Paredes', subject: 'Inglés' },
+  { username: 'teacher_fis', name: 'Diego Castro Romero', subject: 'Física' },
+  { username: 'teacher_bio', name: 'Gabriela Salazar Benítez', subject: 'Biología' },
+  { username: 'teacher_fil', name: 'Ricardo Mendoza Castillo', subject: 'Filosofía' },
+  { username: 'teacher_his', name: 'Pedro Martínez Suárez', subject: 'Historia' },
+  { username: 'teacher_qui', name: 'Carolina Zambrano Pérez', subject: 'Química' },
+  { username: 'teacher_art', name: 'Gabriela Guamote Flores', subject: 'Educación Cultural y Artística' },
+  { username: 'teacher_emp', name: 'Sebastián Herrera Vega', subject: 'Emprendimiento y Gestión' },
+  { username: 'teacher_len', name: 'María Cevallos Paredes', subject: 'Lengua y Literatura' },
+  { username: 'teacher_soc', name: 'Patricia Cárdenas Molina', subject: 'Ciencias Sociales' },
+];
+
+
 const INITIAL_STUDENTS_BY_COURSE: Record<string, StudentData[]> = {
   '8vo EGB - Paralelo A': [
     {
@@ -26322,6 +26338,7 @@ function ModuloDespachoDECE({
 }) {
   const [comunicado, setComunicado] = useState('');
   const [destino, setDestino] = useState('DECE');
+  const [teacherRecipient, setTeacherRecipient] = useState('');
   const [expediente, setExpediente] = useState('');
   const [historial, setHistorial] = useState<HistorialItem[]>([]);
   const [loading, setLoading] = useState(false);
@@ -26353,6 +26370,11 @@ function ModuloDespachoDECE({
   useEffect(() => {
     cargarHistorial();
   }, [cursoActual]);
+
+  const selectedTeacher = TEACHER_RECIPIENTS.find(
+  (teacher) => teacher.username === teacherRecipient
+);
+
 
   const enviarComunicado = async () => {
     if (!comunicado.trim()) {
@@ -26418,7 +26440,16 @@ function ModuloDespachoDECE({
         <div>
           <input
             value={expediente}
-            onChange={(event) => setExpediente(event.target.value)}
+            
+            onChange={(event) => {
+              const newDestination = event.target.value;
+              setDestino(newDestination);
+
+              if (newDestination !== 'DOCENTES') {
+                setTeacherRecipient('');
+              }
+            }}
+
             placeholder="Código de expediente"
             className="w-full bg-slate-950 border border-slate-800 rounded p-2 mb-3"
           />
@@ -26434,6 +26465,23 @@ function ModuloDespachoDECE({
             <option value="DOCENTES">DOCENTES</option>
           </select>
 
+          {destino === 'DOCENTES' && (
+            <select
+              value={teacherRecipient}
+              onChange={(event) => setTeacherRecipient(event.target.value)}
+              className="w-full bg-slate-950 border border-slate-800 rounded p-2 mb-3"
+            >
+              <option value="">Selecciona un docente...</option>
+
+              {TEACHER_RECIPIENTS.map((teacher) => (
+                <option key={teacher.username} value={teacher.username}>
+                  {teacher.name} — {teacher.subject}
+                </option>
+              ))}
+            </select>
+          )}
+
+          
           <textarea
             rows={4}
             value={comunicado}
