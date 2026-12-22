@@ -26598,87 +26598,104 @@ function TeacherDashboard({
   };
 
   const saveCourseData = async () => {
-    setIsSaving(true);
+  setIsSaving(true);
 
-    const API_URL = getApiUrl();
+  const API_URL = getApiUrl();
+  const subject = userProfile?.subject || 'General';
+  const academicYear = '2026-2027';
 
-    try {
-      const payloadGrades = {
-        course_id: selectedCourse,
-        teacher_username: userProfile?.username || 'teacher_math',
-        students: currentStudents.map((student) => ({
-          id: student.id,
-          name: student.name,
-          grades: student.grades,
-        })),
-      };
+  const today = new Date();
+  const day = today.getDay();
+  const daysSinceMonday = day === 0 ? 6 : day - 1;
 
-      const payloadAttendance = {
-        course_id: selectedCourse,
-        teacher_username: userProfile?.username || 'teacher_math',
-        students: currentStudents.map((student) => ({
-          codigo: student.id,
-          estudiante: student.name,
-          asistencia: {
-            LUN: student.attendance.lunes,
-            MAR: student.attendance.martes,
-            MIE: student.attendance.miercoles,
-            JUE: student.attendance.jueves,
-            VIE: student.attendance.viernes,
-          },
-        })),
-      };
+  const weekStartDate = new Date(today);
+  weekStartDate.setDate(today.getDate() - daysSinceMonday);
 
-      const headers = {
-        ...defaultHeaders,
-        'Content-Type': 'application/json',
-        'ngrok-skip-browser-warning': 'true',
-      };
+  const weekStart = [
+    weekStartDate.getFullYear(),
+    String(weekStartDate.getMonth() + 1).padStart(2, '0'),
+    String(weekStartDate.getDate()).padStart(2, '0'),
+  ].join('-');
 
-      const [gradesResponse, attendanceResponse] =
-        await Promise.all([
-          fetch(
-            `${API_URL}/api/v1/courses/update-grades`,
-            {
-              method: 'PUT',
-              headers,
-              body: JSON.stringify(payloadGrades),
-            }
-          ),
+  try {
+    const payloadGrades = {
+      course_id: selectedCourse,
+      teacher_username: userProfile?.username || 'teacher_math',
+      subject,
+      academic_year: academicYear,
+      students: currentStudents.map((student) => ({
+        id: student.id,
+        name: student.name,
+        grades: student.grades,
+      })),
+    };
 
-          fetch(
-            `${API_URL}/api/v1/courses/update-attendance`,
-            {
-              method: 'PUT',
-              headers,
-              body: JSON.stringify(payloadAttendance),
-            }
-          ),
-        ]);
+    const payloadAttendance = {
+      course_id: selectedCourse,
+      teacher_username: userProfile?.username || 'teacher_math',
+      subject,
+      academic_year: academicYear,
+      week_start: weekStart,
+      students: currentStudents.map((student) => ({
+        codigo: student.id,
+        estudiante: student.name,
+        asistencia: {
+          LUN: student.attendance.lunes,
+          MAR: student.attendance.martes,
+          MIE: student.attendance.miercoles,
+          JUE: student.attendance.jueves,
+          VIE: student.attendance.viernes,
+        },
+      })),
+    };
 
-      if (
-        !gradesResponse.ok ||
-        !attendanceResponse.ok
-      ) {
-        throw new Error(
+    const headers = {
+      ...defaultHeaders,
+      'Content-Type': 'application/json',
+    };
+
+    const [gradesResponse, attendanceResponse] = await Promise.all([
+      fetch(`${API_URL}/api/v1/courses/update-grades`, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify(payloadGrades),
+      }),
+      fetch(`${API_URL}/api/v1/courses/update-attendance`, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify(payloadAttendance),
+      }),
+    ]);
+
+    const gradesData = await gradesResponse.json();
+    const attendanceData = await attendanceResponse.json();
+
+    if (!gradesResponse.ok || !attendanceResponse.ok) {
+      throw new Error(
+        gradesData.detail ||
+          attendanceData.detail ||
           `Servidor: ${gradesResponse.status} / ${attendanceResponse.status}`
-        );
-      }
-
-      alert('Calificaciones y asistencia guardadas correctamente.');
-    } catch (error) {
-      console.error('Error al guardar:', error);
-
-      const message =
-        error instanceof Error
-          ? error.message
-          : 'Error desconocido';
-
-      alert(`No se pudieron guardar los cambios.\n${message}`);
-    } finally {
-      setIsSaving(false);
+      );
     }
-  };
+
+    alert(
+      `Datos guardados correctamente.\n\n` +
+        `Calificaciones: ${gradesData.inserted} nuevas, ${gradesData.updated} actualizadas.\n` +
+        `Asistencia: ${attendanceData.inserted} nueva, ${attendanceData.updated} actualizada.\n` +
+        `Semana: ${weekStart}`
+    );
+  } catch (error) {
+    console.error('Error al guardar:', error);
+
+    const message =
+      error instanceof Error ? error.message : 'Error desconocido';
+
+    alert(`No se pudieron guardar los cambios.\n${message}`);
+  } finally {
+    setIsSaving(false);
+  }
+};
+
 
   const exportGradesCSV = () => {
     let csv =

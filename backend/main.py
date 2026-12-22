@@ -29,10 +29,6 @@ if str(BASE_DIR) not in sys.path:
     sys.path.append(str(BASE_DIR))
 
 
-# Create database tables
-Base.metadata.create_all(bind=engine)
-
-
 app = FastAPI(title="Sistema CTS API")
 
 
@@ -57,14 +53,6 @@ app.add_middleware(
 # General application routes
 app.include_router(courses.router)
 app.include_router(despacho.router)
-app.include_router(asistencia.router)
-app.include_router(calificaciones.router, prefix="/api/v1")
-
-
-# IMPORTANT:
-# The DECE router already provides:
-# POST /api/dece/comunicaciones
-# GET  /api/dece/comunicaciones/{curso}
 app.include_router(dece.router)
 
 

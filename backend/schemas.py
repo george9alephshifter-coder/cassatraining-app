@@ -1,13 +1,7 @@
-from pydantic import BaseModel, ConfigDict, Field
-
-
-class SaveRecordsPayload(BaseModel):
-    course_id: str
-    records: list
-
-from datetime import datetime
+from datetime import date, datetime
 from typing import Optional
-from uuid import UUID
+
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class DispatchPayload(BaseModel):
@@ -24,11 +18,6 @@ class LessonPlanRequest(BaseModel):
     topic: str
     duration_minutes: int
     learning_objectives: str
-
-
-class SaveRecordsPayload(BaseModel):
-    course_id: str
-    records: list
 
 
 class ComunicacionCreate(BaseModel):
@@ -55,17 +44,56 @@ class ComunicacionOut(BaseModel):
     sincronizado_en: Optional[datetime] = None
 
 
-
-class CalificacionUpdate(BaseModel):
-    estudiante_id: UUID
-    materia_id: UUID
-    periodo_evaluacion: str
-    nota: float = Field(..., ge=0.0, le=10.0, description="Nota debe estar entre 0.00 y 10.00")
-    docente_id: Optional[UUID] = None
+class QuimestreGrades(BaseModel):
+    parcial1: float = Field(..., ge=0, le=10)
+    parcial2: float = Field(..., ge=0, le=10)
+    examen: float = Field(..., ge=0, le=10)
+    final: float = Field(..., ge=0, le=10)
 
 
-class CalificacionResponse(BaseModel):
-    mensaje: str
-    estudiante_id: UUID
-    materia_id: UUID
-    nota_actualizada: float
+class StudentGrades(BaseModel):
+    quimestre1: QuimestreGrades
+    quimestre2: QuimestreGrades
+    promedioFinal: float = Field(..., ge=0, le=10)
+
+
+class GradeStudentPayload(BaseModel):
+    id: str = Field(..., min_length=1)
+    name: str = Field(..., min_length=1)
+    grades: StudentGrades
+
+
+class GradesUpdatePayload(BaseModel):
+    course_id: str = Field(..., min_length=1)
+    teacher_username: str = Field(..., min_length=1)
+    subject: str = Field(..., min_length=1)
+    academic_year: str = Field(..., min_length=1)
+    students: list[GradeStudentPayload]
+
+
+class AttendanceDaysPayload(BaseModel):
+    LUN: bool
+    MAR: bool
+    MIE: bool
+    JUE: bool
+    VIE: bool
+
+
+class AttendanceStudentPayload(BaseModel):
+    codigo: str = Field(..., min_length=1)
+    estudiante: str = Field(..., min_length=1)
+    asistencia: AttendanceDaysPayload
+
+
+class AttendanceUpdatePayload(BaseModel):
+    course_id: str = Field(..., min_length=1)
+    teacher_username: str = Field(..., min_length=1)
+    subject: str = Field(..., min_length=1)
+    academic_year: str = Field(..., min_length=1)
+    week_start: date
+    students: list[AttendanceStudentPayload]
+
+
+class SaveRecordsPayload(BaseModel):
+    course_id: str
+    records: list

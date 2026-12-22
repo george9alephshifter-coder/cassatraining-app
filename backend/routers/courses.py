@@ -1,287 +1,156 @@
-from datetime import datetime, timedelta, timezone
-import traceback
-from typing import Any, Union
+from datetime import datetime, timezone
 
 from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy import inspect
 from sqlalchemy.orm import Session
 
 from backend.database import get_db
 from backend.models import AsistenciaSemanal, Calificacion
+from backend.schemas import GradesUpdatePayload, AttendanceUpdatePayload
 
 router = APIRouter()
 
-ECUADOR_TZ = timezone(timedelta(hours=-5))
-
-DAY_ALIASES: dict[str, tuple[str, ...]] = {
-    "lunes": ("lun", "lunes", "mon", "monday", "0"),
-    "martes": ("mar", "martes", "tue", "tuesday", "1"),
-    "miercoles": ("mie", "mié", "miercoles", "miércoles", "wed", "wednesday", "2"),
-    "jueves": ("jue", "jueves", "thu", "thursday", "3"),
-    "viernes": ("vie", "viernes", "fri", "friday", "4"),
-}
-
-
-def _get_live_columns(db: Session, model_cls: Any) -> set[str]:
-    mapper = inspect(model_cls)
-    orm_cols = {col.key for col in mapper.columns if hasattr(model_cls, col.key)}
-    bind = db.get_bind()
-    if bind is None:
-        return orm_cols
-    db_cols = {
-        col["name"]
-        for col in inspect(bind).get_columns(mapper.local_table.name)
-
-    }
-    return orm_cols & db_cols if db_cols else orm_cols
-
-
-def _extract_payload(
-    payload: Union[dict[str, Any], list[dict[str, Any]]],
-) -> tuple[str, list[dict[str, Any]]]:
-    if isinstance(payload, list):
-        return "", [x for x in payload if isinstance(x, dict)]
-    if not isinstance(payload, dict):
-        return "", []
-
-    raw_course = (
-        payload.get("course_id")
-        or payload.get("course")
-        or payload.get("curso")
-        or ""
-    )
-    course_str = str(raw_course).strip()
-    course_id = course_str.split(" (")[0].strip() if "(" in course_str else course_str
-
-    students = (
-        payload.get("students")
-        or payload.get("grades")
-        or payload.get("calificaciones")
-        or []
-    )
-    if not isinstance(students, list):
-        return course_id, []
-    return course_id, [x for x in students if isinstance(x, dict)]
-
-
-def _parse_attendance_days(item: dict[str, Any]) -> dict[str, bool] | None:
-    raw_att = item.get("asistencia")
-    if raw_att is None:
-        raw_att = item.get("attendance")
-
-    if isinstance(raw_att, dict):
-        normalized = {str(k).strip().lower(): bool(v) for k, v in raw_att.items()}
-        parsed: dict[str, bool] = {}
-        matched = False
-        for db_day, aliases in DAY_ALIASES.items():
-            for alias in aliases:
-                if alias in normalized:
-                    parsed[db_day] = normalized[alias]
-                    matched = True
-                    break
-            if db_day not in parsed:
-                parsed[db_day] = False
-        return parsed if matched else None
-
-    if isinstance(raw_att, list) and len(raw_att) > 0:
-        day_keys = ("lunes", "martes", "miercoles", "jueves", "viernes")
-        if all(isinstance(x, bool) for x in raw_att):
-            return {
-                day_keys[idx]: bool(raw_att[idx]) if idx < len(raw_att) else False
-                for idx in range(5)
-            }
-        lowered_items = {str(x).strip().lower() for x in raw_att}
-        return {
-            db_day: any(alias in lowered_items for alias in aliases)
-            for db_day, aliases in DAY_ALIASES.items()
-        }
-
-    direct_matches: dict[str, bool] = {}
-    for db_day, aliases in DAY_ALIASES.items():
-        for alias in aliases:
-            if alias in item and item[alias] is not None:
-                direct_matches[db_day] = bool(item[alias])
-                break
-            upper_alias = alias.upper()
-            if upper_alias in item and item[upper_alias] is not None:
-                direct_matches[db_day] = bool(item[upper_alias])
-                break
-    if direct_matches:
-        return {
-            db_day: direct_matches.get(db_day, False)
-            for db_day in ("lunes", "martes", "miercoles", "jueves", "viernes")
-        }
-
-    return None
-
 
 @router.put("/api/v1/courses/update-grades")
-async def update_grades(
-    payload: Union[dict[str, Any], list[dict[str, Any]]],
+def update_grades(
+    payload: GradesUpdatePayload,
     db: Session = Depends(get_db),
 ):
+    inserted = 0
+    updated = 0
+    now = datetime.now(timezone.utc)
+
     try:
-        course_id, students = _extract_payload(payload)
-        cal_cols = _get_live_columns(db, Calificacion)
-        att_cols = _get_live_columns(db, AsistenciaSemanal)
-
-        updated_count = 0
-        attendance_count = 0
-        now = datetime.now(ECUADOR_TZ)
-
-        for item in students:
-            student_code = str(
-                item.get("student_id")
-                or item.get("codigo")
-                or item.get("id")
-                or ""
-            ).strip()
-            if not student_code:
-                continue
-
-            item_course = str(item.get("course_id") or course_id or "").strip()
-
-            raw_grade = (
-                item.get("grade")
-                if item.get("grade") is not None
-                else item.get("calificacion")
-                if item.get("calificacion") is not None
-                else item.get("score")
-                if item.get("score") is not None
-                else item.get("nota")
+        for student in payload.students:
+            existing = (
+                db.query(Calificacion)
+                .filter(
+                    Calificacion.course_id == payload.course_id,
+                    Calificacion.student_id == student.id,
+                    Calificacion.subject == payload.subject,
+                    Calificacion.academic_year == payload.academic_year,
+                )
+                .first()
             )
-            if raw_grade is not None:
-                grade_val = float(raw_grade)
-                cal_query = db.query(Calificacion).filter(
-                    Calificacion.student_id == student_code
-                )
-                if item_course and "course_id" in cal_cols:
-                    cal_query = cal_query.filter(Calificacion.course_id == item_course)
 
-                cal_record = cal_query.first()
-                if cal_record is not None:
-                    if "grade" in cal_cols:
-                        cal_record.grade = grade_val
-                    if "updated_at" in cal_cols:
-                        cal_record.updated_at = now
-                    if "codigo" in cal_cols and item.get("codigo"):
-                        cal_record.codigo = str(item["codigo"]).strip()
-                else:
-                    new_cal: dict[str, Any] = {"student_id": student_code}
-                    if "course_id" in cal_cols and item_course:
-                        new_cal["course_id"] = item_course
-                    if "grade" in cal_cols:
-                        new_cal["grade"] = grade_val
-                    if "updated_at" in cal_cols:
-                        new_cal["updated_at"] = now
-                    if "codigo" in cal_cols and item.get("codigo"):
-                        new_cal["codigo"] = str(item["codigo"]).strip()
-                    db.add(Calificacion(**new_cal))
-                updated_count += 1
+            q1 = student.grades.quimestre1
+            q2 = student.grades.quimestre2
 
-            parsed_days = _parse_attendance_days(item)
-            if parsed_days is not None and att_cols:
-                att_query = db.query(AsistenciaSemanal).filter(
-                    AsistenciaSemanal.student_id == student_code
-                )
-                if item_course and "course_id" in att_cols:
-                    att_query = att_query.filter(
-                        AsistenciaSemanal.course_id == item_course
+            values = {
+                "codigo": student.id,
+                "student_name": student.name,
+                "subject": payload.subject,
+                "teacher_username": payload.teacher_username,
+                "academic_year": payload.academic_year,
+                "grade": student.grades.promedioFinal,
+                "q1_parcial1": q1.parcial1,
+                "q1_parcial2": q1.parcial2,
+                "q1_examen": q1.examen,
+                "q1_final": q1.final,
+                "q2_parcial1": q2.parcial1,
+                "q2_parcial2": q2.parcial2,
+                "q2_examen": q2.examen,
+                "q2_final": q2.final,
+                "promedio_final": student.grades.promedioFinal,
+                "updated_at": now,
+            }
+
+            if existing:
+                for field, value in values.items():
+                    setattr(existing, field, value)
+                updated += 1
+            else:
+                db.add(
+                    Calificacion(
+                        course_id=payload.course_id,
+                        student_id=student.id,
+                        **values,
                     )
-
-                att_record = att_query.first()
-                if att_record is not None:
-                    for day_name, day_val in parsed_days.items():
-                        if day_name in att_cols:
-                            setattr(att_record, day_name, day_val)
-                    if "updated_at" in att_cols:
-                        att_record.updated_at = now
-                else:
-                    new_att: dict[str, Any] = {"student_id": student_code}
-                    if "course_id" in att_cols and item_course:
-                        new_att["course_id"] = item_course
-                    for day_name, day_val in parsed_days.items():
-                        if day_name in att_cols:
-                            new_att[day_name] = day_val
-                    if "updated_at" in att_cols:
-                        new_att["updated_at"] = now
-                    db.add(AsistenciaSemanal(**new_att))
-                attendance_count += 1
+                )
+                inserted += 1
 
         db.commit()
+
         return {
             "status": "success",
-            "course_id": course_id,
-            "updated_count": updated_count,
-            "attendance_count": attendance_count,
+            "received": len(payload.students),
+            "inserted": inserted,
+            "updated": updated,
+            "failed": 0,
         }
+
     except Exception as exc:
         db.rollback()
-        print("=== UPDATE_GRADES TRACEBACK ===", flush=True)
-        print(traceback.format_exc(), flush=True)
-        raise HTTPException(status_code=500, detail=f"{type(exc).__name__}: {exc}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Could not save grades: {type(exc).__name__}: {exc}",
+        )
+
 
 @router.put("/api/v1/courses/update-attendance")
-async def update_attendance(
-    payload: Union[dict[str, Any], list[dict[str, Any]]],
+def update_attendance(
+    payload: AttendanceUpdatePayload,
     db: Session = Depends(get_db),
 ):
+    inserted = 0
+    updated = 0
+    now = datetime.now(timezone.utc)
+
     try:
-        course_id, students = _extract_payload(payload)
-        att_cols = _get_live_columns(db, AsistenciaSemanal)
-
-        attendance_count = 0
-        now = datetime.now(ECUADOR_TZ)
-
-        for item in students:
-            student_code = str(
-                item.get("student_id")
-                or item.get("codigo")
-                or item.get("id")
-                or ""
-            ).strip()
-            if not student_code:
-                continue
-
-            item_course = str(item.get("course_id") or course_id or "").strip()
-            parsed_days = _parse_attendance_days(item)
-
-            if parsed_days is not None and att_cols:
-                att_query = db.query(AsistenciaSemanal).filter(
-                    AsistenciaSemanal.student_id == student_code
+        for student in payload.students:
+            existing = (
+                db.query(AsistenciaSemanal)
+                .filter(
+                    AsistenciaSemanal.course_id == payload.course_id,
+                    AsistenciaSemanal.student_id == student.codigo,
+                    AsistenciaSemanal.subject == payload.subject,
+                    AsistenciaSemanal.academic_year == payload.academic_year,
+                    AsistenciaSemanal.week_start == payload.week_start,
                 )
-                if item_course and "course_id" in att_cols:
-                    att_query = att_query.filter(
-                        AsistenciaSemanal.course_id == item_course
-                    )
+                .first()
+            )
 
-                att_record = att_query.first()
-                if att_record is not None:
-                    for day_name, day_val in parsed_days.items():
-                        if day_name in att_cols:
-                            setattr(att_record, day_name, day_val)
-                    if "updated_at" in att_cols:
-                        att_record.updated_at = now
-                else:
-                    new_att: dict[str, Any] = {"student_id": student_code}
-                    if "course_id" in att_cols and item_course:
-                        new_att["course_id"] = item_course
-                    for day_name, day_val in parsed_days.items():
-                        if day_name in att_cols:
-                            new_att[day_name] = day_val
-                    if "updated_at" in att_cols:
-                        new_att["updated_at"] = now
-                    db.add(AsistenciaSemanal(**new_att))
-                attendance_count += 1
+            values = {
+                "codigo": student.codigo,
+                "student_name": student.estudiante,
+                "subject": payload.subject,
+                "teacher_username": payload.teacher_username,
+                "academic_year": payload.academic_year,
+                "week_start": payload.week_start,
+                "lunes": student.asistencia.LUN,
+                "martes": student.asistencia.MAR,
+                "miercoles": student.asistencia.MIE,
+                "jueves": student.asistencia.JUE,
+                "viernes": student.asistencia.VIE,
+                "updated_at": now,
+            }
+
+            if existing:
+                for field, value in values.items():
+                    setattr(existing, field, value)
+                updated += 1
+            else:
+                db.add(
+                    AsistenciaSemanal(
+                        course_id=payload.course_id,
+                        student_id=student.codigo,
+                        **values,
+                    )
+                )
+                inserted += 1
 
         db.commit()
+
         return {
             "status": "success",
-            "course_id": course_id,
-            "attendance_count": attendance_count,
+            "received": len(payload.students),
+            "inserted": inserted,
+            "updated": updated,
+            "failed": 0,
         }
+
     except Exception as exc:
         db.rollback()
-        print("=== UPDATE_ATTENDANCE TRACEBACK ===", flush=True)
-        print(traceback.format_exc(), flush=True)
-        raise HTTPException(status_code=500, detail=f"{type(exc).__name__}: {exc}")
+        raise HTTPException(
+            status_code=500,
+            detail=f"Could not save attendance: {type(exc).__name__}: {exc}",
+        )

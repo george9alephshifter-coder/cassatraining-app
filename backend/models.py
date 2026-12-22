@@ -1,6 +1,7 @@
 from sqlalchemy import (
-    Column, Integer, String, Float, Boolean, ForeignKey, DateTime
+    Column, Integer, String, Float, Boolean, ForeignKey, DateTime, Date, Text
 )
+
 from sqlalchemy.orm import relationship
 from backend.database import Base
 from datetime import datetime, timezone
@@ -28,12 +29,33 @@ class User(Base):
 
 class Calificacion(Base):
     __tablename__ = "calificaciones"
+
     id = Column(Integer, primary_key=True, index=True)
-    course_id = Column(String, nullable=True)
-    student_id = Column(String, nullable=True)
-    grade = Column(Float, nullable=True)
-    updated_at = Column(DateTime, nullable=True)
+    course_id = Column(String, nullable=False)
+    student_id = Column(String, nullable=False)
     codigo = Column(String, nullable=True)
+
+    student_name = Column(Text, nullable=True)
+    subject = Column(Text, nullable=True)
+    teacher_username = Column(Text, nullable=True)
+    academic_year = Column(Text, nullable=True)
+
+    # Old single-grade field: retain temporarily for old records.
+    grade = Column(Float, nullable=True)
+
+    q1_parcial1 = Column(Float, nullable=True)
+    q1_parcial2 = Column(Float, nullable=True)
+    q1_examen = Column(Float, nullable=True)
+    q1_final = Column(Float, nullable=True)
+
+    q2_parcial1 = Column(Float, nullable=True)
+    q2_parcial2 = Column(Float, nullable=True)
+    q2_examen = Column(Float, nullable=True)
+    q2_final = Column(Float, nullable=True)
+
+    promedio_final = Column(Float, nullable=True)
+    updated_at = Column(DateTime, nullable=True)
+
 
 
 class Asistencia(Base):
@@ -48,16 +70,26 @@ class Asistencia(Base):
 
 class AsistenciaSemanal(Base):
     __tablename__ = "asistencia"
+
     id = Column(Integer, primary_key=True, index=True)
-    course_id = Column(String, nullable=True)
-    student_id = Column(String, nullable=True)
+    course_id = Column(String, nullable=False)
+    student_id = Column(String, nullable=False)
+    codigo = Column(String, nullable=True)
+
+    student_name = Column(Text, nullable=True)
+    subject = Column(Text, nullable=True)
+    teacher_username = Column(Text, nullable=True)
+    academic_year = Column(Text, nullable=True)
+    week_start = Column(Date, nullable=True)
+
     lunes = Column(Boolean, default=False)
     martes = Column(Boolean, default=False)
     miercoles = Column(Boolean, default=False)
     jueves = Column(Boolean, default=False)
     viernes = Column(Boolean, default=False)
+
     updated_at = Column(DateTime, nullable=True)
-    codigo = Column(String, nullable=True)
+
 
 
 class DECEReport(Base):
