@@ -128,14 +128,39 @@ class ReporteDespacho(Base):
 
 class ComunicacionDECEModel(Base):
     __tablename__ = "comunicaciones_dece"
+
     id = Column(Integer, primary_key=True, index=True)
+
     codigo_expediente = Column(String(100), nullable=True)
     materia = Column(String(100), nullable=True)
     curso = Column(String(100), nullable=True)
+
+    # Remitente
     emisor_rol = Column(String(100), nullable=True)
     emisor_id = Column(String(100), nullable=True)
+
+    # Destinatario
     receptor_rol = Column(String(100), nullable=True)
-    comunicado = Column(String(500), nullable=True)
+    receptor_username = Column(Text, nullable=True)
+    receptor_nombre = Column(Text, nullable=True)
+    receptor_materia = Column(Text, nullable=True)
+
+    # Contenido
+    comunicado = Column(Text, nullable=True)
     archivo_url = Column(String(255), nullable=True)
-    estado = Column(String(50), nullable=True)
-    sincronizado_en = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+    # Control
+    estado = Column(String(50), nullable=True, default="ENVIADO")
+
+    creado_en = Column(
+        DateTime,
+        nullable=True,
+        default=lambda: datetime.now(timezone.utc).replace(tzinfo=None),
+    )
+
+    sincronizado_en = Column(
+        DateTime(timezone=True),
+        nullable=True,
+        default=lambda: datetime.now(timezone.utc),
+    )
+

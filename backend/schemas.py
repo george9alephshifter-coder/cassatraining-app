@@ -21,13 +21,20 @@ class LessonPlanRequest(BaseModel):
 
 
 class ComunicacionCreate(BaseModel):
-    codigo_expediente: Optional[str] = None
+    codigo_expediente: Optional[str] = "Sin Expediente Asignado"
     materia: Optional[str] = None
     curso: Optional[str] = None
-    emisor_rol: Optional[str] = None
-    emisor_id: Optional[str] = None
-    comunicado: Optional[str] = None
-    destino: Optional[str] = None
+
+    emisor_rol: str = Field(..., min_length=1)
+    emisor_id: str = Field(..., min_length=1)
+
+    comunicado: str = Field(..., min_length=1)
+    destino: str = Field(..., min_length=1)
+
+    # Identifica a uno de los 12 docentes cuando sea necesario.
+    receptor_username: Optional[str] = None
+    receptor_nombre: Optional[str] = None
+    receptor_materia: Optional[str] = None
 
 
 class ComunicacionOut(BaseModel):
@@ -37,11 +44,23 @@ class ComunicacionOut(BaseModel):
     codigo_expediente: Optional[str] = None
     materia: Optional[str] = None
     curso: Optional[str] = None
+
     emisor_rol: Optional[str] = None
     emisor_id: Optional[str] = None
+
     receptor_rol: Optional[str] = None
+    receptor_username: Optional[str] = None
+    receptor_nombre: Optional[str] = None
+    receptor_materia: Optional[str] = None
+
     comunicado: Optional[str] = None
+    archivo_url: Optional[str] = None
+    estado: Optional[str] = None
+
+    creado_en: Optional[datetime] = None
     sincronizado_en: Optional[datetime] = None
+
+
 
 
 class QuimestreGrades(BaseModel):
