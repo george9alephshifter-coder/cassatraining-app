@@ -21,6 +21,8 @@ from backend.schemas import (
 )
 from backend.models import Calificacion, Asistencia
 from backend.routers import asistencia, calificaciones, courses, dece, despacho
+from backend.routers.communications import router as communications_router
+
 
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -30,6 +32,8 @@ if str(BASE_DIR) not in sys.path:
 
 
 app = FastAPI(title="Sistema CTS API")
+app.include_router(communications_router)
+
 
 
 origins = [

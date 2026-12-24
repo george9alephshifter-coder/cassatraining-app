@@ -56,13 +56,26 @@ interface StudentData {
 }
 
 interface HistorialItem {
-  id: number | string;
-  codigo_expediente: string;
-  comunicado: string;
-  destino?: string | null;
+  id: number;
+  codigo_expediente?: string | null;
+  comunicado?: string | null;
+
   emisor_rol?: string | null;
-  created_at?: string | null;
+  emisor_id?: string | null;
+
+  receptor_rol?: string | null;
+  receptor_username?: string | null;
+  receptor_nombre?: string | null;
+  receptor_materia?: string | null;
+
+  materia?: string | null;
+  curso?: string | null;
+  archivo_url?: string | null;
+  estado?: string | null;
+  creado_en?: string | null;
+  sincronizado_en?: string | null;
 }
+
 
 type GradePeriod = 'quimestre1' | 'quimestre2';
 
@@ -26344,28 +26357,29 @@ function ModuloDespachoDECE({
   const [loading, setLoading] = useState(false);
 
   const cargarHistorial = async () => {
-    try {
-      const response = await fetch(
-        `${getApiUrl()}/api/dece/comunicaciones/${encodeURIComponent(
-          cursoActual
-        )}`,
-        {
-          headers: {
-            ...defaultHeaders,
-            Accept: 'application/json',
-          },
-        }
-      );
+  try {
+    const response = await fetch(
+      `${getApiUrl()}/api/v1/comunicaciones/panel/todas`,
+      {
+        headers: {
+          ...defaultHeaders,
+          Accept: 'application/json',
+        },
+      }
+    );
 
-      if (!response.ok) throw new Error(`Error ${response.status}`);
-
-      const data = await response.json();
-      setHistorial(Array.isArray(data) ? data : []);
-    } catch (error) {
-      console.error('Error cargando historial:', error);
-      setHistorial([]);
+    if (!response.ok) {
+      throw new Error(`Error ${response.status}`);
     }
-  };
+
+    const data = await response.json();
+    setHistorial(Array.isArray(data) ? data : []);
+  } catch (error) {
+    console.error('Error cargando historial:', error);
+    setHistorial([]);
+  }
+};
+
 
   useEffect(() => {
     cargarHistorial();
@@ -26385,26 +26399,44 @@ function ModuloDespachoDECE({
     setLoading(true);
 
     try {
-      const response = await fetch(
-        `${getApiUrl()}/api/dece/comunicaciones`,
-        {
-          method: 'POST',
-          headers: {
-            ...defaultHeaders,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            codigo_expediente:
-              expediente.trim() || 'Sin Expediente Asignado',
-            materia: materiaActual,
-            curso: cursoActual,
-            emisor_rol: emisorRol,
-            emisor_id: `${emisorRol}-001`,
-            comunicado: comunicado.trim(),
-            destino,
-          }),
-        }
-      );
+  const response = await fetch(
+  `${getApiUrl()}/api/v1/comunicaciones`,
+  {
+    method: 'POST',
+    headers: {
+      ...defaultHeaders,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      codigo_expediente:
+        expediente.trim() || 'Sin Expediente Asignado',
+      materia: materiaActual,
+      curso: cursoActual,
+      emisor_rol: emisorRol,
+      emisor_id: `${emisorRol}-001`,
+      comunicado: comunicado.trim(),
+      destino,
+
+      receptor_username:
+        destino === 'DOCENTES' && selectedTeacher
+          ? selectedTeacher.username
+          : null,
+
+      receptor_nombre:
+        destino === 'DOCENTES' && selectedTeacher
+          ? selectedTeacher.name
+          : null,
+
+      receptor_materia:
+        destino === 'DOCENTES' && selectedTeacher
+          ? selectedTeacher.subject
+          : null,
+
+      archivo_url: null,
+    }),
+  }
+);
+
 
       if (!response.ok) {
         throw new Error(`Error ${response.status}`);
@@ -26439,8 +26471,16 @@ function ModuloDespachoDECE({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <input
+            type="text"
             value={expediente}
-            
+            onChange={(event) => setExpediente(event.target.value)}
+            placeholder="Código de expediente"
+            className="w-full bg-slate-950 border border-slate-800 rounded p-2 mb-3"
+          />
+
+
+          <select
+            value={destino}
             onChange={(event) => {
               const newDestination = event.target.value;
               setDestino(newDestination);
@@ -26450,13 +26490,6 @@ function ModuloDespachoDECE({
               }
             }}
 
-            placeholder="Código de expediente"
-            className="w-full bg-slate-950 border border-slate-800 rounded p-2 mb-3"
-          />
-
-          <select
-            value={destino}
-            onChange={(event) => setDestino(event.target.value)}
             className="w-full bg-slate-950 border border-slate-800 rounded p-2 mb-3"
           >
             <option value="DECE">DECE</option>
@@ -26518,10 +26551,23 @@ function ModuloDespachoDECE({
                   <p className="text-blue-300 font-bold">
                     {item.codigo_expediente}
                   </p>
-                  <p className="text-sm">{item.comunicado}</p>
-                  <p className="text-xs text-slate-400">
-                    Destino: {item.destino || 'No especificado'}
+
+                  <p className="text-sm">
+                    {item.comunicado}
                   </p>
+
+                  <p className="text-xs text-slate-400">
+                    Destino: {item.receptor_rol || 'No especificado'}
+                  </p>
+
+                  {item.receptor_nombre && (
+                    <p className="text-xs text-emerald-400">
+                      Receptor: {item.receptor_nombre}
+                      {item.receptor_materia
+                        ? ` — ${item.receptor_materia}`
+                        : ''}
+                    </p>
+                  )}
                 </div>
               ))
             )}

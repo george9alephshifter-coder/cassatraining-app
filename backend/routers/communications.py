@@ -1,7 +1,8 @@
 from fastapi import APIRouter, Depends, status
 from sqlalchemy import or_
 from sqlalchemy.orm import Session
-from sqlalchemy import or_
+from sqlalchemy import and_, or_
+
 
 
 from backend.database import get_db
@@ -18,18 +19,49 @@ def normalizar_rol(rol: str | None) -> str:
     if not rol:
         return ""
 
+    valor = rol.strip().upper()
+
     equivalencias = {
         "DOCENTE": "DOCENTES",
         "DOCENTES": "DOCENTES",
         "DECE": "DECE",
         "VICERRECTORA": "VICERRECTORADO",
+        "VICERRECTOR(A)": "VICERRECTORADO",
         "VICERRECTORADO": "VICERRECTORADO",
         "RECTORA": "RECTORADO",
+        "RECTOR": "RECTORADO",
         "RECTORADO": "RECTORADO",
     }
 
-    rol_limpio = rol.strip().upper()
-    return equivalencias.get(rol_limpio, rol_limpio)
+    return equivalencias.get(valor, valor)
+
+def variantes_rol(rol: str | None) -> list[str]:
+    normalizado = normalizar_rol(rol)
+
+    variantes = {
+        "DOCENTES": [
+            "DOCENTES", "DOCENTE", "Docente",
+        ],
+        "DECE": [
+            "DECE", "Dece",
+        ],
+        "VICERRECTORADO": [
+            "VICERRECTORADO",
+            "VICERRECTORA",
+            "Vicerrectora",
+            "VICERRECTOR(A)",
+            "Vicerrector(a)",
+        ],
+        "RECTORADO": [
+            "RECTORADO",
+            "RECTORA",
+            "Rectora",
+            "RECTOR",
+            "Rector",
+        ],
+    }
+
+    return variantes.get(normalizado, [normalizado])
 
 
 
@@ -42,25 +74,30 @@ def create_comunicacion(
     payload: ComunicacionCreate,
     db: Session = Depends(get_db),
 ):
-    
-nueva = ComunicacionDECEModel(
-    codigo_expediente=(
-        payload.codigo_expediente or "Sin Expediente Asignado"
-    ),
-    materia=payload.materia,
-    curso=payload.curso,
+    nueva = ComunicacionDECEModel(
+        codigo_expediente=(
+            payload.codigo_expediente
+            or "Sin Expediente Asignado"
+        ),
+        materia=payload.materia,
+        curso=payload.curso,
+        emisor_rol=normalizar_rol(payload.emisor_rol),
+        emisor_id=payload.emisor_id,
+        receptor_rol=normalizar_rol(payload.destino),
+        receptor_username=payload.receptor_username,
+        receptor_nombre=payload.receptor_nombre,
+        receptor_materia=payload.receptor_materia,
+        comunicado=payload.comunicado,
+        archivo_url=payload.archivo_url,
+        estado="ENVIADO",
+    )
 
-    emisor_rol=normalizar_rol(payload.emisor_rol),
-    emisor_id=payload.emisor_id,
+    db.add(nueva)
+    db.commit()
+    db.refresh(nueva)
 
-    receptor_rol=normalizar_rol(payload.destino),
-    receptor_username=payload.receptor_username,
-    receptor_nombre=payload.receptor_nombre,
-    receptor_materia=payload.receptor_materia,
+    return nueva
 
-    comunicado=payload.comunicado,
-    estado="ENVIADO",
-)
 
 
 
@@ -81,19 +118,22 @@ def obtener_panel_por_rol(
     rol: str,
     db: Session = Depends(get_db),
 ):
-    rol_normalizado = normalizar_rol(rol)
+    variantes = variantes_rol(rol)
 
     return (
         db.query(ComunicacionDECEModel)
         .filter(
             or_(
-                ComunicacionDECEModel.receptor_rol == rol_normalizado,
-                ComunicacionDECEModel.emisor_rol == rol_normalizado,
+                ComunicacionDECEModel.receptor_rol.in_(variantes),
+                ComunicacionDECEModel.emisor_rol.in_(variantes),
             )
         )
-        .order_by(ComunicacionDECEModel.sincronizado_en.desc())
+        .order_by(
+            ComunicacionDECEModel.sincronizado_en.desc()
+        )
         .all()
     )
+
 
 @router.get(
     "/panel/docente/{username}",
@@ -108,8 +148,15 @@ def obtener_panel_docente(
         .filter(
             or_(
                 ComunicacionDECEModel.emisor_id == username,
+
                 ComunicacionDECEModel.receptor_username == username,
-                ComunicacionDECEModel.receptor_rol == "DOCENTES",
+
+                and_(
+                    ComunicacionDECEModel.receptor_rol.in_(
+                        ["DOCENTES", "DOCENTE", "Docente"]
+                    ),
+                    ComunicacionDECEModel.receptor_username.is_(None),
+                ),
             )
         )
         .order_by(
@@ -117,6 +164,7 @@ def obtener_panel_docente(
         )
         .all()
     )
+
 
 
 # Solo mensajes recibidos por un destino.
